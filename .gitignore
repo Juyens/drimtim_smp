@@ -1,0 +1,72 @@
+# Tracked on purpose: mods, configs, datapacks, the Fabric launcher, and start.bat.
+
+# Regenerated on every start
+/.fabric/
+/.mixin.out/
+/libraries/
+/versions/
+/cache/
+/debug/
+/logs/
+/crash-reports/
+hs_err_pid*.log
+replay_pid*.log
+
+# The world stays on the machine that hosts it. Its datapacks are shared.
+/world*/*
+!/world/datapacks/
+
+# Holds management-server-secret and the RCON password
+/server.properties
+
+# Each person agrees to the EULA on their own
+/eula.txt
+
+# Players of one particular server
+/ops.json
+/whitelist.json
+/banned-ips.json
+/banned-players.json
+/usercache.json
+
+# Databases, player data, and downloads kept by mods
+*.db
+*.db-shm
+*.db-wal
+*.h2.db
+*.mv.db
+*.sqlite
+/mods/luckperms/
+/config/luckperms/
+/config/fuji/backup/
+/config/fuji/cache/
+/config/fuji/languages/
+/config/skinsrestorer/cache/
+/config/skinsrestorer/locales/repository/
+/config/skinsrestorer/players/
+/config/skinsrestorer/skins/
+/config/spark/tmp/
+
+# Working copies and secrets
+/backups/
+*.smm-part
+.env
+.env.*
+
+# All Shall Align keeps the lines from here to its end mark.
+*.jar
+eula.txt
+world*/
+logs/
+crash-reports/
+debug/
+cache/
+libraries/
+versions/
+.fabric/
+usercache.json
+version_history.json
+plugins/.paper-remapped/
+forwarding.secret
+.smm/
+# All Shall Align: end
