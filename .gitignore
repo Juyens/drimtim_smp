@@ -1,0 +1,17 @@
+# Server Manager keeps the lines from here to its end mark.
+*.jar
+eula.txt
+world*/
+logs/
+crash-reports/
+debug/
+cache/
+libraries/
+versions/
+.fabric/
+usercache.json
+version_history.json
+plugins/.paper-remapped/
+forwarding.secret
+.smm/
+# Server Manager: end
