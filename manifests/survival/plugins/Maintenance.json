@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Maintenance/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Maintenance/language-en.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Maintenance/WhitelistedPlayers.yml",
+      "to": "git"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "server.properties",
+      "to": "git"
+    },
+    {
+      "path": "bukkit.yml",
+      "to": "git"
+    },
+    {
+      "path": "spigot.yml",
+      "to": "git"
+    },
+    {
+      "path": "commands.yml",
+      "to": "git"
+    },
+    {
+      "path": "wepif.yml",
+      "to": "git"
+    },
+    {
+      "path": "eula.txt",
+      "to": "git"
+    },
+    {
+      "path": "run.bat",
+      "to": "git"
+    },
+    {
+      "path": "config/**",
+      "to": "git"
+    },
+    {
+      "path": "ops.json",
+      "to": "git",
+      "note": "network operators"
+    },
+    {
+      "path": "whitelist.json",
+      "to": "git"
+    },
+    {
+      "path": "banned-ips.json",
+      "to": "ignore",
+      "note": "runtime bans"
+    },
+    {
+      "path": "banned-players.json",
+      "to": "ignore",
+      "note": "runtime bans"
+    },
+    {
+      "path": "usercache.json",
+      "to": "ignore",
+      "note": "name cache"
+    },
+    {
+      "path": ".paper/**",
+      "to": "ignore",
+      "note": "console history"
+    },
+    {
+      "path": "logs/**",
+      "to": "ignore",
+      "note": "server logs"
+    },
+    {
+      "path": "world/**",
+      "to": "ignore",
+      "note": "world data"
+    },
+    {
+      "path": "plugins/spark/config.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/spark/**",
+      "to": "ignore",
+      "note": "spark temp files"
+    },
+    {
+      "path": "plugins/bStats/**",
+      "to": "ignore",
+      "note": "contains a per-server id"
+    }
+  ],
+  "secrets": [
+    {
+      "file": "server.properties",
+      "key": "management-server-secret",
+      "env": "SURVIVAL_MANAGEMENT_SERVER_SECRET"
+    }
+  ]
+}

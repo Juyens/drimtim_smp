@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/AdvancedServerList/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedServerList/profiles/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedServerList/favicons/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedServerList/**",
+      "to": "ignore",
+      "note": "backups, fonts and player cache"
+    }
+  ]
+}

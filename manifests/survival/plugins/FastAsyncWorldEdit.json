@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/FastAsyncWorldEdit/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/FastAsyncWorldEdit/worldedit-config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/FastAsyncWorldEdit/**",
+      "to": "ignore",
+      "note": "edit history and generated lang"
+    }
+  ]
+}

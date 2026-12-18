@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/LuckPerms/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/LuckPerms/contexts.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/LuckPerms/**",
+      "to": "ignore",
+      "note": "H2 database and downloaded translations"
+    }
+  ]
+}

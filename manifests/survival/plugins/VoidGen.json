@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/VoidGen/settings.yml",
+      "to": "git"
+    }
+  ]
+}

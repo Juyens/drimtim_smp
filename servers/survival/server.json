@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/server.schema.json",
+  "serverVersion": 1,
+  "name": "survival",
+  "minecraft": "26.2",
+  "runtime": [
+    {
+      "path": "paper-26.2-135.jar",
+      "version": "26.2-135",
+      "sha256": "ef3dbc68b013deafdbbee3bebf1ba351671ebcda94a8f136809b7532d5ba2fe1",
+      "url": "https://fill-data.papermc.io/v1/objects/ef3dbc68b013deafdbbee3bebf1ba351671ebcda94a8f136809b7532d5ba2fe1/paper-26.2-135.jar"
+    }
+  ],
+  "plugins": [
+    {
+      "name": "AdvancedServerList",
+      "path": "plugins/AdvancedServerList-Paper-6.0.0-b3.jar",
+      "version": "6.0.0-b3",
+      "sha256": "785d8c42c2166175374b32cab5a93d1ed32b9d75d8e0b7a2b5ea21e142a8f679",
+      "url": "https://cdn.modrinth.com/data/xss83sOY/versions/JDQSvuCd/AdvancedServerList-Paper-6.0.0-b3.jar"
+    },
+    {
+      "name": "FastAsyncWorldEdit",
+      "path": "plugins/FastAsyncWorldEdit-Paper-2.16.3.jar",
+      "version": "2.16.3+44adc13",
+      "sha256": "ee8c30a18bfc0909cb708f45a6d33c64c3e47b48b5b10d98673987b2cbdc3bce",
+      "url": "https://cdn.modrinth.com/data/z4HZZnLr/versions/lmHhJ4ZF/FastAsyncWorldEdit-Paper-2.16.3.jar"
+    },
+    {
+      "name": "interactivechatvelocity",
+      "path": "plugins/InteractiveChat-2026.1.4.0.jar",
+      "version": "2026.1.4.0",
+      "sha256": "19e8778bb34676eb4e0fb80139c60b4042c67f4cafac08217ce1daca88e39190",
+      "url": "https://cdn.modrinth.com/data/VOenPQ01/versions/84icvVsK/InteractiveChat-2026.1.4.0.jar"
+    },
+    {
+      "name": "InteractiveChat-PacketEvents",
+      "path": "plugins/InteractiveChat-PacketEvents-1.3.2.jar",
+      "version": "1.3.2",
+      "sha256": "ae320b1acca23888fdf40025e9312121facc5372ef95ae02ae182dcc9dfc0713",
+      "url": "https://cdn.modrinth.com/data/ZCj3UtlF/versions/6enmQZBN/InteractiveChat-PacketEvents-1.3.2.jar"
+    },
+    {
+      "name": "LuckPerms",
+      "path": "plugins/LuckPerms-Bukkit-5.5.95.jar",
+      "version": "5.5.95",
+      "sha256": "f559bad1effa0eaa00f44191d13512dcce962f271186043ed7ee1c10f39f36cf",
+      "url": "https://cdn.modrinth.com/data/Vebnzrzj/versions/kDV5uNjT/LuckPerms-Bukkit-5.5.95.jar"
+    },
+    {
+      "name": "Maintenance",
+      "path": "plugins/Maintenance-Paper-5.1.1.jar",
+      "version": "5.1.1",
+      "sha256": "56dd1df8ac6b807c246f0611e54a04b5efb1c8489390ca4d8aa559a775dbee12",
+      "url": "https://cdn.modrinth.com/data/VCAqN1ln/versions/n4mZg8uE/Maintenance-Paper-5.1.1.jar"
+    },
+    {
+      "name": "PlaceholderAPI",
+      "path": "plugins/PlaceholderAPI-2.12.3.jar",
+      "version": "2.12.3",
+      "sha256": "fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437",
+      "url": "https://cdn.modrinth.com/data/lKEzGugV/versions/pIvQcXW8/PlaceholderAPI-2.12.3.jar"
+    },
+    {
+      "name": "skinsrestorer",
+      "path": "plugins/SkinsRestorer.jar",
+      "version": "15.12.7",
+      "sha256": "d0e39d8bb2032e53a23ef9c9fc19bc2b8d0c08a130e28a77a9754089b4a1ccc3",
+      "url": "https://cdn.modrinth.com/data/TsLS8Py5/versions/kDI5xf0m/SkinsRestorer.jar"
+    },
+    {
+      "name": "tab",
+      "path": "plugins/TAB v6.2.1.jar",
+      "version": "6.2.1",
+      "sha256": "0b6a21af6fd3b113c05821daaed00ff92234a84ca94b29b3aec0ef1bd313b8a9",
+      "url": "https://cdn.modrinth.com/data/gG7VFbG0/versions/HlsRTW5F/TAB%20v6.2.1.jar"
+    },
+    {
+      "name": "Vault",
+      "path": "plugins/Vault.jar",
+      "version": "1.7.3-b131",
+      "sha256": "a6b5ed97f43a5cf5bbaf00a7c8cd23c5afc9bd003f849875af8b36e6cf77d01d",
+      "url": "https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar"
+    },
+    {
+      "name": "VoidGen",
+      "path": "plugins/VoidGen-2.4.0.jar",
+      "version": "2.4.0",
+      "sha256": "993f80797ad9786db80c6d2f5bcf1eedcc67bf6019a17aefe2102c6dbf3b4a18",
+      "url": "https://cdn.modrinth.com/data/DCTiMOWF/versions/I6aqaoDV/VoidGen-2.4.0.jar"
+    },
+    {
+      "name": "packetevents",
+      "path": "plugins/packetevents-spigot-2.15.1.jar",
+      "version": "2.15.1",
+      "sha256": "7574f06ce5bbe2fc6c342c220465eeba4bae95b1aa9765d7ae2c636f370ddd53",
+      "url": "https://cdn.modrinth.com/data/HYKaKraK/versions/qayhOCO2/packetevents-spigot-2.15.1.jar"
+    }
+  ]
+}

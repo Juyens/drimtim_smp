@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/TAB/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TAB/animations.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TAB/groups.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TAB/messages.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TAB/users.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TAB/**",
+      "to": "ignore",
+      "note": "player data and skin cache"
+    }
+  ]
+}
