@@ -86,6 +86,11 @@
       "path": "plugins/bStats/**",
       "to": "ignore",
       "note": "contains a per-server id"
+    },
+    {
+      "path": "libraries/**",
+      "to": "ignore",
+      "note": "downloaded by Paper"
     }
   ],
   "secrets": [

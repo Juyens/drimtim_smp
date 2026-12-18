@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/TerraformGenerator/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TerraformGenerator/eng.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TerraformGenerator/**",
+      "to": "ignore",
+      "note": "generator log"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/BetterTeams/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterTeams/messages.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterTeams/chestpermissions.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterTeams/teampermissions.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterTeams/team.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterTeams/**",
+      "to": "ignore",
+      "note": "team data and backups"
+    }
+  ]
+}

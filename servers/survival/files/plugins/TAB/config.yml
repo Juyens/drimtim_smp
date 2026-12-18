@@ -6,16 +6,18 @@ header-footer:
       header:
         - ''
         - '  <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21>  '
+        - '  <dark_gray><st>                         </st></dark_gray>  '
         - ''
       footer:
         - ''
+        - '  <dark_gray><st>                    </st></dark_gray>  '
         - '<gray>ᴏɴʟɪɴᴇ:</gray> <yellow>%online%</yellow>'
         - ''
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
 tablist-name-formatting:
-  enabled: true
-  disable-condition: '%world%=disabledworld'
+  enabled: false
+  disable-condition: ''
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Nametags
 scoreboard-teams:

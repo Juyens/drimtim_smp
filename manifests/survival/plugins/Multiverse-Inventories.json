@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Multiverse-Inventories/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Multiverse-Inventories/groups.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Multiverse-Inventories/**",
+      "to": "ignore",
+      "note": "player inventories"
+    }
+  ]
+}

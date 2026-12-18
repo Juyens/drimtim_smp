@@ -43,4 +43,4 @@ ticks-per:
 aliases: now-in-commands.yml
 worlds:
   world:
-    generator: VoidGen
+    generator: TerraformGenerator

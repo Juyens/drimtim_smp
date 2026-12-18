@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Multiverse-Core/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Multiverse-Core/worlds.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Multiverse-Core/anchors.yml",
+      "to": "git"
+    }
+  ]
+}
