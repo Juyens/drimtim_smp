@@ -1,0 +1,44 @@
+# Adapt configuration - adaptation:chronos-temporal-echo
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Replays your last projectile action shortly after firing at reduced power.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.75
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Duration or timing used by the chronos-temporal-echo adaptation.
+echoDelayTicksBase = 18.0
+# Scaling applied to the chronos-temporal-echo adaptation.
+echoDelayTicksFactor = 10.0
+# Scaling applied to the chronos-temporal-echo adaptation.
+echoVelocityFactorBase = 0.45
+# Scaling applied to the chronos-temporal-echo adaptation.
+echoVelocityFactorFactor = 0.45
+# Scaling applied to the chronos-temporal-echo adaptation.
+maxEchoVelocityFactor = 0.92
+# Cooldown between the chronos-temporal-echo adaptation activations.
+cooldownMillisBase = 5000.0
+# Cooldown between the chronos-temporal-echo adaptation activations.
+cooldownMillisFactor = 2600.0
+# XP gain tuning for the chronos-temporal-echo adaptation.
+xpPerEcho = 12.0
+

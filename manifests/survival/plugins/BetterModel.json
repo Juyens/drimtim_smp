@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/BetterModel/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/BetterModel/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: '&#d6201b&lA&#d01f1a&lR&#ca1e19&lM&#c31d19&lA&#bd1c18&lD&#b71b17&lU&#b11a16&lR&#ab1915&lA
+  &#a41915&lU&#9e1814&lL&#981713&lT&#921612&lI&#8c1511&lM&#851411&lA&#7f1310&lT&#79120f&lE'
+lore: []
+material: LEATHER_LEGGINGS
+glow: false
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: true
+usage: 1
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+armorColor: 11010822
+dropFeatures:
+  glowDrop: true
+  glowDropColor: RED
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes:
+  attribute1:
+    attribute: GENERIC_ARMOR_TOUGHNESS
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: LEGS
+    uuid: 5c48ccd4-59cb-4349-8ff5-77cb1ecf5733
+  attribute0:
+    attribute: GENERIC_ARMOR
+    operation: ADD_NUMBER
+    amount: 7.0
+    slot: LEGS
+    name: ''
+    uuid: a3c04d53-7440-4790-9cfc-2add24b503ee
+  attribute3:
+    attribute: GENERIC_MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: LEGS
+    uuid: 5c941efe-602b-462e-97a8-08bc2671b846
+  attribute2:
+    attribute: GENERIC_KNOCKBACK_RESISTANCE
+    operation: ADD_NUMBER
+    amount: 0.1
+    slot: LEGS
+    uuid: b4234fbf-bfc5-467b-acff-dd6cf145f72b

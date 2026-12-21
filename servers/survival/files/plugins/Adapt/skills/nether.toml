@@ -1,0 +1,27 @@
+# Adapt configuration - skill:nether
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Controls Skill color for the nether skill.
+skillColor = "&8"
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# XP gain tuning for the nether skill.
+witherDamageXp = 26.0
+# Cooldown in milliseconds between XP awards for taking wither effect damage.
+# Effect: Higher values reduce repeated wither damage XP frequency; lower values reward ticks more often.
+witherDamageXpCooldown = 1500
+# XP gain tuning for the nether skill.
+witherAttackXp = 15.0
+# Cooldown in milliseconds between XP awards for melee-attacking a wither boss.
+# Effect: Higher values reduce repeated wither attack XP frequency; lower values reward hits more often.
+witherAttackXpCooldown = 1500
+# XP gain tuning for the nether skill.
+witherSkeletonKillXp = 225.0
+# XP gain tuning for the nether skill.
+witherKillXp = 900.0
+# XP gain tuning for the nether skill.
+witherRoseBreakXp = 125.0
+# Cooldown between the nether skill activations.
+witherRoseBreakCooldown = 1200
+

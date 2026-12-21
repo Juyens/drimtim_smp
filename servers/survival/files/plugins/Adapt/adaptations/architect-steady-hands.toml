@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:architect-steady-hands
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Stay rock-steady while bridging: no knockback and reduced fall damage.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Fall damage shielded in blocks at level 0 progression.
+# Effect: Higher values absorb more fall damage for low-level players while bridging.
+minShieldedBlocks = 3.0
+# Fall damage shielded in blocks at maximum level progression.
+# Effect: Higher values absorb more fall damage for max-level players while bridging.
+maxShieldedBlocks = 12.0
+# How long in milliseconds after a bridge placement the protections stay active.
+# Effect: Higher values keep knockback and fall protection up longer between placements.
+bridgeGraceMillis = 4000
+# Duration in ticks of the haste boost granted per bridge placement.
+# Effect: Higher values keep the placement-speed boost active longer.
+hasteDurationTicks = 40
+# Amplifier of the haste boost granted per bridge placement.
+# Effect: Higher values strengthen the placement-speed boost.
+hasteAmplifier = 0
+

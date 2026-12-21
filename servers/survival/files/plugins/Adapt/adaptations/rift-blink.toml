@@ -1,0 +1,58 @@
+# Adapt configuration - adaptation:rift-blink
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Double-jump to blink toward where you are looking without consuming a pearl, taking ender pearl damage that decreases by level; sneaking while blinking phases through walls.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 7
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.12
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 1
+# Cooldown between successful Rift Blink triggers in milliseconds.
+# Effect: Higher values reduce blink frequency; lower values allow faster reuse.
+cooldownMillis = 2000
+# Vanilla ender pearl damage applied after a successful level-1 blink.
+# Effect: Higher values make low-level blinks more dangerous.
+pearlDamageBase = 5.0
+# Blink self-damage removed for each level beyond the first.
+# Effect: Higher values make leveling reduce the health cost faster.
+pearlDamageReductionPerLevel = 1.0
+# Minimum ender pearl damage a successful blink can inflict.
+# Effect: Higher values retain more self-damage at high levels.
+minimumPearlDamage = 1.0
+# Blink distance in blocks at level 0 before level scaling.
+# Effect: Higher values make every blink reach further regardless of level.
+baseDistance = 12.0
+# Additional blink distance in blocks granted at max level, scaling linearly with level.
+# Effect: Higher values widen the gap between low-level and max-level blink reach.
+distanceFactor = 20.0
+# Blocks searched downward from the aimed point to prefer landing on solid ground.
+# Effect: Higher values snap blinks to ground from further above it; lower values allow more mid-air blinks.
+groundSnapDepth = 5
+# Velocity carried along the look direction after a blink.
+# Effect: Higher values give a stronger dash feel on arrival; 0 stops the player dead.
+momentumCarry = 0.35
+# Minimum distance a blink must cover to trigger.
+# Effect: Higher values prevent short hops from consuming the blink.
+minBlinkDistance = 1.5
+# Allows a blink triggered while sneaking to phase through walls and obstacles, landing at the farthest open space within range.
+# Effect: True lets sneaking blinks ignore obstructions along the look line; false makes every blink stop at the first obstacle.
+phaseWhileSneaking = true
+

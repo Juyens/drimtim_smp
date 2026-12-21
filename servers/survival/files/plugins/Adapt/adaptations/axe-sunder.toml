@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:axe-sunder
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Axe hits shred a target's armor in stacking layers that fade over time.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Armor points removed per Sunder stack before level scaling.
+# Effect: Higher values make each stack strip more armor.
+shredPerStackBase = 1.5
+# Extra armor points per stack granted by leveling.
+# Effect: Higher values reward leveling with deeper armor shred.
+shredPerStackFactor = 1.5
+# Fraction of each stack's armor shred also removed from armor toughness.
+# Effect: Higher values make Sunder bite harder against heavily armored targets; 0 disables toughness shredding.
+toughnessShredPerStackRatio = 0.5
+# Base maximum Sunder stacks before level scaling.
+# Effect: Higher values allow more stacks at low levels.
+maxStacksBase = 2
+# Additional maximum stacks granted at maximum level.
+# Effect: Higher values let higher levels reach more stacks.
+maxStacksFactor = 3
+# Ticks a Sunder application lasts before that layer decays.
+# Effect: Higher values keep shredded armor down longer between hits.
+durationTicks = 120
+# XP granted per Sunder stack applied.
+# Effect: Higher values accelerate skill progression from shredding armor.
+xpPerStack = 3.0
+

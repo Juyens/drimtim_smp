@@ -1,0 +1,53 @@
+# Adapt configuration - adaptation:sword-lunge-strike
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sprint-attacking with a sword lunges you into the strike with extra reach.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Force base for the sword-lunge-strike adaptation.
+forceBase = 0.35
+# Scaling applied to the sword-lunge-strike adaptation.
+forceFactor = 0.45
+# Controls Reach base for the sword-lunge-strike adaptation.
+reachBase = 0.8
+# Scaling applied to the sword-lunge-strike adaptation.
+reachFactor = 1.8
+# Scaling applied to the sword-lunge-strike adaptation.
+# Effect: Higher values make the reach component carry you farther per strike.
+reachVelocityFactor = 0.12
+# Controls Vertical boost for the sword-lunge-strike adaptation.
+# Effect: Higher values add more lift so the lunge clears ground friction.
+verticalBoost = 0.18
+# How long the bonus entity-reach window lasts after a lunge, in ticks.
+# Effect: Higher values keep the extended attack range active longer per lunge.
+reachWindowTicks = 12.0
+# Hard cap on total horizontal lunge velocity.
+# Effect: Lower values keep the lunge shorter and more controlled.
+maxSurge = 1.1
+# Minimum delay between lunges in milliseconds.
+# Effect: Higher values space out lunges; lower values allow faster repeat lunges.
+cooldownMillis = 350.0
+# XP gain tuning for the sword-lunge-strike adaptation.
+xpPerLunge = 6.0
+

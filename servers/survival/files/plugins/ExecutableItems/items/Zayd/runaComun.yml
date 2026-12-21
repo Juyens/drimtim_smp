@@ -1,0 +1,63 @@
+name: '&#0b74ff&l- &#0b82f8&lR&#0b8ff1&lu&#0a9deb&ln&#0aabe4&la &#0ab9dd&lc&#0ac6d6&lo&#0ad4cf&lm&#09e2c9&lú&#09efc2&ln
+  &#09fdbb&l-'
+lore:
+- §r
+- §§x§0§b§7§4§f§fPuedes usar esta runa mágica
+- §§x§0§a§b§9§d§dcon los aldeanos que están en
+- §§x§0§9§f§d§b§bel spawn principal!
+material: QUARTZ
+glow: false
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+usage: 0
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+itemModel: "calaverita:legacy/comun"
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: false
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  cancel-item-burn: true
+  cancel-rename-anvil: true
+  cancel-item-delete-by-cactus: true
+  cancel-hopper: true
+  cancel-deposit-in-furnace: true
+  cancel-item-craft: true
+  cancel-dropper: true
+  cancel-item-delete-by-lightning: true
+  cancel-dispenser: true
+  cancel-item-craft-no-custom: true
+  cancel-anvil: true
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes: {}

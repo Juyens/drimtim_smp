@@ -1,0 +1,13 @@
+# Adapt configuration - skill:unarmed
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the unarmed skill.
+skillColor = "&e"
+# XP gain tuning for the unarmed skill.
+damageXPMultiplier = 4.5
+# Cooldown between the unarmed skill activations.
+cooldownDelay = 1250
+

@@ -1,0 +1,82 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | For permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+# Vanilla Override Format:
+# 
+#   COST_1->COST_2->RESULT->Minimum Cost->Max Uses->Cooldown Seconds->Price Multiplier->Experience->Per-Player Limit->Restock Cooldown->Biome->Weather->Time->Per-Player Max Uses->Per-Player Max Uses Timer->Preferred Currency->Offered Currency->Restock Window
+# 
+# Currency Fields:
+#   Preferred Currency = replaces emeralds in the cost/input side of vanilla trades.
+#   Offered Currency   = replaces emeralds in the result/output side of vanilla trades.
+# 
+# Examples:
+#   WHEAT:20->EMPTY_SLOT->EMERALD:1->0->0->0->0.0->0->0->10->ALL->ANY->ANY->0->600->EMERALD->DIAMOND:1->DAY
+#   EMPTY_SLOT->EMPTY_SLOT->[global-settings]->0->0->0->0.0->0->0->0->ALL->ANY->ANY->0->600->EMERALD->EMERALD->ANY
+# 
+# Notes:
+#   - EMPTY_SLOT->EMPTY_SLOT->[global-settings] sets the defaults for this profession.
+#   - Specific overrides take priority over global overrides.
+#   - Restock Window: ANY, DAY, or NIGHT. Applies when Restock Cooldown is above 0.
+#   - DAY or NIGHT uses this override's timer in place of the server-wide stock reset.
+#   - Leaving most numeric settings at 0 makes them behave like vanilla/default.
+#   - Preferred Currency affects trades like: 1 Emerald -> 1 Bread.
+#   - Offered Currency affects trades like: 1 Stone -> 1 Emerald.
+Villager-Trade-Stock:
+  Farmer:
+    Overrides: &id001 []
+    Remove-Vanilla-Enchantments: false # By setting this to true, it will remove all Enchanted Books / Enchanted Items from Vanilla Trades.
+    Disable-Villager-Discounting: false # By setting this to true, it will prevent any sort of discounting from villagers.
+  Librarian:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Cartographer:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Cleric:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Armorer:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Weaponsmith:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Toolsmith:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Butcher:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Leatherworker:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Mason:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Fisherman:
+    Overrides:
+      - EMPTY_SLOT->EMPTY_SLOT->[global-settings]->0->0->0->0->0->0->0->ALL->ANY->ANY->0->600->EMERALD->EMERALD->ANY
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Shepherd:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Fletcher:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Wandering-Trader:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false

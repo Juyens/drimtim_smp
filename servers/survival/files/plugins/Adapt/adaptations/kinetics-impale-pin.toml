@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:kinetics-impale-pin
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Spear hits at sweet range pin the target with heavy slowness.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Minimum distance in blocks for a hit to count as sweet range.
+# Effect: Lower values let point-blank hits pin; higher values demand more spacing.
+sweetMin = 3.0
+# Base maximum distance in blocks for the sweet-range band.
+# Effect: Higher values widen the pinning band from level one.
+sweetMaxBase = 5.0
+# Additional maximum sweet-range distance gained as levels increase.
+# Effect: Higher values widen the pinning band further at max level.
+sweetMaxFactor = 1.5
+# Base slowness amplifier applied on a sweet-range pin.
+# Effect: Higher values slow pinned targets more from level one.
+slowTierBase = 0.0
+# Additional slowness amplifier gained as levels increase, rounded to an integer.
+# Effect: Higher values slow pinned targets more at max level.
+slowTierFactor = 2.0
+# Base slowness duration in ticks applied on a pin.
+# Effect: Higher values keep targets pinned longer from level one.
+durationTicksBase = 40.0
+# Additional slowness duration in ticks gained as levels increase.
+# Effect: Higher values keep targets pinned longer at max level.
+durationTicksFactor = 50.0
+# Minimum delay between pins on the same target in milliseconds.
+# Effect: Higher values prevent chain-pinning one target; lower values allow faster re-pins.
+targetCooldownMs = 2500
+

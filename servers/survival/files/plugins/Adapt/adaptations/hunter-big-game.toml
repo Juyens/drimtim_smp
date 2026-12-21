@@ -1,0 +1,42 @@
+# Adapt configuration - adaptation:hunter-big-game
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Deal bonus damage to and reap extra drops from large and boss-class mobs.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 6
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 7
+# Base bonus damage fraction versus big game for the Hunter Big Game Hunter adaptation.
+bonusDamageBase = 0.15
+# Bonus damage fraction gained across levels for the Hunter Big Game Hunter adaptation.
+bonusDamageFactor = 0.45
+# Base per-drop duplication chance versus big game for the Hunter Big Game Hunter adaptation.
+extraDropChanceBase = 0.15
+# Per-drop duplication chance gained across levels for the Hunter Big Game Hunter adaptation.
+extraDropChanceFactor = 0.45
+# Maximum per-drop duplication chance for the Hunter Big Game Hunter adaptation.
+maxExtraDropChance = 0.75
+# Maximum bonus drops duplicated from one big-game kill for the Hunter Big Game Hunter adaptation.
+maxExtraDropsPerKill = 6
+# Xp granted per big-game kill for the Hunter Big Game Hunter adaptation.
+xpPerBigGameKill = 45.0
+

@@ -1,0 +1,72 @@
+name: '&#d6201b&lA&#d01f1a&lR&#ca1e19&lM&#c31d19&lA&#bd1c18&lD&#b71b17&lU&#b11a16&lR&#ab1915&lA
+  &#a41915&lU&#9e1814&lL&#981713&lT&#921612&lI&#8c1511&lM&#851411&lA&#7f1310&lT&#79120f&lE'
+lore: []
+material: LEATHER_HELMET
+glow: false
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: true
+usage: 800
+usageLimit: 800
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+armorColor: 11010822
+dropFeatures:
+  glowDrop: true
+  glowDropColor: RED
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes:
+  attribute1:
+    attribute: GENERIC_ARMOR_TOUGHNESS
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: HEAD
+    uuid: 6f62b1e1-ebbc-4187-829f-3f1875867d97
+  attribute0:
+    attribute: GENERIC_ARMOR
+    operation: ADD_NUMBER
+    amount: 4.0
+    slot: HEAD
+    name: ''
+    uuid: 66efa165-a069-41e6-9132-47cabb6aa305
+  attribute3:
+    attribute: GENERIC_MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: 2.0
+    slot: HEAD
+    uuid: adf30c1a-0502-40a5-a9a8-967c73e0e477
+  attribute2:
+    attribute: GENERIC_KNOCKBACK_RESISTANCE
+    operation: ADD_NUMBER
+    amount: 0.1
+    slot: HEAD
+    uuid: 0f4431ae-fc8f-4c11-b8cb-69ce04dc0626

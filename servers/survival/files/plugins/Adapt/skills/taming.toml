@@ -1,0 +1,19 @@
+# Adapt configuration - skill:taming
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the taming skill.
+skillColor = "&6"
+# XP gain tuning for the taming skill.
+tameXpBase = 65.0
+# Cooldown between the taming skill activations.
+cooldownDelay = 1500
+# XP gain tuning for the taming skill.
+tameDamageXPMultiplier = 8.0
+# XP gain tuning for the taming skill.
+tameSuccessXP = 150.0
+# XP gain tuning for the taming skill.
+petKillXP = 25.0
+

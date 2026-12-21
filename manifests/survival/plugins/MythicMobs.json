@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/MythicMobs/config/config-*.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicMobs/stats.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicMobs/placeholders.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicMobs/packs/CalaveritaLegacy/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicMobs/packs/Ferryman/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicMobs/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

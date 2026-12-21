@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/AdvancedDungeonArena/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedDungeonArena/engine.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedDungeonArena/kits/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedDungeonArena/mobs/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/AdvancedDungeonArena/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

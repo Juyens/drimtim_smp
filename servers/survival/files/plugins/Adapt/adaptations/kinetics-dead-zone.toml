@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:kinetics-dead-zone
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Enemies that crowd inside your spear's dead zone get shoved out, arming a riposte.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base radius of the dead zone around you while holding a spear.
+# Effect: Higher values shove attackers from farther away.
+deadZoneRangeBase = 2.0
+# Additional dead zone radius granted at max level.
+# Effect: Higher values widen the dead zone as the adaptation levels.
+deadZoneRangeFactor = 1.0
+# Base force of the shove applied to crowding attackers.
+# Effect: Higher values throw attackers farther out of the dead zone.
+shoveForceBase = 0.5
+# Additional shove force granted at max level.
+# Effect: Higher values make leveled shoves much stronger.
+shoveForceFactor = 0.6
+# How long the riposte window stays armed after a shove, in ticks.
+# Effect: Higher values give more time to land the boosted counterattack.
+riposteWindowTicks = 30
+# Base damage bonus applied to a riposte strike.
+# Effect: Higher values make counterattacks hit harder at minimum level.
+riposteBonusBase = 0.2
+# Additional riposte damage bonus granted at max level.
+# Effect: Higher values scale counterattack damage with levels.
+riposteBonusFactor = 0.4
+# Minimum milliseconds between dead zone shoves.
+# Effect: Higher values space out shoves; lower values trigger them more often.
+cooldownMs = 3000
+

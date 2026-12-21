@@ -1,0 +1,72 @@
+name: '&#d6201b&lA&#d01f1a&lR&#ca1e19&lM&#c31d19&lA&#bd1c18&lD&#b71b17&lU&#b11a16&lR&#ab1915&lA
+  &#a41915&lU&#9e1814&lL&#981713&lT&#921612&lI&#8c1511&lM&#851411&lA&#7f1310&lT&#79120f&lE'
+lore: []
+material: LEATHER_CHESTPLATE
+glow: false
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: true
+usage: 800
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+armorColor: 7340805
+dropFeatures:
+  glowDrop: true
+  glowDropColor: RED
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes:
+  attribute1:
+    attribute: GENERIC_ARMOR_TOUGHNESS
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: CHEST
+    uuid: 21b17331-a0d8-48a0-8d4a-cb1eba1aa51f
+  attribute0:
+    attribute: GENERIC_ARMOR
+    operation: ADD_NUMBER
+    amount: 9.5
+    slot: CHEST
+    name: ''
+    uuid: 36edb083-7773-43b4-9514-1ef0f3895a45
+  attribute3:
+    attribute: GENERIC_MAX_HEALTH
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: CHEST
+    uuid: 8ca7dba5-0203-43c7-8af7-2173266d9b10
+  attribute2:
+    attribute: GENERIC_KNOCKBACK_RESISTANCE
+    operation: ADD_NUMBER
+    amount: 0.1
+    slot: CHEST
+    uuid: 341298f9-ecf5-46f8-be74-b91a273cbf0f

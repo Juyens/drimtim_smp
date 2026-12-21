@@ -1,0 +1,63 @@
+# Adapt configuration - adaptation:discovery-insight
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Study creatures at a glance with a floating name, health bar, and personal damage numbers.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 2
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.2
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Distance/area limit used by the discovery-insight adaptation.
+rangeBase = 6.0
+# Scaling applied to the discovery-insight adaptation.
+rangeFactor = 18.0
+# Display scale gained per block of distance so the HUD keeps a constant on-screen size.
+# Effect: Higher values make the HUD larger at range.
+hudScalePerBlock = 0.22
+# Minimum HUD display scale.
+# Effect: Higher values keep the HUD larger up close.
+hudMinScale = 0.5
+# Maximum HUD display scale.
+# Effect: Higher values let the HUD grow larger at long range.
+hudMaxScale = 4.0
+# Controls Health bar segments for the discovery-insight adaptation.
+# Effect: Higher values render a finer-grained health bar.
+healthBarSegments = 12
+# Shows floating damage numbers when you hit creatures.
+showDamageNumbers = true
+# Vertical drift of damage numbers over their lifetime.
+# Effect: Higher values make numbers float up further.
+damageNumberRise = 0.7
+# Lifetime of damage numbers in ticks.
+# Effect: Higher values keep numbers on screen longer.
+damageNumberLifeTicks = 16
+# Maximum damage numbers spawned per scheduler tick, capped internally at 16.
+# Effect: Lower values reduce cosmetic display work during dense combat without changing damage.
+maxDamageNumbersPerTick = 16
+# XP gain tuning for the discovery-insight adaptation.
+xpPerInspection = 3.0
+# Cooldown between inspection XP grants in milliseconds.
+# Effect: Higher values slow inspection XP gain.
+xpCooldownMs = 10000
+# Maximum viewers examined per scheduler tick, capped internally at 32.
+# Effect: Higher values refresh Insight faster on large servers but increase player and target owned work.
+maxPlayersPerPass = 32
+

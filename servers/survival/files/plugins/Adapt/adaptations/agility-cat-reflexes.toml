@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:agility-cat-reflexes
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A chance while sprinting to dodge incoming projectiles entirely.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base projectile dodge chance while sprinting before level scaling.
+# Effect: Higher values dodge more arrows even at low level.
+dodgeChanceBase = 0.08
+# Additional projectile dodge chance granted at max level.
+# Effect: Higher values widen the dodge-chance gain from leveling.
+dodgeChanceFactor = 0.3
+# Hard cap on projectile dodge chance regardless of level.
+# Effect: Higher values allow a higher maximum dodge rate.
+maxDodgeChance = 0.35
+# Experience granted per dodged projectile.
+# Effect: Higher values reward dodging with more skill xp.
+xpPerDodge = 4.0
+

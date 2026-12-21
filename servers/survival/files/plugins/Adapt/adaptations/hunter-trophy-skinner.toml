@@ -1,0 +1,50 @@
+# Adapt configuration - adaptation:hunter-trophy-skinner
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Precision kills can grant bonus trophy drops and occasional heads from elite targets.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.8
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+dropChanceBase = 0.14
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+dropChanceFactor = 0.3
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+maxDropChance = 0.5
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+headChanceBase = 0.015
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+headChanceFactor = 0.08
+# Chance for the hunter-trophy-skinner adaptation to trigger.
+maxHeadChance = 0.12
+# Controls Trophy amount base for the hunter-trophy-skinner adaptation.
+trophyAmountBase = 1.0
+# Scaling applied to the hunter-trophy-skinner adaptation.
+trophyAmountFactor = 2.0
+# Distance/area limit used by the hunter-trophy-skinner adaptation.
+minimumRangeBase = 18.0
+# Scaling applied to the hunter-trophy-skinner adaptation.
+minimumRangeFactor = 10.0
+# XP gain tuning for the hunter-trophy-skinner adaptation.
+xpPerTrophy = 16.0
+

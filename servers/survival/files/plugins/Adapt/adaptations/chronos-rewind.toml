@@ -1,0 +1,51 @@
+# Adapt configuration - adaptation:chronos-rewind
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sneak and swap hands to mark a moment in time, then do it again within the window to snap back with health and hunger restored.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 6
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.4
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Controls Play clock sounds for the chronos-rewind adaptation.
+playClockSounds = true
+# Food points consumed when a rewind completes.
+# Effect: Higher values make each rewind cost more hunger; 0 disables the cost.
+hungerCost = 6
+# Window in milliseconds after marking a snapshot during which the rewind can be completed.
+# Effect: Higher values give more time to trigger the snap back.
+snapshotWindowMillis = 10000
+# Base cooldown in milliseconds applied after a completed rewind.
+# Effect: Higher values force longer waits between rewinds.
+baseCooldownMillis = 45000
+# Cooldown reduction in milliseconds per adaptation level.
+# Effect: Higher values make leveling shorten the cooldown faster.
+cooldownReductionPerLevelMillis = 4000
+# Lowest possible cooldown in milliseconds regardless of level.
+# Effect: Higher values keep a floor under cooldown reduction.
+minimumCooldownMillis = 15000
+# XP granted when a rewind completes.
+# Effect: Higher values grant more skill XP per rewind.
+xpOnRewind = 18.0
+# Extra XP granted per adaptation level on rewind.
+# Effect: Higher values scale rewind XP with level faster.
+xpPerLevel = 3.0
+

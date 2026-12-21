@@ -91,6 +91,24 @@
       "path": "libraries/**",
       "to": "ignore",
       "note": "downloaded by Paper"
+    },
+    {
+      "path": "ActualizarResourcePack.py",
+      "to": "git"
+    },
+    {
+      "path": "ActualizarResourcePack.cmd",
+      "to": "git"
+    },
+    {
+      "path": "resourcepack-assets/**",
+      "to": "ignore",
+      "note": "Purchased and private resource pack assets"
+    },
+    {
+      "path": "Calaverita-ResourcePack-26.2.zip",
+      "to": "ignore",
+      "note": "Generated private resource pack"
     }
   ],
   "secrets": [

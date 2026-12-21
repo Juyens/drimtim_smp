@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:tragoul-last-rites
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# A killing blow leaves you at 1 HP as a fleeting spirit instead of dying.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 6
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.85
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 6
+# Duration in ticks of the spirit state after defying death.
+# Effect: Higher values keep the protection window open longer.
+spiritDurationTicks = 60
+# Amplifier of the resistance effect during the spirit state.
+# Effect: Higher values reduce more damage while in spirit form.
+resistanceAmplifier = 3
+# Radius in which hostile mob targets locked onto you are cleared.
+# Effect: Higher values shake off pursuers from further away.
+targetClearRadius = 12.0
+# Cooldown in milliseconds before level scaling.
+# Effect: Higher values make death defiance rarer.
+cooldownMillisBase = 600000.0
+# Cooldown reduction in milliseconds granted at max level.
+# Effect: Higher values let high levels defy death more often.
+cooldownMillisFactor = 300000.0
+# XP granted per death defied.
+# Effect: Higher values accelerate skill progression from this adaptation.
+xpPerSave = 120.0
+

@@ -1,0 +1,1109 @@
+# ➥ Items that can be obtained with the command /vegas decorations give <player> <id>
+#    For example: /vegas decorations give MineShimado chair_1
+#    You can also simply select them from the menu /vegas decorations
+Decoration items:
+  billiard_1:  # Any custom name
+    slot: 10
+    page: 1
+    material: 'PRISMARINE_BRICKS'  # Material of the item itself. And what will be located in the head of the invisible armor stand.
+    title: '#00FF79&lBILLIARD TABLE [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'  # The material that will be located at the installation site.
+    custom-model-data: 160101
+    permission: ''  # If it is specified and the player does not have it, he will not be able to take it
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_2:
+    slot: 11
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#00FF79&lBILLIARD TABLE [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160102
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_3:
+    slot: 12
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#00FF79&lBILLIARD TABLE [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160103
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_4:
+    slot: 13
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#00FF79&lBILLIARD TABLE [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160104
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_5:
+    slot: 14
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#00FF79&lBILLIARD TABLE [5]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160105
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cue_stand_1:
+    slot: 15
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFD370&lCUE STAND [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160201
+    permission: ''
+    price: 1000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cue_stand_2:
+    slot: 16
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFD370&lCUE STAND [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160202
+    permission: ''
+    price: 1000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_lamp_1:
+    slot: 19
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#A9FF00&lBILLIARD LAMP [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160301
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_lamp_2:
+    slot: 20
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#A9FF00&lBILLIARD LAMP [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160302
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  billiard_lamp_3:
+    slot: 21
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#A9FF00&lBILLIARD LAMP [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160303
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cashier_machine_1:
+    slot: 22
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFE36C&lCASHIER MACHINE [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160401
+    permission: ''
+    price: 2000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cashier_machine_2:
+    slot: 23
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFE36C&lCASHIER MACHINE [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160402
+    permission: ''
+    price: 2000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cashier_machine_3:
+    slot: 24
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFE36C&lCASHIER MACHINE [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160403
+    permission: ''
+    price: 2000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chandelier:
+    slot: 25
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#FFCE00&lCHANDELIER'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162301
+    permission: ''
+    price: 7000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chips_1:
+    slot: 28
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F1D149&lCHIPS [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160601
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chips_2:
+    slot: 29
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F1D149&lCHIPS [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160602
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chips_3:
+    slot: 30
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F1D149&lCHIPS [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160603
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chips_4:
+    slot: 31
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F1D149&lCHIPS [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160604
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chips_5:
+    slot: 32
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F1D149&lCHIPS [5]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160605
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_1:
+    slot: 33
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160501
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_2:
+    slot: 34
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160502
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_3:
+    slot: 37
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160503
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_4:
+    slot: 38
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160504
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_5:
+    slot: 39
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [5]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160505
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_6:
+    slot: 40
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [6]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160506
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_7:
+    slot: 41
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [7]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160507
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  cards_8:
+    slot: 42
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lCARDS [8]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160508
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  fence_rope:
+    slot: 43
+    page: 1
+    material: 'PRISMARINE_BRICKS'
+    title: '#F15049&lFENCE ROPE'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161303
+    permission: ''
+    price: 150.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  fence_1:
+    slot: 10
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&6&lFENCE [GOLDEN]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161301
+    permission: ''
+    price: 150.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  fence_2:
+    slot: 11
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#C4FFFD&lFENCE [SILVER]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161302
+    permission: ''
+    price: 150.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  dice_1:
+    slot: 12
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lDICE [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160701
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  dice_2:
+    slot: 13
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lDICE [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160702
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  dice_3:
+    slot: 14
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&f&lDICE [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160703
+    permission: ''
+    price: 50.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  trash_can_1:
+    slot: 15
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#888888&lTRASH CAN [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161201
+    permission: ''
+    price: 400.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  trash_can_2:
+    slot: 16
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#888888&lTRASH CAN [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161202
+    permission: ''
+    price: 400.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  money_1:
+    slot: 19
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&a&lMONEY [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160801
+    permission: ''
+    price: 200.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  money_2:
+    slot: 20
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&a&lMONEY [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160802
+    permission: ''
+    price: 200.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  money_3:
+    slot: 21
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&a&lMONEY [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160803
+    permission: ''
+    price: 200.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  money_4:
+    slot: 22
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '&a&lMONEY [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 160804
+    permission: ''
+    price: 200.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  suitcase_1:
+    slot: 23
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#8CC800&lSUITCASE [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160901
+    permission: ''
+    price: 10000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  suitcase_2:
+    slot: 24
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#8CC800&lSUITCASE [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160902
+    permission: ''
+    price: 10000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  suitcase_3:
+    slot: 25
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#8CC800&lSUITCASE [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 160903
+    permission: ''
+    price: 10000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  table_1:
+    slot: 28
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CF9700&lTABLE [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161801
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  table_2:
+    slot: 29
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CF9700&lTABLE [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161802
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  table_3:
+    slot: 30
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CF9700&lTABLE [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161803
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  table_4:
+    slot: 31
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CF9700&lTABLE [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161804
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_brown_1:
+    slot: 32
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lSOFA [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161601
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_brown_2:
+    slot: 33
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lSOFA [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161602
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_brown_3:
+    slot: 34
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lSOFA [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161603
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_red_1:
+    slot: 37
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lSOFA [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161701
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_red_2:
+    slot: 38
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lSOFA [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161702
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  sofa_red_3:
+    slot: 39
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lSOFA [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161703
+    permission: ''
+    price: 5000.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_brown_1:
+    slot: 40
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lCHAIR [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161401
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_brown_2:
+    slot: 41
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lCHAIR [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161402
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_brown_3:
+    slot: 42
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lCHAIR [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161403
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_brown_4:
+    slot: 43
+    page: 2
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lCHAIR [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161404
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_brown_5:
+    slot: 10
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#CAA135&lCHAIR [5]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161405
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_red_1:
+    slot: 11
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lCHAIR [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161501
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_red_2:
+    slot: 12
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lCHAIR [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161502
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_red_3:
+    slot: 13
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lCHAIR [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161503
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_red_4:
+    slot: 14
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lCHAIR [4]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161504
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  chair_red_5:
+    slot: 15
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF3939&lCHAIR [5]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 161505
+    permission: ''
+    price: 2500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  seat_red:
+    slot: 16
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '&c&lSEAT [RED]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162401
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  seat_green:
+    slot: 19
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#4AC300&lSEAT [GREEN]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162402
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  seat_yellow:
+    slot: 20
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#CCD700&lSEAT [YELLOW]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162403
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  seat_blue:
+    slot: 21
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#3987FF&lSEAT [BLUE]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162404
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  seat_black:
+    slot: 22
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#646464&lSEAT [BLACK]'
+    lore: []
+    glowing: false
+    material-to-place: 'BARRIER'
+    custom-model-data: 162405
+    permission: ''
+    price: 1500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  closed_sign_1:
+    slot: 23
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '&c&lCLOSED SIGN [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161001
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  closed_sign_2:
+    slot: 24
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '&c&lCLOSED SIGN [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161002
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  closed_sign_3:
+    slot: 25
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '&c&lCLOSED SIGN [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161003
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  opened_sign_1:
+    slot: 28
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#55CF42&lOPENED SIGN [1]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161101
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  opened_sign_2:
+    slot: 29
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#55CF42&lOPENED SIGN [2]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161102
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  opened_sign_3:
+    slot: 30
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#55CF42&lOPENED SIGN [3]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161103
+    permission: ''
+    price: 100.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_hearts_off:
+    slot: 31
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF64C2&lNEON LAMP - HEARTS [OFF]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161901
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_hearts_on:
+    slot: 32
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF64C2&lNEON LAMP - HEARTS [ON]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161902
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_hearts_animated:
+    slot: 33
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FF64C2&lNEON LAMP - HEARTS [ANIMATED]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 161903
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_diamonds_off:
+    slot: 34
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FC2245&lNEON LAMP - DIAMONDS [OFF]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162001
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_diamonds_on:
+    slot: 37
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FC2245&lNEON LAMP - DIAMONDS [ON]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162002
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_diamonds_animated:
+    slot: 38
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#FC2245&lNEON LAMP - DIAMONDS [ANIMATED]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162003
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_clubs_off:
+    slot: 39
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#696969&lNEON LAMP - CLUBS [OFF]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162101
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_clubs_on:
+    slot: 40
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#696969&lNEON LAMP - CLUBS [ON]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162102
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_clubs_animated:
+    slot: 41
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#696969&lNEON LAMP - CLUBS [ANIMATED]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162103
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_spades_off:
+    slot: 42
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#070088&lNEON LAMP - SPADES [OFF]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162201
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_spades_on:
+    slot: 43
+    page: 3
+    material: 'PRISMARINE_BRICKS'
+    title: '#070088&lNEON LAMP - SPADES [ON]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162202
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'
+  neon_lamp_spades_animated:
+    slot: 10
+    page: 4
+    material: 'PRISMARINE_BRICKS'
+    title: '#070088&lNEON LAMP - SPADES [ANIMATED]'
+    lore: []
+    glowing: false
+    material-to-place: 'AIR'
+    custom-model-data: 162203
+    permission: ''
+    price: 500.0
+    lore-gui:
+      - '&fPrice: &e%price%&6$'

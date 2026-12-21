@@ -1,0 +1,35 @@
+EntityType: iron_golem
+DisplayName:
+  Value: Gólem de hierro
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.25
+    PerLevel: 0.0025
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 15.0
+    PerLevel: 0.75
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 100.0
+    PerLevel: 5.0
+    Min: 0.0
+    Max: 1000.0

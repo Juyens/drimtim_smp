@@ -1,0 +1,48 @@
+# Adapt configuration - adaptation:agility-wind-up
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Get faster the longer you sprint.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 2
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.65
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 8
+# Duration or timing used by the agility-wind-up adaptation.
+windupTicksSlowest = 180.0
+# Duration or timing used by the agility-wind-up adaptation.
+windupTicksFastest = 60.0
+# Controls Windup speed base for the agility-wind-up adaptation.
+windupSpeedBase = 0.22
+# Scaling applied to the agility-wind-up adaptation.
+windupSpeedLevelMultiplier = 0.225
+# Scales the relative movement-speed modifier gained from windup speed increase while sprinting.
+# Effect: Higher values produce a stronger relative speed bonus.
+walkSpeedBonusScalar = 0.75
+# Smooths the relative movement-speed modifier toward the windup target bonus each tick.
+# Effect: Higher values ramp faster; lower values feel softer.
+walkSpeedLerpPerTick = 0.45
+# Effective walk-speed ceiling expressed against the 0.2 vanilla base; the relative movement-speed bonus is capped at maxWalkSpeed / 0.2 - 1.
+# Effect: Higher values raise the relative bonus cap for faster grounded sprinting.
+maxWalkSpeed = 0.35
+# Minimum horizontal movement speed required for max-speed stat credit.
+# Effect: Higher values require clearer movement before counting max-speed ticks.
+movementVelocityThreshold = 0.015
+

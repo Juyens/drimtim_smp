@@ -1,0 +1,41 @@
+Name: Priest
+Description: []
+Permission_Required: false
+Icon:
+  Material: minecraft:blaze_rod
+  Lore: []
+Commands: []
+Cost:
+  vault: 4500.0
+Attributes:
+  movement_speed:
+    Amount: 0.15
+    Multiplier: true
+  max_health:
+    Amount: -4.0
+    Multiplier: false
+Potion_Effects:
+  regeneration: 1
+Equipment:
+  HEAD: '{count:1,id:"minecraft:golden_helmet"}'
+  CHEST: '{count:1,id:"minecraft:golden_chestplate"}'
+  LEGS: '{count:1,id:"minecraft:golden_leggings"}'
+  FEET: '{count:1,id:"minecraft:golden_boots"}'
+Inventory:
+  '0': '{components:{"minecraft:enchantments":{"minecraft:bane_of_arthropods":5,"minecraft:smite":5}},count:1,id:"minecraft:golden_sword"}'
+  '1': '{count:64,id:"minecraft:cooked_beef"}'
+  '18': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '19': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '20': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '21': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Smite",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15137535,custom_effects:[{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_damage",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '22': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Smite",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15137535,custom_effects:[{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_damage",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '23': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Smite",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15137535,custom_effects:[{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:2b,duration:1,id:"minecraft:instant_damage",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '24': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '25': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '26': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:splash_potion"}'
+  '27': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'
+  '28': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'
+  '29': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Health",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:absorption",show_icon:1b},{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:health_boost",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'
+  '33': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'
+  '34': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'
+  '35': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"#5EDEFD",italic:0b,obfuscated:0b,strikethrough:0b,text:"Holy Bomb of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:20,id:"minecraft:instant_health",show_icon:1b},{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:10,id:"minecraft:lingering_potion"}'

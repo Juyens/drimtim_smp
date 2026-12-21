@@ -1,0 +1,35 @@
+EntityType: trader_llama
+DisplayName:
+  Value: Llama ambulante
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.17499999701976776
+    PerLevel: 0.0017499999701976778
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 24.0
+    PerLevel: 1.2000000000000002
+    Min: 0.0
+    Max: 1000.0

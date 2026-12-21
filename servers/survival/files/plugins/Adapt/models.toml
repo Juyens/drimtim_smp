@@ -1,0 +1,1265 @@
+# advancement
+[advancement]
+
+[advancement.tragoul]
+
+[advancement.tragoul.challenge_trag_100k]
+      material = "NETHER_STAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.tragoul.challenge_trag_10k]
+      material = "CRIMSON_STEM"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.tragoul.challenge_trag_hits_5k]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.tragoul.challenge_trag_hits_500]
+      material = "ROTTEN_FLESH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.tragoul.challenge_trag_1k]
+      material = "CRIMSON_ROOTS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting]
+
+[advancement.enchanting.challenge_enchant_total_500]
+      material = "EXPERIENCE_BOTTLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_5k]
+      material = "KNOWLEDGE_BOOK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_power_100]
+      material = "EXPERIENCE_BOTTLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_power_1k]
+      material = "ENCHANTING_TABLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_high_250]
+      material = "ENCHANTED_BOOK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_1k]
+      material = "CRAFTING_TABLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_high_25]
+      material = "BOOKSHELF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.enchanting.challenge_enchant_total_5k]
+      material = "DRAGON_BREATH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether]
+
+[advancement.nether.challenge_nether_500]
+      material = "NETHER_STAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_boss_1]
+      material = "NETHER_STAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_dmg_5k]
+      material = "SOUL_LANTERN"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_nether_50]
+      material = "WITHER_SKELETON_SKULL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_skel_25]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_boss_10]
+      material = "BEACON"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_nether_5k]
+      material = "BEACON"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_dmg_500]
+      material = "WITHER_ROSE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_roses_10]
+      material = "WITHER_ROSE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_roses_100]
+      material = "FLOWER_POT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.nether.challenge_wither_skel_250]
+      material = "WITHER_SKELETON_SKULL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism]
+
+[advancement.herbalism.challenge_plant_100]
+      material = "WHEAT_SEEDS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_eat_100]
+      material = "COOKED_BEEF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_eat_1000]
+      material = "COOKED_BEEF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_plant_1k]
+      material = "BEETROOT_SEEDS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_compost_500]
+      material = "BONE_MEAL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_shear_50]
+      material = "SHEARS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_shear_250]
+      material = "WHITE_WOOL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_eat_10000]
+      material = "COOKED_BEEF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_compost_50]
+      material = "COMPOSTER"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.harvest_100]
+      material = "COOKED_BEEF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.harvest_1000]
+      material = "COOKED_BEEF"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.herbalism.challenge_plant_5k]
+      material = "GOLDEN_CARROT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe]
+
+[advancement.pickaxe.challenge_pick_damage_1k]
+      material = "GOLDEN_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pick_value_5k]
+      material = "RAW_IRON"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pick_damage_10k]
+      material = "DIAMOND_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pick_value_50k]
+      material = "RAW_GOLD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pickaxe_50k]
+      material = "IRON_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pickaxe_5k]
+      material = "STONE_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pick_ores_5k]
+      material = "DIAMOND_ORE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pickaxe_1k]
+      material = "WOODEN_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.pickaxe.challenge_pick_ores_500]
+      material = "IRON_ORE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect]
+
+[advancement.architect.challenge_place_5k]
+      material = "BRICK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_demolish_val_5k]
+      material = "TNT_MINECART"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_place_1k]
+      material = "BRICK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_place_50k]
+      material = "NETHER_BRICK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_demolish_500]
+      material = "IRON_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_demolish_5k]
+      material = "TNT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_high_build_1k]
+      material = "LIGHTNING_ROD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_demolish_val_50k]
+      material = "END_CRYSTAL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_value_placed_10k]
+      material = "GOLD_INGOT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_value_placed_100k]
+      material = "DIAMOND"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.architect.challenge_high_build_100]
+      material = "SCAFFOLDING"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes]
+
+[advancement.axes.challenge_chop_1k]
+      material = "WOODEN_AXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_chop_5k]
+      material = "STONE_AXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_axe_value_50k]
+      material = "DARK_OAK_LOG"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_leaves_500]
+      material = "OAK_LEAVES"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_axe_damage_1k]
+      material = "GOLDEN_AXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_axe_value_5k]
+      material = "OAK_LOG"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_leaves_5k]
+      material = "AZALEA_LEAVES"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_chop_50k]
+      material = "IRON_AXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.axes.challenge_axe_damage_10k]
+      material = "DIAMOND_AXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords]
+
+[advancement.swords.challenge_sword_1k]
+      material = "IRON_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_dmg_1k]
+      material = "GOLDEN_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_crit_50]
+      material = "GOLDEN_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_heavy_25]
+      material = "DIAMOND_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_dmg_10k]
+      material = "NETHERITE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_heavy_250]
+      material = "NETHERITE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_100]
+      material = "WOODEN_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_crit_500]
+      material = "NETHERITE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_10k]
+      material = "DIAMOND_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_kills_50]
+      material = "IRON_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.swords.challenge_sword_kills_500]
+      material = "DIAMOND_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos]
+
+[advancement.chronos.challenge_active_dist_10k]
+      material = "RECOVERY_COMPASS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_active_dist_1k]
+      material = "COMPASS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_active_dist_100k]
+      material = "LODESTONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_chronos_1h]
+      material = "CLOCK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_chronos_24h]
+      material = "COMPASS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_beds_10]
+      material = "WHITE_BED"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_beds_100]
+      material = "RED_BED"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_chronos_tp_50]
+      material = "ENDER_PEARL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.chronos.challenge_chronos_tp_500]
+      material = "CHORUS_FRUIT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift]
+
+[advancement.rift.challenge_rift_enderman_50]
+      material = "ENDER_PEARL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_enderman_500]
+      material = "END_STONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_50]
+      material = "ENDER_PEARL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_dragon_500]
+      material = "DRAGON_BREATH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_crystal_100]
+      material = "BEACON"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_pearls_500]
+      material = "ENDER_EYE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_500]
+      material = "ENDER_EYE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_dragon_5k]
+      material = "DRAGON_HEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_crystal_10]
+      material = "END_CRYSTAL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_pearls_50]
+      material = "ENDER_PEARL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.rift.challenge_rift_5k]
+      material = "END_CRYSTAL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing]
+
+[advancement.brewing.brewsplash_1k]
+      material = "SPLASH_POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_5k]
+      material = "POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_stands_50]
+      material = "BLAZE_ROD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_strong_25]
+      material = "GLOWSTONE_DUST"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_strong_250]
+      material = "DRAGON_BREATH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_stands_10]
+      material = "BREWING_STAND"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.brewsplash_5k]
+      material = "SPLASH_POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_1k]
+      material = "POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_splash_hits_50]
+      material = "SPLASH_POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.brewing.challenge_brew_splash_hits_500]
+      material = "LINGERING_POTION"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged]
+
+[advancement.ranged.challenge_ranged_dist_5k]
+      material = "ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_kills_500]
+      material = "TARGET"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_longshot_25]
+      material = "SPYGLASS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_100]
+      material = "ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_kills_50]
+      material = "TIPPED_ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_dmg_1k]
+      material = "BOW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_dist_50k]
+      material = "SPECTRAL_ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_1k]
+      material = "SPECTRAL_ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_10k]
+      material = "CROSSBOW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_longshot_250]
+      material = "ENDER_EYE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.ranged.challenge_ranged_dmg_10k]
+      material = "CROSSBOW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking]
+
+[advancement.blocking.challenge_block_proj_1k]
+      material = "SPECTRAL_ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_melee_5k]
+      material = "NETHERITE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_melee_500]
+      material = "IRON_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_5k]
+      material = "CHAINMAIL_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_50k]
+      material = "IRON_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_1k]
+      material = "LEATHER_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_dmg_1k]
+      material = "IRON_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_dmg_10k]
+      material = "NETHERITE_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_proj_100]
+      material = "ARROW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_heavy_50]
+      material = "DIAMOND_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.blocking.challenge_block_heavy_500]
+      material = "NETHERITE_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting]
+
+[advancement.crafting.challenge_craft_5k]
+      material = "CRAFTING_TABLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_value_10k]
+      material = "GOLD_INGOT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_50k]
+      material = "CRAFTING_TABLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_1k]
+      material = "CRAFTING_TABLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_value_100k]
+      material = "DIAMOND"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_tools_25]
+      material = "IRON_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_tools_250]
+      material = "DIAMOND_PICKAXE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_armor_25]
+      material = "IRON_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.crafting.challenge_craft_armor_250]
+      material = "DIAMOND_CHESTPLATE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery]
+
+[advancement.discovery.challenge_discover_foods_30]
+      material = "GOLDEN_APPLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_foods_10]
+      material = "APPLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_blocks_250]
+      material = "STONE_BRICKS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_mobs_25]
+      material = "EGG"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_biomes_40]
+      material = "FILLED_MAP"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_items_50]
+      material = "ITEM_FRAME"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_mobs_75]
+      material = "SPAWNER"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_items_250]
+      material = "CHEST"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_blocks_50]
+      material = "GRASS_BLOCK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.discovery.challenge_discover_biomes_10]
+      material = "MAP"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne]
+
+[advancement.seaborne.challenge_swim_20k]
+      material = "TRIDENT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_drowned_25]
+      material = "ROTTEN_FLESH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_underwater_blocks_1k]
+      material = "CONDUIT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_guardian_10]
+      material = "PRISMARINE_SHARD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_swim_1nm]
+      material = "TURTLE_HELMET"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_fish_250]
+      material = "TROPICAL_FISH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_drowned_250]
+      material = "TRIDENT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_fish_25]
+      material = "FISHING_ROD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_guardian_100]
+      material = "SEA_LANTERN"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_swim_5k]
+      material = "HEART_OF_THE_SEA"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.seaborne.challenge_underwater_blocks_100]
+      material = "PRISMARINE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation]
+
+[advancement.excavation.challenge_excavate_1k]
+      material = "WOODEN_SHOVEL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_damage_10k]
+      material = "DIAMOND_SHOVEL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_value_50k]
+      material = "BRICK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_value_5k]
+      material = "CLAY_BALL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_gravel_5k]
+      material = "FLINT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_excavate_5k]
+      material = "KNOWLEDGE_BOOK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_excavate_50k]
+      material = "STONE_SHOVEL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_gravel_500]
+      material = "GRAVEL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.excavation.challenge_dig_damage_1k]
+      material = "GOLDEN_SHOVEL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth]
+
+[advancement.stealth.challenge_stealth_dmg_500]
+      material = "STONE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_stealth_dmg_5k]
+      material = "NETHERITE_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_sneak_1k]
+      material = "LEATHER_LEGGINGS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_stealth_kills_100]
+      material = "WITHER_ROSE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_stealth_arrows_500]
+      material = "CROSSBOW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_stealth_kills_10]
+      material = "SKELETON_SKULL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_sneak_5k]
+      material = "CHAINMAIL_LEGGINGS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_stealth_arrows_50]
+      material = "BOW"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.stealth.challenge_sneak_20k]
+      material = "NETHERITE_LEGGINGS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed]
+
+[advancement.unarmed.challenge_unarmed_kills_250]
+      material = "ZOMBIE_HEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_kills_25]
+      material = "ROTTEN_FLESH"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_heavy_25]
+      material = "TNT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_crit_25]
+      material = "SUGAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_1k]
+      material = "BLAZE_POWDER"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_heavy_250]
+      material = "END_CRYSTAL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_100]
+      material = "FIRE_CHARGE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_dmg_1k]
+      material = "FIRE_CHARGE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_dmg_10k]
+      material = "BLAZE_ROD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_10k]
+      material = "NETHER_STAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.unarmed.challenge_unarmed_crit_250]
+      material = "FERMENTED_SPIDER_EYE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility]
+
+[advancement.agility.challenge_agility_swim_10k]
+      material = "HEART_OF_THE_SEA"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_sprint_dist_5k]
+      material = "GOLDEN_BOOTS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_agility_swim_1k]
+      material = "LILY_PAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_agility_sneak_500]
+      material = "LEATHER_LEGGINGS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_sprint_dist_50k]
+      material = "DIAMOND_BOOTS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_fly_10k]
+      material = "ELYTRA"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_move_1k]
+      material = "LEATHER_BOOTS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_sprint_marathon]
+      material = "GOLDEN_BOOTS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_agility_sneak_5k]
+      material = "IRON_LEGGINGS"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.agility.challenge_fly_1k]
+      material = "FEATHER"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter]
+
+[advancement.hunter.challenge_kills_5k]
+      material = "WITHER_SKELETON_SKULL"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_creeper_conqueror]
+      material = "CREEPER_HEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_creeper_annihilator]
+      material = "TNT"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_boss_1]
+      material = "DRAGON_HEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_intermediate_hunter]
+      material = "IRON_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_kills_500]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_novice_hunter]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_advanced_hunter]
+      material = "DIAMOND_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.hunter.challenge_boss_10]
+      material = "NETHER_STAR"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming]
+
+[advancement.taming.challenge_pet_dmg_500]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_pet_kills_250]
+      material = "GOLDEN_APPLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_taming_50]
+      material = "NAME_TAG"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_taming_500]
+      material = "GOLDEN_APPLE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_tamed_100]
+      material = "NAME_TAG"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_taming_10]
+      material = "LEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_pet_kills_25]
+      material = "BONE"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_tamed_10]
+      material = "LEAD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[advancement.taming.challenge_pet_dmg_5k]
+      material = "DIAMOND_SWORD"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+# snippets
+[snippets]
+
+[snippets.gui]
+
+[snippets.gui.welcome]
+      material = "DIAMOND"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+[snippets.gui.welcomeback]
+      material = "DIAMOND"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+# architect
+[architect]
+
+[architect.elevator]
+
+[architect.elevator.item]
+      material = "NOTE_BLOCK"
+      model = 0.0
+      modelKey = "minecraft:empty"
+
+# skill
+[skill]
+
+[skill.tragoul]
+    material = "CRIMSON_ROOTS"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.enchanting]
+    material = "KNOWLEDGE_BOOK"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.nether]
+    material = "NETHER_STAR"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.herbalism]
+    material = "WHEAT"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.pickaxe]
+    material = "NETHERITE_PICKAXE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.architect]
+    material = "SMITHING_TABLE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.axes]
+    material = "GOLDEN_AXE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.swords]
+    material = "DIAMOND_SWORD"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.chronos]
+    material = "CLOCK"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.rift]
+    material = "ENDER_EYE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.brewing]
+    material = "LINGERING_POTION"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.ranged]
+    material = "CROSSBOW"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.blocking]
+    material = "SHIELD"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.crafting]
+    material = "CRAFTING_TABLE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.discovery]
+    material = "FILLED_MAP"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.seaborne]
+    material = "TRIDENT"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.excavation]
+    material = "DIAMOND_SHOVEL"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.stealth]
+    material = "WITHER_ROSE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.unarmed]
+    material = "FIRE_CHARGE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.agility]
+    material = "FEATHER"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.hunter]
+    material = "BONE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.kinetics]
+    material = "MACE"
+    model = 0.0
+    modelKey = "minecraft:empty"
+
+[skill.taming]
+    material = "LEAD"
+    model = 0.0
+    modelKey = "minecraft:empty"
+

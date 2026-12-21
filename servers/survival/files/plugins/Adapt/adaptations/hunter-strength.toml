@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:hunter-strength
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Gain strength when struck, at the cost of hunger.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.4
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 8
+# Controls Use consumable for the hunter-strength adaptation.
+useConsumable = false
+# Controls Poison penalty for the hunter-strength adaptation.
+poisonPenalty = true
+# Controls Stack hunger penalty for the hunter-strength adaptation.
+stackHungerPenalty = false
+# Controls Stack poison penalty for the hunter-strength adaptation.
+stackPoisonPenalty = false
+# Controls Stack buff for the hunter-strength adaptation.
+stackBuff = false
+# Controls Base effectby level for the hunter-strength adaptation.
+baseEffectbyLevel = 25
+# Controls Base hunger from level for the hunter-strength adaptation.
+baseHungerFromLevel = 10
+# Controls Base poison from level for the hunter-strength adaptation.
+basePoisonFromLevel = 6
+# Duration or timing used by the hunter-strength adaptation.
+baseHungerDuration = 50
+# Controls Consumable for the hunter-strength adaptation.
+# Effect: Changing this alters the identifier or text used by the feature.
+consumable = "ROTTEN_FLESH"
+

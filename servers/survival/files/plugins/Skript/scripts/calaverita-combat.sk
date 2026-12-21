@@ -1,0 +1,120 @@
+# Calaverita - combat tagging and the magic mirror
+options:
+    combat-duration: 15 seconds
+    mirror-warmup-ticks: 60
+    mirror-spawn-world: world
+
+# The EI ID is stored on each real item by ExecutableItems.
+function calaveritaEIId(i: itemtype) :: text:
+    set {_id} to text data tag "executableitems:ei-id" of {_i}
+    if {_id} is not set:
+        return ""
+    return lowercase {_id}
+
+function calaveritaInCombat(p: player) :: boolean:
+    set {_id} to uuid of {_p}
+    if {calaverita::combat::%{_id}%} is not set:
+        return false
+    if difference between now and {calaverita::combat::%{_id}%} < {@combat-duration}:
+        return true
+    delete {calaverita::combat::%{_id}%}
+    return false
+
+on load:
+    delete {calaverita::mirror::*}
+
+on damage with priority monitor:
+    if event is cancelled:
+        stop
+    if final damage <= 0:
+        stop
+    if victim is a player:
+        set {_id} to uuid of victim
+        if {calaverita::mirror::%{_id}%} is set:
+            delete {calaverita::mirror::%{_id}%}
+            send "&cEl Espejo Magico se interrumpio al recibir dano." to victim
+        if attacker is set:
+            set {calaverita::combat::%{_id}%} to now
+    if attacker is a player:
+        set {_attackerId} to uuid of attacker
+        set {calaverita::combat::%{_attackerId}%} to now
+
+on quit:
+    delete {calaverita::mirror::%uuid of player%}
+
+on death of player:
+    delete {calaverita::mirror::%uuid of victim%}
+
+# Listen to the real interaction before other plugins can cancel end-crystal placement.
+on right click with priority lowest:
+    if event-item is not set:
+        stop
+    if calaveritaEIId(event-item) is "espejomagico":
+        cancel event
+        execute console command "calaveritamirror %player%"
+
+command /calaveritamirror <player>:
+    executable by: console
+    trigger:
+        set {_p} to arg-1
+        set {_id} to uuid of {_p}
+        if calaveritaInCombat({_p}) is true:
+            send "&cNo puedes usar el Espejo Magico en combate. Espera 15 segundos desde el ultimo golpe." to {_p}
+            stop
+        if {calaverita::mirror::%{_id}%} is set:
+            stop
+        set {_hand} to "main"
+        if calaveritaEIId(tool of {_p}) is not "espejomagico":
+            set {_hand} to "off"
+            if calaveritaEIId(offhand tool of {_p}) is not "espejomagico":
+                send "&cDebes sostener el Espejo Magico." to {_p}
+                stop
+        set {_token} to now
+        set {calaverita::mirror::%{_id}%} to {_token}
+        set {_n} to name of {_p}
+        send "&dEl Espejo Magico se esta cargando..." to {_p}
+        execute console command "execute at %{_n}% run playsound minecraft:block.respawn_anchor.charge master %{_n}% ~ ~ ~ 1 1.5"
+        set {_steps} to {@mirror-warmup-ticks} / 5
+        loop {_steps} times:
+            wait 5 ticks
+            if {_p} is not online:
+                stop
+            if {calaverita::mirror::%{_id}%} is not {_token}:
+                stop
+            if calaveritaInCombat({_p}) is true:
+                delete {calaverita::mirror::%{_id}%}
+                send "&cNo puedes usar el Espejo Magico en combate." to {_p}
+                stop
+            if {_hand} is "main":
+                set {_current} to tool of {_p}
+            else:
+                set {_current} to offhand tool of {_p}
+            if calaveritaEIId({_current}) is not "espejomagico":
+                delete {calaverita::mirror::%{_id}%}
+                send "&cDejaste de sostener el Espejo Magico." to {_p}
+                stop
+            execute console command "execute at %{_n}% run particle minecraft:portal ~ ~1 ~ 0.4 0.7 0.4 0.03 20 normal"
+        set {_destination} to safe bed location of {_p}
+        if {_destination} is not set:
+            set {_destination} to spawn location of world("{@mirror-spawn-world}")
+        delete {calaverita::mirror::%{_id}%}
+        if {_destination} is not set:
+            send "&cNo se encontro un destino seguro." to {_p}
+            stop
+        teleport {_p} to {_destination}
+        if world of {_p} is not world of {_destination}:
+            stop
+        if distance between location of {_p} and {_destination} > 2:
+            stop
+        # Consume the exact held stack only after the teleport finishes.
+        if {_hand} is "main":
+            if item amount of tool of {_p} > 1:
+                remove 1 from item amount of tool of {_p}
+            else:
+                set tool of {_p} to air
+        else:
+            if item amount of offhand tool of {_p} > 1:
+                remove 1 from item amount of offhand tool of {_p}
+            else:
+                set offhand tool of {_p} to air
+        send "&dEl Espejo Magico te ha devuelto a un lugar seguro." to {_p}

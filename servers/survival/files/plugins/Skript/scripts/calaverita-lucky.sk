@@ -1,0 +1,119 @@
+# Lucky equipment. The EI IDs are read from the actual items.
+options:
+    sword-base-chance: 1
+    sword-chance-per-luck: 24
+    sword-max-pve-chance: 73
+    sword-max-pvp-chance: 25
+    sword-pve-multiplier: 3.5
+    sword-pvp-multiplier: 2
+    armor-base-chance: 1
+    armor-two-piece-per-luck: 4
+    armor-full-set-per-luck: 8
+    armor-max-pve-chance: 25
+    armor-max-pvp-chance: 12
+
+function calaveritaLuck(p: player) :: number:
+    set {_effect} to luck effect of {_p}
+    if {_effect} is not set:
+        return 0
+    set {_level} to amplifier of {_effect}
+    if {_level} > 3:
+        return 3
+    return {_level}
+
+function calaveritaLuckyPieces(p: player) :: number:
+    set {_count} to 0
+    if calaveritaEIId(helmet of {_p}) is "lucky_helmet":
+        add 1 to {_count}
+    if calaveritaEIId(chestplate of {_p}) is "lucky_chestplate":
+        add 1 to {_count}
+    if calaveritaEIId(leggings of {_p}) is "lucky_leggings":
+        add 1 to {_count}
+    if calaveritaEIId(boots of {_p}) is "lucky_boots":
+        add 1 to {_count}
+    return {_count}
+
+function calaveritaLuckyCrit(p: player, pvp: boolean) :: number:
+    set {_chance} to {@sword-base-chance} + ({@sword-chance-per-luck} * calaveritaLuck({_p}))
+    if {_chance} > {@sword-max-pve-chance}:
+        set {_chance} to {@sword-max-pve-chance}
+    if {_pvp} is true:
+        if {_chance} > {@sword-max-pvp-chance}:
+            set {_chance} to {@sword-max-pvp-chance}
+    return {_chance}
+
+function calaveritaLuckyDodge(p: player, pvp: boolean) :: number:
+    set {_pieces} to calaveritaLuckyPieces({_p})
+    if {_pieces} < 2:
+        return 0
+    set {_perLuck} to {@armor-two-piece-per-luck}
+    if {_pieces} is 4:
+        set {_perLuck} to {@armor-full-set-per-luck}
+    set {_chance} to {@armor-base-chance} + ({_perLuck} * calaveritaLuck({_p}))
+    if {_chance} > {@armor-max-pve-chance}:
+        set {_chance} to {@armor-max-pve-chance}
+    if {_pvp} is true:
+        if {_chance} > {@armor-max-pvp-chance}:
+            set {_chance} to {@armor-max-pvp-chance}
+    return {_chance}
+
+on damage with priority high:
+    if event is cancelled:
+        stop
+    if final damage <= 0:
+        stop
+    if attacker is not set:
+        stop
+
+    # Armor evades attacks, never environmental damage, and still tags combat.
+    if victim is a player:
+        set {_defender} to victim
+        set {_pvp} to false
+        if attacker is a player:
+            set {_pvp} to true
+        set {_chance} to calaveritaLuckyDodge({_defender}, {_pvp})
+        if random integer between 1 and 100 <= {_chance}:
+            cancel event
+            set {calaverita::combat::%uuid of {_defender}%} to now
+            if attacker is a player:
+                set {calaverita::combat::%uuid of attacker%} to now
+            play sound "entity.player.attack.nodamage" to {_defender}
+            execute console command "execute at %uuid of {_defender}% run particle minecraft:happy_villager ~ ~1 ~ 0.35 0.5 0.35 0 12 normal"
+            send "&a&lFORTUNA! &7Esquivaste el golpe." to {_defender}
+            stop
+
+    # Change the damage of the original melee hit; no second hit or recursion.
+    if attacker is not a player:
+        stop
+    if damage cause is not entity attack:
+        stop
+    if victim is not a living entity:
+        stop
+    set {_p} to attacker
+    if calaveritaEIId(tool of {_p}) is not "lucky_sword":
+        stop
+    set {_pvp} to false
+    set {_multiplier} to {@sword-pve-multiplier}
+    if victim is a player:
+        set {_pvp} to true
+        set {_multiplier} to {@sword-pvp-multiplier}
+    set {_chance} to calaveritaLuckyCrit({_p}, {_pvp})
+    if random integer between 1 and 100 <= {_chance}:
+        set damage to damage * {_multiplier}
+        play sound "entity.player.attack.crit" to {_p}
+        execute console command "execute at %uuid of victim% run particle minecraft:crit ~ ~1 ~ 0.35 0.5 0.35 0.1 25 normal"
+        send "&6&lCRITICO DE FORTUNA! &fx%{_multiplier}%" to {_p}
+
+command /luckyinfo:
+    executable by: players
+    trigger:
+        set {_luck} to calaveritaLuck(player)
+        set {_pieces} to calaveritaLuckyPieces(player)
+        set {_crit} to calaveritaLuckyCrit(player, false)
+        set {_critPvp} to calaveritaLuckyCrit(player, true)
+        set {_dodge} to calaveritaLuckyDodge(player, false)
+        set {_dodgePvp} to calaveritaLuckyDodge(player, true)
+        send "&6&lLUCKY SET &7- &f%{_pieces}%/4 piezas"
+        send "&7Suerte: &e%{_luck}%/3"
+        send "&7Critico de la Lucky Sword: &f%{_crit}%%% &8(PvP: %{_critPvp}%%%)"
+        send "&7Evasion: &f%{_dodge}%%% &8(PvP: %{_dodgePvp}%%%)"

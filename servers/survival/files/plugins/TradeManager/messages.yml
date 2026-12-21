@@ -1,0 +1,17 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | For permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+Default-Messages:
+  TradeCooldown: This trade is currently on cooldown for another {seconds} seconds.
+  TradeLimit: You've hit the trade limit for this trade ({amount}/{limit})
+  TradeStock: This trade is currently out of stock.
+  Not-Enough-Money: You don't have enough money to make this trade!
+  Not-Enough-Second-Cost: You need {amount} {item} for this trade!
+  Money-Trades-Disabled: Money related trades are currently disabled.
+  Money-Trade: This trade cannot be done using an item and instead uses (vault) currency.
+  Money-Trades-Success: You have successfully made the trade and spent ${amount}.
+  Money-Trades-Success-Paid: You have successfully made the trade and gained ${amount}.
+  Time-Of-Day: Trading is disabled during this time of day.
+  Trade-Limit-Cooldown: This trade is locked for another {time}.
+  No-Permission-To-Trade: You don't have permission to trade with this villager.

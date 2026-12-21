@@ -1,0 +1,112 @@
+name: '&#381293&l- &#51259c&lE&#6a37a4&ls&#834aad&lp&#9c5cb5&la&#b56fbe&ld&#ce81c6&la
+  &#e794cf&lc&#ef93d3&lo&#e780d2&lr&#e06cd1&lr&#d859d0&lu&#d045cf&lp&#c832cf&lt&#c11ece&la
+  &#b90bcd&l-'
+lore:
+- §fݔ
+- §b
+- §§x§f§3§3§9§c§4C§§x§e§d§3§5§c§5l§§x§e§8§3§0§c§6i§§x§e§2§2§c§c§7c§§x§d§d§2§7§c§7k
+  §§x§d§7§2§3§c§8d§§x§d§2§1§f§c§9e§§x§c§c§1§a§c§ar§§x§c§7§1§6§c§be§§x§c§1§1§2§c§cc§§x§b§c§0§d§c§dh§§x§b§3§0§b§c§ao
+  §§x§a§7§0§c§c§5p§§x§9§a§0§d§b§fa§§x§8§e§0§d§b§ar§§x§8§2§0§e§b§4a §§x§7§5§0§f§a§fc§§x§6§9§0§f§a§9a§§x§5§d§1§0§a§4r§§x§5§1§1§1§9§eg§§x§4§4§1§1§9§9a§§x§3§8§1§2§9§3r
+- §§x§f§3§3§9§c§4u§§x§e§f§3§6§c§5n §§x§e§a§3§2§c§5a§§x§e§6§2§f§c§6t§§x§e§2§2§b§c§7a§§x§d§e§2§8§c§7q§§x§d§9§2§5§c§8u§§x§d§5§2§1§c§9e
+  §§x§d§1§1§e§c§9e§§x§c§c§1§a§c§ax§§x§c§8§1§7§c§bt§§x§c§4§1§4§c§br§§x§b§f§1§0§c§ce§§x§b§b§0§d§c§dm§§x§b§4§0§b§c§ba§§x§a§b§0§c§c§7d§§x§a§1§0§c§c§2a§§x§9§8§0§d§b§em§§x§8§e§0§d§b§ae§§x§8§4§0§e§b§5n§§x§7§b§0§e§b§1t§§x§7§1§0§f§a§de
+  §§x§6§8§0§f§a§8f§§x§5§e§1§0§a§4u§§x§5§5§1§0§a§0e§§x§4§b§1§1§9§cr§§x§4§2§1§1§9§7t§§x§3§8§1§2§9§3e.
+- §§x§B§9§0§B§C§D(Te drenará todo tu maná)
+material: DIAMOND_SWORD
+glow: false
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: true
+usage: 1
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+itemModel: "calaverita:legacy/ultimate_sword"
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+hiders:
+  hideEnchantments: true
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+enchantments:
+  enchantment0:
+    enchantment: Sharpness
+    level: 20
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+keepDefaultAttributes: true
+ignoreKeepDefaultAttributesFeature: false
+attributes: {}
+activators:
+  activator0:
+    name: '&eActivator'
+    option: PLAYER_HIT_ENTITY
+    usageModification: 0
+    cancelEvent: false
+    noActivatorRunIfTheEventIsCancelled: false
+    silenceOutput: false
+    autoUpdateItem: false
+    updateName: true
+    updateLore: true
+    updateDurability: false
+    updateAttributes: false
+    updateEnchants: false
+    updateCustomModelData: false
+    updateArmorSettings: false
+    cooldownFeatures:
+      cooldown: 0
+      isCooldownInTicks: false
+      cooldownMsg: '&cYou are in cooldown ! &7(&e%time_H%&6H &e%time_M%&6M &e%time_S%&6S&7)'
+      displayCooldownMessage: true
+      cancelEventIfInCooldown: false
+      pauseWhenOffline: false
+      pausePlaceholdersConditions: {}
+    globalCooldownFeatures:
+      cooldown: 0
+      isCooldownInTicks: false
+      cooldownMsg: '&cYou are in cooldown ! &7(&e%time_H%&6H &e%time_M%&6M &e%time_S%&6S&7)'
+      displayCooldownMessage: true
+      cancelEventIfInCooldown: false
+      pauseWhenOffline: false
+      pausePlaceholdersConditions: {}
+    otherEICooldowns: {}
+    requiredItems: {}
+    requiredExecutableItems: {}
+    requiredMagics: {}
+    detailedSlots:
+    - -1
+    playerCommands: []
+    playerConditions: {}
+    worldConditions: {}
+    itemConditions: {}
+    customConditions:
+      ifNeedPlayerConfirmationCancel: false
+    placeholdersConditions: {}
+    detailedEntities: []
+    entityCommands:
+    - AROUND 7 execute at %around_target% run summon minecraft:lightning_bolt ~ ~
+      ~
+    entityConditions: {}
+    variablesModification: {}

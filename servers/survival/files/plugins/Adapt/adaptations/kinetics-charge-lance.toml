@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:kinetics-charge-lance
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Spear hits scale with your speed. Hit them at a run.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Base multiplier converting horizontal speed into bonus damage fraction.
+# Effect: Higher values reward fast charges with more bonus damage from level one.
+speedDamageFactorBase = 0.8
+# Additional speed-to-damage multiplier gained as levels increase.
+# Effect: Higher values make max-level charges hit harder at speed.
+speedDamageFactorFactor = 1.2
+# Minimum horizontal speed required for a charge bonus to apply.
+# Effect: Lower values trigger the bonus while barely moving; higher values require a real sprint.
+minSpeed = 0.18
+# Base cap on the bonus damage fraction per hit.
+# Effect: Higher values allow larger charge bonuses from level one.
+bonusCapBase = 0.5
+# Additional bonus-damage cap gained as levels increase.
+# Effect: Higher values raise the max-level charge damage ceiling.
+bonusCapFactor = 0.75
+# Minimum delay between charge bonuses in milliseconds.
+# Effect: Higher values space out charge hits; lower values allow faster repeats.
+cooldownMs = 1500
+

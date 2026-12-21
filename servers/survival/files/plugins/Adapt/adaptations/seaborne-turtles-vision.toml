@@ -1,0 +1,37 @@
+# Adapt configuration - adaptation:seaborne-turtles-vision
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Gain night vision while underwater.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 1.0
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 1
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Duration in ticks of the hidden-particle Night Vision effect applied underwater.
+# Effect: Higher values show a longer remaining duration; the effect is still removed when the player surfaces.
+nightVisionDurationTicks = 600
+# Remaining effect ticks at which Turtle's Vision refreshes its Night Vision.
+# Effect: Higher values refresh sooner; this value is clamped below the configured duration.
+nightVisionRefreshThresholdTicks = 500
+# Milliseconds between underwater-state checks.
+# Effect: Lower values apply and clear Night Vision sooner but scan learned players more frequently.
+refreshIntervalMillis = 3000
+

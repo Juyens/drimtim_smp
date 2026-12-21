@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:hunter-blood-trail
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Mobs you wound below half health leave a private glowing blood trail only you can see.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.4
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Base blood-trail duration in ticks for the Hunter Blood Trail adaptation.
+trailDurationTicksBase = 100
+# Additional blood-trail duration in ticks gained across levels for the Hunter Blood Trail adaptation.
+trailDurationTicksFactor = 200.0
+# Base tracking range in blocks for the Hunter Blood Trail adaptation.
+rangeBase = 16.0
+# Additional tracking range in blocks gained across levels for the Hunter Blood Trail adaptation.
+rangeFactor = 32.0
+# Fraction of max health a target must fall to or below to bleed for the Hunter Blood Trail adaptation.
+woundHealthFraction = 0.5
+# Maximum simultaneously tracked blood trails for the Hunter Blood Trail adaptation.
+# Effect: Lower values reduce scheduling and particle work.
+maxTrackedWounds = 64
+# Thickness of each private glowing blood trail segment.
+# Effect: Higher values make the trail wider and easier to follow.
+trailThickness = 0.06
+# Duration of each private glowing blood trail segment, in ticks.
+# Effect: Higher values leave a longer-lived trail behind wounded targets.
+displayDurationTicks = 30
+# Silent xp granted when a fresh target starts bleeding for the Hunter Blood Trail adaptation.
+xpPerWound = 3.0
+

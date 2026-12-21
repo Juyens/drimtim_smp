@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:tame-guardian-instinct
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Nearby pets leap to intercept projectiles aimed at you, taking reduced damage themselves.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Chance for the tame-guardian-instinct adaptation to trigger.
+interceptChanceBase = 0.35
+# Chance for the tame-guardian-instinct adaptation to trigger.
+interceptChanceFactor = 0.45
+# Chance for the tame-guardian-instinct adaptation to trigger.
+maxInterceptChance = 0.8
+# Controls Pet reduction base for the tame-guardian-instinct adaptation.
+petReductionBase = 0.4
+# Scaling applied to the tame-guardian-instinct adaptation.
+petReductionFactor = 0.35
+# XP gain tuning for the tame-guardian-instinct adaptation.
+maxPetReduction = 0.7
+# Distance/area limit used by the tame-guardian-instinct adaptation.
+radiusBase = 8.0
+# Scaling applied to the tame-guardian-instinct adaptation.
+radiusFactor = 8.0
+# Leap velocity applied to a pet as it intercepts a projectile.
+# Effect: Higher values make pets lunge toward the owner more aggressively.
+leapStrength = 0.8
+# Cooldown in milliseconds between projectile intercepts.
+# Effect: Higher values stop a single pet from tanking every arrow in a barrage.
+cooldownMillis = 1200
+# Xp granted per point of intercepted damage.
+xpPerDamageIntercepted = 2.0
+

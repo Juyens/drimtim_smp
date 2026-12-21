@@ -1,0 +1,55 @@
+# Adapt configuration - adaptation:hunter-snare-line
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Craft a string-and-iron snare; hostile mobs that cross it are rooted briefly.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 6
+# Base snare root duration in ticks for the Hunter Snare Line adaptation.
+rootDurationTicksBase = 30
+# Additional snare root duration in ticks gained across levels for the Hunter Snare Line adaptation.
+rootDurationTicksFactor = 50.0
+# Base trigger charges per crafted snare for the Hunter Snare Line adaptation.
+chargesBase = 3
+# Additional trigger charges gained across levels for the Hunter Snare Line adaptation.
+chargesFactor = 5.0
+# Snare trigger radius in blocks for the Hunter Snare Line adaptation.
+triggerRadius = 1.6
+# Slowness-equivalent amplifier mapped to a movement speed reduction of 15 percent per level, capped at a full stop, while a mob is rooted for the Hunter Snare Line adaptation.
+rootAmplifier = 6
+# Milliseconds a snared mob is immune to re-triggering the same snare for the Hunter Snare Line adaptation.
+rearmBufferMillis = 500
+# Ticks a placed snare persists before decaying for the Hunter Snare Line adaptation.
+snareLifetimeTicks = 2400
+# Maximum concurrent snares one player may keep placed for the Hunter Snare Line adaptation.
+# Effect: Lower values reduce tracked snare state.
+maxSnaresPerPlayer = 4
+# Maximum concurrent snares processed by this server for the Hunter Snare Line adaptation.
+# Effect: Lower values reduce scan scheduling work.
+maxActiveSnares = 64
+# Maximum mobs scheduled for rooting by one snare per scan for the Hunter Snare Line adaptation.
+# Effect: Lower values reduce burst entity work in crowds.
+maxTargetsPerScan = 8
+# Xp granted per mob snared for the Hunter Snare Line adaptation.
+xpPerSnare = 6.0
+

@@ -1,0 +1,51 @@
+# Adapt configuration - adaptation:tame-shared-pain
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Spread part of your incoming damage across nearby owned companions without reducing them below their health floor.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.72
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Redirect percent base for the tame-shared-pain adaptation.
+redirectPercentBase = 0.2
+# Scaling applied to the tame-shared-pain adaptation.
+redirectPercentFactor = 0.35
+# Maximum cap applied to the tame-shared-pain adaptation.
+maxRedirectPercent = 0.7
+# Minimum health preserved on each companion before it stops receiving Shared Pain damage.
+# Effect: Higher values protect companions more aggressively but redirect less owner damage.
+petHealthFloorBase = 1.0
+# Additional companion health floor reached at maximum adaptation level.
+# Effect: Higher values preserve more companion health as Shared Pain levels up.
+petHealthFloorFactor = 1.0
+# Base radius searched for owned companions that can share incoming damage.
+# Effect: Higher values allow more distant companions to participate.
+radiusBase = 8.0
+# Additional companion search radius reached at maximum adaptation level.
+# Effect: Higher values expand Shared Pain's range as it levels up.
+radiusFactor = 8.0
+# Maximum companions included in one damage split, capped internally at 16.
+# Effect: Higher values spread damage more thinly but perform more nested damage events.
+maxPets = 8
+# XP gain tuning for the tame-shared-pain adaptation.
+xpPerRedirectedDamage = 2.0
+

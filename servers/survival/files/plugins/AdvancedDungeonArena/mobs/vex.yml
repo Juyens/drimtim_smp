@@ -1,0 +1,39 @@
+EntityType: vex
+DisplayName:
+  Value: Vex
+  AlwaysVisible: true
+Equipment:
+  HAND:
+    content: '{count:1,id:"minecraft:iron_sword"}'
+    data_version: 4903
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.7
+    PerLevel: 0.006999999999999999
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 4.0
+    PerLevel: 0.2
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 14.0
+    PerLevel: 0.7000000000000001
+    Min: 0.0
+    Max: 1000.0

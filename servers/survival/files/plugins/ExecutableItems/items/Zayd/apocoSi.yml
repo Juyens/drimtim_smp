@@ -1,0 +1,81 @@
+name: '&a&lTargeting Bow'
+lore:
+- '&7Left-Click to target an entity.'
+- '&7Right-Click to fire a damaging shot.'
+- '&7Damage increases with distance to your target.'
+- ''
+- '&eCurrent Target: &f%score_variables_targeted_entity_uuid%'
+material: BOW
+glow: true
+unbreakable: true
+usage: -1 # Infinite usage
+hiders:
+  hideUsage: true
+  hideAttributes: false
+  hideEnchantments: false
+  hideUnbreakable: false
+activators:
+  # Activator 1: Left-Click to Launch Targeting Arrow
+  activator_left_click_launch:
+    name: '&eTargeting Shot (Left-Click)'
+    option: PLAYER_LEFT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    cancelEvent: true # Prevent default bow firing behavior
+    detailedSlots:
+    - -1 # Main hand only
+    playerCommands:
+    - 'LAUNCH projectile:targeting_arrow'
+    - 'score variables set player targeted_entity_uuid "" %player%' # Clear previous target
+    - 'SEND_MESSAGE &7Launching targeting arrow...'
+
+  # Activator 2: When Targeting Arrow Hits an Entity
+  activator_targeting_hit:
+    name: '&eTarget Confirmation'
+    option: PROJECTILE_HIT_ENTITY
+    mustBeAProjectileLaunchWithTheSameEI: true # Only responds to this item's projectiles
+    detailedSlots:
+    - -1
+    playerCommands: [] # No player commands needed here
+    entityCommands:
+    - 'score variables set player targeted_entity_uuid "%entity_uuid%" %player%' # Store target UUID
+    - 'GLOWING 400 RED' # Red glowing effect for 20 seconds (400 ticks)
+    - 'SEND_MESSAGE &aYou have targeted &e%entity_name%!'
+    - 'SEND_MESSAGE &7Target UUID: %entity_uuid%'
+    
+  # Activator 3: Right-Click to Launch Damage Particle
+  activator_right_click_damage_launch:
+    name: '&cDamage Shot (Right-Click)'
+    option: PLAYER_RIGHT_CLICK
+    typeTarget: NO_TYPE_TARGET
+    cancelEvent: true # Prevent default bow firing behavior
+    detailedSlots:
+    - -1
+    playerCommands:
+    - 'LAUNCH projectile:damage_particle'
+    - 'SEND_MESSAGE &7Firing damage shot...'
+    placeholdersConditions:
+        plchCdt0:
+          type: PLAYER_STRING
+          comparator: DIFFERENT
+          part1: '%score_variables_targeted_entity_uuid%'
+          part2: '""' # Only allow if a target is set
+          messageIfNotValid: '&cYou must target an entity first with Left-Click!'
+          cancelEventIfNotValid: true
+  activator_damage_hit_logic:
+    name: '&cDamage Application'
+    option: PROJECTILE_HIT_ENTITY
+    mustBeAProjectileLaunchWithTheSameEI: true # Only responds to this item's projectiles
+    detailedSlots:
+    - -1
+    playerCommands: [] # No player commands needed here
+    entityCommands:
+    - 'DAMAGE %math_1+MAX(0, SQRT(((%player_x%)-(%entity_x%))^2+((%player_y%)-(%entity_y%))^2+((%player_z%)-(%entity_z%))^2)-1)% true false'
+    - 'SEND_MESSAGE &cYou hit your target for %last_damage_dealt% damage!'
+    placeholdersConditions:
+        plchCdt0:
+          type: PLAYER_STRING
+          comparator: EQUALS
+          part1: '%entity_uuid%'
+          part2: '%score_variables_targeted_entity_uuid%' # Check if the hit entity is the targeted one
+          messageIfNotValid: '&cThis is not your targeted enemy!'
+          cancelEventIfNotValid: true

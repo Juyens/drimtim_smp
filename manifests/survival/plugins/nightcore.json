@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/nightcore/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/nightcore/currencies.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/nightcore/engine.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/nightcore/color_schemes.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/nightcore/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

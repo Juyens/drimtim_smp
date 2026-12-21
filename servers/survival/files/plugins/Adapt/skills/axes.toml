@@ -1,0 +1,25 @@
+# Adapt configuration - skill:axes
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the axes skill.
+skillColor = "&e"
+# XP gain tuning for the axes skill.
+getXpForAttackingWithTools = true
+# Maximum cap applied to the axes skill.
+maxHardnessBonus = 9.0
+# Maximum cap applied to the axes skill.
+maxBlastResistanceBonus = 10.0
+# XP gain tuning for the axes skill.
+logOrWoodXPMultiplier = 2.0
+# Scaling applied to the axes skill.
+leavesMultiplier = 0.75
+# Cooldown between the axes skill activations.
+cooldownDelay = 1500
+# XP gain tuning for the axes skill.
+valueXPMultiplier = 0.175
+# XP gain tuning for the axes skill.
+axeDamageXPMultiplier = 7.0
+

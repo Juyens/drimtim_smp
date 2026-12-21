@@ -1,0 +1,54 @@
+# Adapt configuration - adaptation:blocking-shieldbearers-resolve
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# When an axe disables your shield, brace with resistance and recover the shield faster.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Recovery speed base for the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values shave more time off a disabled shield's cooldown.
+recoverySpeedBase = 0.2
+# Scaling applied to the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values shave more time off a disabled shield's cooldown as you level up.
+recoverySpeedFactor = 0.45
+# Maximum cap applied to the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values allow faster shield recovery at max level.
+maxRecoverySpeed = 0.7
+# Controls Resistance amplifier base for the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values grant a stronger resistance tier.
+resistanceAmplifierBase = 0.0
+# Scaling applied to the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values grant a stronger resistance tier as you level up.
+resistanceAmplifierFactor = 2.2
+# Duration or timing used by the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values guarantee a longer minimum resistance window.
+minResistanceTicks = 40
+# Cooldown between the blocking-shieldbearers-resolve adaptation activations.
+# Effect: Higher values keep a longer floor on the recovered shield cooldown.
+minCooldownTicks = 20
+# Duration or timing used by the blocking-shieldbearers-resolve adaptation.
+# Effect: Higher values prevent the same disable from being processed multiple times.
+reprocessGuardMillis = 500
+# XP gain tuning for the blocking-shieldbearers-resolve adaptation.
+xpOnResolve = 12.0
+

@@ -1,0 +1,17 @@
+# Adapt configuration - skill:ranged
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the ranged skill.
+skillColor = "&2"
+# XP gain tuning for the ranged skill.
+shootXP = 5.0
+# Cooldown between the ranged skill activations.
+cooldownDelay = 1250
+# XP gain tuning for the ranged skill.
+hitDamageXPMultiplier = 1.75
+# XP gain tuning for the ranged skill.
+hitDistanceXPMultiplier = 1.2
+

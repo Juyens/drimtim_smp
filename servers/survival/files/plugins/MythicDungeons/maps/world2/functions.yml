@@ -1,0 +1,44 @@
+Version: 1
+Functions:
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: SmokeMan
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: &id001
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: NONE
+  location:
+    ==: org.bukkit.Location
+    x: -24.0
+    y: 92.0
+    z: 80.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: sala01_inicio
+    delayTicks: 20
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 179.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: sala01_inicio
+  range: 0.0
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: -24.0
+    y: 90.0
+    z: 55.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    delayTicks: 0
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []

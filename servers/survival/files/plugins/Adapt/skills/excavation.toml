@@ -1,0 +1,21 @@
+# Adapt configuration - skill:excavation
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the excavation skill.
+skillColor = "&e"
+# XP gain tuning for the excavation skill.
+getXpForAttackingWithTools = true
+# Maximum cap applied to the excavation skill.
+maxHardnessBonus = 9.0
+# Maximum cap applied to the excavation skill.
+maxBlastResistanceBonus = 10.0
+# XP gain tuning for the excavation skill.
+valueXPMultiplier = 0.6
+# Cooldown between the excavation skill activations.
+cooldownDelay = 1250
+# XP gain tuning for the excavation skill.
+axeDamageXPMultiplier = 4.0
+

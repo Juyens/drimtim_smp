@@ -1,0 +1,35 @@
+EntityType: wither
+DisplayName:
+  Value: Wither
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.6000000238418579
+    PerLevel: 0.006000000238418579
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.6000000238418579
+    PerLevel: 0.006000000238418579
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 2.0
+    PerLevel: 0.1
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 4.0
+    PerLevel: 0.4
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 300.0
+    PerLevel: 15.0
+    Min: 0.0
+    Max: 1000.0

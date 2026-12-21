@@ -1,0 +1,47 @@
+# Adapt configuration - adaptation:excavation-spelunker
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# See ores through the ground using Glowberries in your main hand.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 1.0
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 10
+# Cooldown between the excavation-spelunker adaptation activations.
+cooldown = 6.0
+# Scaling applied to the excavation-spelunker adaptation.
+rangeMultiplier = 5
+# Maximum world block checks made by one Spelunker activation.
+# Effect: Higher values improve target detection but increase total budgeted scan work; values above the hard safety cap are clamped.
+maxBlockChecks = 8192
+# Radius searched completely before the remaining Spelunker budget is spread across the full range.
+# Effect: Higher values prioritize nearby accuracy; lower values reserve more samples for distant target ore.
+denseScanRadius = 8
+# Maximum ore markers created by one Spelunker scan.
+# Effect: Higher values reveal more ore at once but create more temporary entities and effects.
+maxHighlights = 16
+# Duration in ticks that glowing ore displays remain visible.
+# Effect: Higher values keep ore outlines visible longer and retain temporary display entities longer.
+highlightDurationTicks = 100
+# Client view-range multiplier for glowing ore displays.
+# Effect: Higher values allow markers to render farther away and values are clamped between 0.5 and 2.0.
+displayViewRange = 1.0
+

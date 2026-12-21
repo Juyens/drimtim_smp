@@ -1,0 +1,18 @@
+# Adapt configuration - skill:stealth
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the stealth skill.
+skillColor = "&8"
+# XP gain tuning for the stealth skill.
+sneakXP = 0.4
+# XP gain tuning for the stealth skill.
+sneakCombatXPMultiplier = 3.0
+# Cooldown in milliseconds between XP awards for sneaking combat damage.
+# Effect: Higher values reduce repeated combat XP frequency; lower values reward hits more often.
+sneakCombatXpCooldown = 1250
+# XP gain tuning for the stealth skill.
+sneakKillXP = 15.0
+

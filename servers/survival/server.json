@@ -144,6 +144,113 @@
       "version": "28.1.2",
       "sha256": "7bc53d86cd7dd77045d4458554c8ccfa9bc43f4b35f896c6f273f71b1e5035b6",
       "url": "https://cdn.modrinth.com/data/8JQgYY94/versions/5zWfgDR7/TerraformGenerator-28.1.2.jar"
+    },
+    {
+      "name": "Adapt",
+      "path": "plugins/Adapt-2.0.3-26.1.2-26.2.jar",
+      "version": "2.0.3-26.2",
+      "sha256": "383b5c651591dce0be71072c417c34ac82be7a19b7deaefc96b931debb318f61"
+    },
+    {
+      "name": "AdvancedDungeonArena",
+      "path": "plugins/AdvancedDungeonArena-8.6.0.jar",
+      "version": "8.6.0",
+      "sha256": "5b6c07f755557b10bc55958e590e4152178963470b15837942fb2d22c0e49206"
+    },
+    {
+      "name": "AdvancedPets",
+      "path": "plugins/AdvancedPets-2.22.14.jar",
+      "version": "2.22.14",
+      "sha256": "5e9448e88c587c467a112986abc293346206d38714012334b946c0b76182ba68"
+    },
+    {
+      "name": "BetterModel",
+      "path": "plugins/bettermodel-3.9.0-SNAPSHOT-564-paper.jar",
+      "version": "3.9.0-SNAPSHOT-564",
+      "sha256": "1db5ba4eef4128dff4a9a33ca52d261e59b59eceb4b646199445a5189b9f7c93",
+      "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/ywpBxita/bettermodel-3.9.0-SNAPSHOT-564-paper.jar"
+    },
+    {
+      "name": "Citizens",
+      "path": "plugins/Citizens-2.0.45-b4282.jar",
+      "version": "2.0.45-SNAPSHOT (build 4282)",
+      "sha256": "de04e9c1848855fca19a25c4f54d617bec00170bfc1b6d2faa6374deb73746c8"
+    },
+    {
+      "name": "DeluxeMenus",
+      "path": "plugins/DeluxeMenus-1.14.1-Release.jar",
+      "version": "1.14.1-Release",
+      "sha256": "ec10a1317152aa57d76eec8cb3e1e7dc7f52e45c7a5d742c0baa1e394496ec20",
+      "url": "https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar"
+    },
+    {
+      "name": "ExcellentEconomy",
+      "path": "plugins/ExcellentEconomy-2.8.0.jar",
+      "version": "2.8.0",
+      "sha256": "dfcc93ad4c2ca60a85f1e0e58a02b2a8983ccb15428b0f7a372c86819a8b752a",
+      "url": "https://cdn.modrinth.com/data/r0FB9U1e/versions/aCWlZtuT/ExcellentEconomy-2.8.0.jar"
+    },
+    {
+      "name": "ExecutableItems",
+      "path": "plugins/ExecutableItems_Prem-7.26.12.15.jar",
+      "version": "7.26.12.15",
+      "sha256": "ae03cdf23f79849eb6200c17c6b511f4c5e1a86cdc09d98e4d160e269cc828de"
+    },
+    {
+      "name": "LibsDisguises",
+      "path": "plugins/LibsDisguises-26.12.15-Free.jar",
+      "version": "26.12.15",
+      "sha256": "3efcd58e71189191fa0d7e9aca5dd50e21f012b5597b89d4cd11494be2b45905"
+    },
+    {
+      "name": "MythicDungeons",
+      "path": "plugins/MythicDungeons-2.1.0.jar",
+      "version": "2.1.0",
+      "sha256": "f6fbcef81f10164bbbb9b6765332cd6b050138075dca49cd54a5edd760354943"
+    },
+    {
+      "name": "MythicMobs",
+      "path": "plugins/MythicMobsPremium-5.14.1-SNAPSHOT.jar",
+      "version": "5.14.1-SNAPSHOT-94a3ed4e",
+      "sha256": "2e30b5f31922fa186e792afe73d993ba3a4c02a3514a1b73ea1d7752fde0f339"
+    },
+    {
+      "name": "nightcore",
+      "path": "plugins/nightcore-2.17.2.jar",
+      "version": "2.17.2",
+      "sha256": "7ed544d60419729a2d86dd9f225561c75a08be5e3bb36cca547dd12e3af97edc",
+      "url": "https://cdn.modrinth.com/data/Y4NRwMW5/versions/8a2ddltn/nightcore-2.17.2.jar"
+    },
+    {
+      "name": "ProtocolLib",
+      "path": "plugins/ProtocolLib.jar",
+      "version": "5.4.0",
+      "sha256": "ee2e7ab9b5386f2d103081c4d108e61b1035df2ca692b53d6e2409fb1f5caccf"
+    },
+    {
+      "name": "SCore",
+      "path": "plugins/SCore-5.26.12.15.jar",
+      "version": "5.26.12.15",
+      "sha256": "87a616e6e8f4468cb8dfa181239514915abba6e6f4e04463984e083608471ffa"
+    },
+    {
+      "name": "Skript",
+      "path": "plugins/Skript-2.17.2.jar",
+      "version": "2.17.2",
+      "sha256": "046d28f809b1d8834dad34ea91d727e4b25e8a2b587cbb9c80bd98482659866a",
+      "url": "https://cdn.modrinth.com/data/xFNYAvMk/versions/Wd3A3JB4/Skript-2.17.2.jar"
+    },
+    {
+      "name": "TradeManager",
+      "path": "plugins/TradeManager-2.1.3.jar",
+      "version": "2.1.3",
+      "sha256": "2e949f8ad5f974391ab38bc81c008339082b5d4c4e438a765eb6384cce42111b"
+    },
+    {
+      "name": "Vegas",
+      "path": "plugins/Vegas_3.1.0.jar",
+      "version": "3.1.0",
+      "sha256": "2a3ca4ae2a959cf2565f8bba5e0caea1b94b081ac5742ec31ec7173595e02715"
     }
   ]
 }

@@ -1,0 +1,51 @@
+name: '&#e71a1a&lP&#db1b1e&lo&#cf1c21&ld&#c41c25&le&#b81d29&lr &#ac1e2d&lc&#a01f30&lo&#952034&lm&#892038&lp&#7d213b&lr&#71223f&li&#652343&lm&#5a2347&li&#4e244a&ld&#42254e&lo'
+lore:
+- §r
+- §§x§e§7§1§a§1§aLa fuerza de dos opuestos solo pueden
+- §§x§e§7§1§a§1§acrear un poder muy poderoso.
+- §§x§e§7§1§a§1§a¿Para que usarás ese poder?
+material: CLAY_BALL
+glow: true
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+usage: 0
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: false
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes: {}
+itemModel: "calaverita:legacy/poder"

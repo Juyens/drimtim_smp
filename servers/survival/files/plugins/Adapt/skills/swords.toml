@@ -1,0 +1,13 @@
+# Adapt configuration - skill:swords
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the swords skill.
+skillColor = "&e"
+# Cooldown between the swords skill activations.
+cooldownDelay = 1250
+# XP gain tuning for the swords skill.
+damageXPMultiplier = 4.5
+

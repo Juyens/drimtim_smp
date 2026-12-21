@@ -1,0 +1,54 @@
+# Adapt configuration - adaptation:blocking-mirror-block
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Blocking with a shield can reflect incoming projectiles at reduced force and damage.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Chance for the blocking-mirror-block adaptation to trigger.
+reflectChanceBase = 0.1
+# Chance for the blocking-mirror-block adaptation to trigger.
+reflectChanceFactor = 0.35
+# Chance for the blocking-mirror-block adaptation to trigger.
+maxReflectChance = 0.7
+# Scaling applied to the blocking-mirror-block adaptation.
+reflectedDamageFactorBase = 0.45
+# Scaling applied to the blocking-mirror-block adaptation.
+reflectedDamageFactorIncrease = 0.35
+# Scaling applied to the blocking-mirror-block adaptation.
+maxReflectedDamageFactor = 0.95
+# Scaling applied to the blocking-mirror-block adaptation.
+reflectVelocityFactorBase = 0.42
+# Scaling applied to the blocking-mirror-block adaptation.
+reflectVelocityFactor = 0.45
+# Scaling applied to the blocking-mirror-block adaptation.
+maxReflectVelocityFactor = 1.1
+# Cooldown between the blocking-mirror-block adaptation activations.
+cooldownMillisBase = 2000.0
+# Cooldown between the blocking-mirror-block adaptation activations.
+cooldownMillisFactor = 1200.0
+# Minimum threshold required for the blocking-mirror-block adaptation.
+minReflectedVelocitySquared = 0.08
+# XP gain tuning for the blocking-mirror-block adaptation.
+xpOnReflect = 8.0
+

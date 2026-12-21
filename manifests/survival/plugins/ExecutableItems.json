@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/ExecutableItems/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ExecutableItems/sets/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ExecutableItems/items/Zayd/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ExecutableItems/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

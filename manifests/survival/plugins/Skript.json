@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Skript/config.sk",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Skript/features.sk",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Skript/scripts/calaverita-*.sk",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Skript/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

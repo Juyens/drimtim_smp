@@ -1,0 +1,38 @@
+# Adapt configuration - adaptation:axe-chop
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Chop down trees by right-clicking the base log.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.35
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Scaling applied to the axe-chop adaptation.
+rangeLevelMultiplier = 5
+# Cooldown between the axe-chop adaptation activations.
+cooldownTicksBase = 15.0
+# Cooldown between the axe-chop adaptation activations.
+cooldownTicksInverseLevelMultiplier = 16.0
+# Controls Damage per block base for the axe-chop adaptation.
+damagePerBlockBase = 1.0
+# Scaling applied to the axe-chop adaptation.
+damagePerBlockInverseLevelMultiplier = 4.0
+

@@ -1,0 +1,19 @@
+# Adapt configuration - skill:agility
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the agility skill.
+skillColor = "&a"
+# XP gain tuning for the agility skill.
+sprintXpPassive = 0.35
+# XP gain tuning for the agility skill.
+swimXpPassive = 0.4
+# XP gain tuning for the agility skill.
+jumpXpPassive = 0.15
+# XP gain tuning for the agility skill.
+climbXpPassive = 0.4
+# XP gain tuning for the agility skill.
+moveXpPassive = 0.05
+

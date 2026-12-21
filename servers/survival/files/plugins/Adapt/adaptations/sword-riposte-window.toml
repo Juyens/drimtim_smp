@@ -1,0 +1,38 @@
+# Adapt configuration - adaptation:sword-riposte-window
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Blocking with a shield arms a short riposte window for your next sword strike.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.71
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Duration or timing used by the sword-riposte-window adaptation.
+windowMillisBase = 350.0
+# Scaling applied to the sword-riposte-window adaptation.
+windowMillisFactor = 550.0
+# Controls Damage bonus base for the sword-riposte-window adaptation.
+damageBonusBase = 0.22
+# Scaling applied to the sword-riposte-window adaptation.
+damageBonusFactor = 0.75
+# XP gain tuning for the sword-riposte-window adaptation.
+xpPerBuffedDamage = 1.8
+

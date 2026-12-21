@@ -1,0 +1,47 @@
+# Adapt configuration - adaptation:blocking-shield-wall
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# While blocking, allies sheltered behind your shield take reduced projectile damage.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.65
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Distance/area limit used by the blocking-shield-wall adaptation.
+rangeBase = 3.0
+# Scaling applied to the blocking-shield-wall adaptation.
+rangeFactor = 4.0
+# Controls Arc degrees base for the blocking-shield-wall adaptation.
+arcDegreesBase = 60.0
+# Scaling applied to the blocking-shield-wall adaptation.
+arcDegreesFactor = 90.0
+# Controls Damage reduction base for the blocking-shield-wall adaptation.
+damageReductionBase = 0.18
+# Scaling applied to the blocking-shield-wall adaptation.
+damageReductionFactor = 0.5
+# Maximum cap applied to the blocking-shield-wall adaptation.
+maxDamageReduction = 0.6
+# Minimum threshold required for the blocking-shield-wall adaptation.
+# Effect: Higher values require the blocker to face the incoming projectile more directly.
+minFacingAlignment = 0.1
+# XP gain tuning for the blocking-shield-wall adaptation.
+xpPerDamageShielded = 3.0
+

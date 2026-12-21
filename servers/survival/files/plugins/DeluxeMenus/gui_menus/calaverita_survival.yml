@@ -1,0 +1,26 @@
+menu_title: "&f\uE720\uE722&6&lSURVIVAL"
+open_command: []
+size: 27
+items:
+  continuar:
+    material: COMPASS
+    item_model: calaverita:portal_survival
+    slot: 11
+    display_name: '&aContinuar'
+    lore:
+      - '&7Vuelve al lugar donde saliste del Survival.'
+      - '&8Próximamente'
+  respawn:
+    material: RED_BED
+    slot: 13
+    display_name: '&eMi respawn'
+    lore:
+      - '&7Regresa a tu cama o ancla de reaparición.'
+      - '&8Próximamente'
+  explorar:
+    material: FILLED_MAP
+    slot: 15
+    display_name: '&bExplorar'
+    lore:
+      - '&7Viaja a un punto aleatorio del Survival.'
+      - '&8Próximamente'

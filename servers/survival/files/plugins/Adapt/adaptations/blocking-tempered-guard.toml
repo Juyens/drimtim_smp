@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:blocking-tempered-guard
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Blocked hits can temper your gear, restoring a sliver of shield and armor durability.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Chance for the blocking-tempered-guard adaptation to trigger.
+repairChanceBase = 0.15
+# Chance for the blocking-tempered-guard adaptation to trigger.
+repairChanceFactor = 0.4
+# Chance for the blocking-tempered-guard adaptation to trigger.
+maxRepairChance = 0.55
+# Controls Repair amount base for the blocking-tempered-guard adaptation.
+repairAmountBase = 2.0
+# Scaling applied to the blocking-tempered-guard adaptation.
+repairAmountFactor = 6.0
+# XP gain tuning for the blocking-tempered-guard adaptation.
+xpPerDurabilityRepaired = 2.0
+

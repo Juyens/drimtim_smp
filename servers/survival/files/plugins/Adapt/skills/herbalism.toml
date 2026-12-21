@@ -1,0 +1,27 @@
+# Adapt configuration - skill:herbalism
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Cooldown between the herbalism skill activations.
+harvestXpCooldown = 3500.0
+# XP gain tuning for the herbalism skill.
+foodConsumeXP = 35.0
+# XP gain tuning for the herbalism skill.
+shearXP = 35.0
+# XP gain tuning for the herbalism skill.
+harvestPerAgeXP = 5.0
+# XP gain tuning for the herbalism skill.
+plantCropSeedsXP = 4.0
+# XP gain tuning for the herbalism skill.
+composterBaseXP = 2.5
+# XP gain tuning for the herbalism skill.
+composterLevelXPMultiplier = 1.25
+# Controls Composter non zero level bonus for the herbalism skill.
+composterNonZeroLevelBonus = 25.0
+# Bonus XP when a composter empties after collection.
+composterEmptyBonus = 5.0
+# Controls Skill color for the herbalism skill.
+skillColor = "&a"
+

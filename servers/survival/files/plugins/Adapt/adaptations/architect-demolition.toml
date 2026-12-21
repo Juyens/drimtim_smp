@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:architect-demolition
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Blocks you recently placed break near-instantly and hand the placed item plus any stored contents straight back to you.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# How many seconds a placement counts as recent at level 0 progression.
+# Effect: Higher values let low-level players instabreak older placements.
+minWindowSeconds = 10.0
+# How many seconds a placement counts as recent at maximum level progression.
+# Effect: Higher values let max-level players instabreak older placements.
+maxWindowSeconds = 60.0
+# Maximum number of recent placements tracked per player.
+# Effect: Higher values remember more placements at slightly more memory cost.
+maxTrackedPerPlayer = 64
+# Adaptation xp granted per demolished block.
+# Effect: Higher values speed up adaptation progression from demolition.
+xpPerDemolish = 1.0
+

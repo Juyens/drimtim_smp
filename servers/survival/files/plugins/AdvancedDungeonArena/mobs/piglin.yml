@@ -1,0 +1,39 @@
+EntityType: piglin
+DisplayName:
+  Value: Piglin
+  AlwaysVisible: true
+Equipment:
+  HAND:
+    content: '{count:1,id:"minecraft:golden_spear"}'
+    data_version: 4903
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.3499999940395355
+    PerLevel: 0.0034999999403953555
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 5.0
+    PerLevel: 0.25
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 16.0
+    PerLevel: 0.8
+    Min: 0.0
+    Max: 1000.0

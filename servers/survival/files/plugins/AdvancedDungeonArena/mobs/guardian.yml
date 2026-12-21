@@ -1,0 +1,35 @@
+EntityType: guardian
+DisplayName:
+  Value: Guardián
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.5
+    PerLevel: 0.005
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 6.0
+    PerLevel: 0.30000000000000004
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 30.0
+    PerLevel: 1.5
+    Min: 0.0
+    Max: 1000.0

@@ -1,0 +1,55 @@
+# Adapt configuration - adaptation:agility-kip-up
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Jump right after taking a hit to convert knockback into recovered momentum and a speed burst.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base recovery window in milliseconds after a hit before level scaling.
+# Effect: Higher values give more time to kip-up after taking knockback.
+recoveryWindowMillisBase = 350.0
+# Additional recovery window in milliseconds granted at max level.
+# Effect: Higher values widen the timing window from leveling.
+recoveryWindowMillisFactor = 550.0
+# Base speed-effect amplifier granted on a recovery before level scaling.
+# Effect: Higher values start the recovery speed burst stronger.
+speedAmplifierBase = 0.0
+# Additional speed-effect amplifier granted at max level.
+# Effect: Higher values widen the speed-burst gain from leveling.
+speedAmplifierFactor = 1.6
+# Duration in ticks of the recovery speed burst.
+# Effect: Higher values keep the post-recovery speed longer.
+speedDurationTicks = 40
+# Horizontal velocity applied toward the intended direction on recovery.
+# Effect: Higher values fling the player harder out of the knockback.
+recoverySpeed = 0.5
+# Minimum upward velocity treated as a jump for triggering a kip-up.
+# Effect: Higher values require a stronger jump; lower values are more sensitive.
+jumpVelocityThreshold = 0.2
+# Cooldown between kip-up recoveries in milliseconds.
+# Effect: Higher values prevent chaining recoveries too quickly.
+cooldownMillis = 3000
+# Experience granted per successful recovery.
+# Effect: Higher values reward clutch recoveries with more skill xp.
+xpPerRecovery = 5.0
+

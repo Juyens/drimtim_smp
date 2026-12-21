@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:kinetics-heavy-frame
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Plant your feet while sneaking with a mace or spear: heavy knockback resistance at the cost of speed.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Base knockback resistance granted while planted.
+# Effect: Higher values shrug off more melee and projectile knockback while sneaking with a mace or spear.
+kbResistBase = 0.3
+# Additional knockback resistance gained at maximum level.
+# Effect: Higher values make the max-level stance harder to move.
+kbResistFactor = 0.5
+# Base explosion knockback resistance granted while planted.
+# Effect: Higher values shrug off more blast knockback while planted.
+explosionResistBase = 0.3
+# Additional explosion knockback resistance gained at maximum level.
+# Effect: Higher values make the max-level stance harder to blast away.
+explosionResistFactor = 0.5
+# Base movement speed penalty while planted.
+# Effect: Higher values slow planted players more while the stance is held.
+speedPenaltyBase = 0.15
+# Additional movement speed penalty gained at maximum level.
+# Effect: Higher values slow max-level planted players more.
+speedPenaltyFactor = 0.15
+

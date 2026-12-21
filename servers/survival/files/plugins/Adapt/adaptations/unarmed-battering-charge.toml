@@ -1,0 +1,48 @@
+# Adapt configuration - adaptation:unarmed-battering-charge
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sprint into enemies with fists or a shield to deal impact damage.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Damage base for the unarmed-battering-charge adaptation.
+damageBase = 0.5
+# Scaling applied to the unarmed-battering-charge adaptation.
+damageFactor = 4.2
+# Controls Knockback base for the unarmed-battering-charge adaptation.
+knockbackBase = 0.5
+# Scaling applied to the unarmed-battering-charge adaptation.
+knockbackFactor = 1.2
+# Cooldown between the unarmed-battering-charge adaptation activations.
+cooldownTicksBase = 80.0
+# Cooldown between the unarmed-battering-charge adaptation activations.
+cooldownTicksFactor = 50.0
+# Minimum squared horizontal movement per tick required for a charge to connect.
+# Effect: Higher values require faster movement before a charge triggers; sprint movement is roughly 0.08 per tick squared.
+minimumVelocitySquared = 0.05
+# XP gain tuning for the unarmed-battering-charge adaptation.
+xpPerDamage = 3.3
+# Milliseconds between primed trail particle pulses while charge is ready.
+# Effect: Lower values increase visual frequency and particle cost; higher values reduce trail spam.
+primedTrailIntervalMillis = 120
+

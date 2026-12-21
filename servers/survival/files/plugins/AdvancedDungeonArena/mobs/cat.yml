@@ -1,0 +1,35 @@
+EntityType: cat
+DisplayName:
+  Value: Gato
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.30000001192092896
+    PerLevel: 0.0030000001192092896
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 3.0
+    PerLevel: 0.15000000000000002
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 10.0
+    PerLevel: 0.5
+    Min: 0.0
+    Max: 1000.0

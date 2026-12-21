@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Vegas/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Vegas/decorations.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Vegas/tableinfo.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Vegas/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

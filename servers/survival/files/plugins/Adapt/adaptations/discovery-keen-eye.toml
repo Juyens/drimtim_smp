@@ -1,0 +1,45 @@
+# Adapt configuration - adaptation:discovery-keen-eye
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Chests and spawners in your line of sight briefly appear as private glowing block displays.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 2
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.3
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Distance/area limit used by the discovery-keen-eye adaptation.
+rangeBase = 10.0
+# Scaling applied to the discovery-keen-eye adaptation.
+rangeFactor = 14.0
+# Duration or timing used by the discovery-keen-eye adaptation.
+glimmerDurationTicksBase = 12.0
+# Scaling applied to the discovery-keen-eye adaptation.
+glimmerDurationTicksFactor = 28.0
+# Minimum forward-view alignment (cosine) required for a container to glimmer.
+# Effect: Higher values narrow the detection cone to what you look almost directly at.
+viewConeCos = 0.55
+# Maximum containers highlighted per scan, capped internally at 8.
+# Effect: Lower values reduce particle work in container-dense areas.
+maxHighlightsPerScan = 6
+# Milliseconds between line-of-sight scans for a single player.
+# Effect: Higher values scan less often and reduce ray tracing work.
+scanIntervalMillis = 1500
+

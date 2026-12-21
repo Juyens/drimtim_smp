@@ -1,0 +1,2038 @@
+SmokeMan:
+  Type: ZOMBIE
+  Display: '&0Hombre de Humo'
+  Health: 14
+  Damage: 3
+  Faction: Oscuridad
+  Options:
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+    PreventTransformation: true
+  DamageModifiers:
+  - FIRE -1
+  - LAVA -4
+  - FIRE_TICK 0
+  - HOT_FLOOR -1
+  KillMessages:
+  - '<target.name> fue hecho humo gracias al <caster.name>'
+  #Disguise: player Smoke setSkin kubuszewskiz setDynamicName true
+  Disguise: player Smoke setNameVisible false setSkin kubuszewskiz
+  Skills:
+  - effect:particles{particle=smoke_normal;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:8
+  - effect:particles{particle=cloud;a=5;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:14
+  - skill{s=TPSmoke} ~onDamaged 0.45
+  - skill{s=Ceguera} ~onAttack
+  - command{c="svar add misionD 1 <target.name>"} @trigger ~onDeath
+  - sound{s=block.fire.extinguish} @self ~onDeath
+  - command{c="ei give <target.name> runaComun 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.25
+  - command{c="ei give <target.name> esenciaOscura 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.20
+  Drops:
+  - exp 4to6
+
+
+## - - - - Al golpear hace daño de explosión, puede morir facilmente
+
+Rompemuros:
+  Type: BABY_ZOMBIE
+  Health: 9
+  Damage: 1
+  Faction: Esqueletos
+  Display: '&cRompemuros'
+  Options:
+    PreventSunburn: true
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    PreventRandomEquipment: true
+  Equipment:
+  - TNT HEAD
+  - leather_chestplate{name="Armadura rompemuros";lore="&8A vest made of darkened leather";color=BLACK} CHEST
+  - leather_leggings{name="Armadura rompemuros";lore="&8A vest made of darkened leather";color=BLACK} LEGS
+  - leather_boots{name="Armadura rompemuros";lore="&8A vest made of darkened leather";color=BLACK} FEET
+  AITargetSelectors:
+  - clear
+  - players
+  - attacker
+  Skills:
+  - explosion{yield=2} @Self ~onAttack
+  - effect:sound{s=entity.creeper.primed} @self ~onTimer:80
+  - effect:particles{particle=reddust;y=1} @self ~onTimer:20
+  DamageModifiers:
+  - PROJECTILE 0.75  ### RECIBE 25% MENOS DE DAÑO DE LO NORMAL DE FLECHAS #
+  - ENTITY_EXPLOSION 0.05 ## -95% de daño
+  - BLOCK_EXPLOSION 0.05 ## -95% de daño
+  Drops:
+  - exp 3to4
+
+
+## - - - - Dispara pedazos de hielo que al impactar dan slowness, dropea hielo
+
+BlazeHelado:
+  Type: BLAZE
+  Health: 34
+  Faction: Nether
+  Display: "&bBlaze Helado"
+  Options:
+    Silent: false
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 50
+  Skills:
+  - cancelevent{sync=true} @self ~onShoot
+  - effect:particles{particle=reddust;color=#b2ffff;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:8
+  - effect:particles{particle=reddust;color=#73c2fb;a=5;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:14
+  - skill{s=LanzarHielo} @target ~onShoot
+  Drops:
+  - ICE 1 0.5  
+  - exp 6to8
+
+pignlinb:
+  Type: PIGLIN_BRUTE
+  Display: "&4&lOMEGA PIGLIN"
+  Health: 60
+  Damage: 28
+  Faction: Piglins
+  Options:
+     #MovementSpeed: 0.36
+   KnockbackResistance: 0.99
+  Skills:
+  #- setname{name=<caster.name>;delay=2} @self ~onTimer:10
+  - skill{s=CrushingLeap} @self ~onTimer:60
+  - skill{s=Rfuego} @self ~onSpawn 
+  - command{c="ei give <target.name> esenciaLuz 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.35
+  DamageModifiers:
+  - FIRE -1
+  - PROJECTILE -1
+  Equipment:
+  - netherite_leggings{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} LEGS
+
+
+## - - - - Cura al piglin que tiene mas cercano, tambien si tiene baja vida, se cura así mismo
+
+PiglinAlquimista:
+  Type: ZOMBIE
+  Health: 28
+  Damage: 0
+  #Display: "&cPiglin Support <caster.hp{round=2}> <&heart>"
+  Faction: Support
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 40
+    MovementSpeed: 0.33
+    PreventRandomEquipment: false
+    PreventSunburn: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomlookaround
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - specificfactionmonsters Piglins
+  - monsters
+  #- players puedo hacer que mire al jugador y le lanze una pocion
+  Equipment:
+  - WARPED_FUNGUS HAND
+  DamageModifiers:
+  - MAGIC 0.10
+  - PROJECTILE 0.50 
+  Disguise: player Lamentifex setSkin Lamentifex setDynamicName true
+  Skills:
+  - skill{s=CuracionPiglin} @Target ~onAttack
+  - effect:sound{s=entity.piglin.ambient} @self ~onTimer:90
+  - effect:sound{s=entity.piglin.hurt} @self ~onDamaged
+  - effect:sound{s=entity.piglin.death} @self ~onDeath
+  #- LANZAR POCION
+  - skill{s=CancelarAtaque;sync=true} ~onAttack >30%
+  - skill{s=TargetearPiglin} @Self ~onTimer:100 >30%
+  - skill{s=Retargetar} @Self ~onDamaged >30%
+  - skill{s=Retargetar} @Self ~onAttack >30%
+  - skill{s=ComerHongo} @self ~onTimer:15 <30%
+  #- setname{name=<caster.name>;delay=2} @self ~onTimer:10
+  Drops:
+  - WARPED_FUNGUS 1  
+  - exp 6to7
+
+
+## - - - - Un simple zombie con una armor con espinas 5, eso es todo
+
+HombreCactus:
+  Type: ZOMBIE
+  Health: 23
+  Faction: Overworld
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+    PreventTransformation: true
+    MovementSpeed: 0.22
+  Equipment:
+  - Armadura_Cactus CHEST
+  Disguise: player Dacept setNameVisible false setSkin Cactus setCapeEnabled false setMainHandRaised true
+  Drops:
+  - Armadura_Cactus 1 0.10
+  - CACTUS 1to3
+  - exp 3to5
+
+
+## - - - - Esqueleto que te da veneno al impactar, zzzz
+
+CuidadorBosque1:
+   Type: SKELETON
+   Health: 23
+   Skills:
+   - effect:particles{particle=reddust;color=#16B744;amount=10;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+   - skill{s=PoisonBosque} @target ~onBowHit
+   Equipment:
+   - Verdecasco HEAD
+   - Verdepeto CHEST
+   - Verdeleggings LEGS
+   - Verdeboots FEET
+   Drops:
+   - exp 3to4
+   - WHEAT_SEEDS 1to2
+   
+   
+## - - - - Lo mismo que el anterior pero en versión zombie
+
+CuidadorBosque2:
+   Type: ZOMBIE
+   Health: 23
+   Skills:
+   - effect:particles{particle=reddust;color=#16B744;amount=10;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+   - skill{s=PoisonBosque} @target ~onAttack
+   Equipment:
+   - Verdecasco HEAD
+   - Verdepeto CHEST
+   - Verdeleggings LEGS
+   - Verdeboots FEET
+   Options:
+     MovementSpeed: 0.31
+   Drops:
+   - exp 3to4
+   - WHEAT_SEEDS 1to2
+  
+  
+## - - - - zombie montado en un caballo esqueleto que dispara cositas que dan slow y te atraen a el, tambien te da fuego si te pega
+
+SeudoFaraon: 
+  Type: HUSK
+  Health: 36
+  Display: '&6Seudo Faraon'
+  Options:
+    MovementSpeed: 0.20  
+  Mount: Caballoa
+  Skills:
+  - skill{s=Rayolento} @Target ~onTimer:170
+  - skill{s=GolpeFaraon} @trigger ~onAttack
+  - command{c="svar add FaraonKills 1 <target.name>"} @trigger ~onDeath
+  - command{c="ei give <target.name> runaComun 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.25
+  Equipment:
+  - Chainmail_boots FEET
+  - Golden_leggings LEGS
+  - Chainmail_chestplate CHEST
+  - Golden_helmet:4
+  - Golden_shovel{name="&6Varita del faraon";lore="&6Se sabe que esta arma fue robada hace mucho";enchants=DAMAGE_ALL:5,DURABILITY:3} HAND
+  Drops:
+  - Gold_ingot 2
+  - exp 7to9
+  DamageModifiers:
+  - FIRE -1
+  - LAVA 0
+  - FIRE_TICK -1
+  
+  
+## - - - - Parece una araña normal pero al impactarle... spawnea arañas riders al puros estilo de los skeleton riders
+
+Trampa:
+  Type: SPIDER
+  Faction: Esqueletos
+  Health: 1
+  Skills:
+  - effect:lightning @self ~onDeath
+  - skill{s=Spawneospiderjockey} ~onDeath
+  - message{m="&cHas caido en mi trampa! ahora mis hijos me vengarán"} @trigger ~onDeath
+
+  
+## - - - - Mob rápido y que intenta acercarse al jugador, mucho daño
+
+Eyeling:
+   Type: ZOMBIE
+   Health: 65
+   Damage: 22 ##antes 28
+   Display: '&aEye of Date'
+   Options:
+     MovementSpeed: 0.33
+     #MovementSpeed: 0.36
+     KnockbackResistance: 0.99
+     FollowRange: 100
+     PreventSunburn: true
+     Silent: true
+     PreventOtherDrops: true
+     PreventTransformation: true
+     Collidable: false
+     Despawn: true
+   Disguise: player slavek208 setDynamicName true setSkin Eye1
+   AIGoalSelectors:
+   - LookAtTarget
+   AITargetSelectors:
+   - clear
+   - players
+   KillMessages:
+   - '<target.name> pestañó y vió al <caster.name>'
+   Skills:
+   - skill{s=EyelingSpawn} ~onSpawn
+   - jump{velocity=0.90} ~onTimer:56 0.5 ?~distance{d=<2}
+   - sound{s=entity.ender_eye.death;p=0.2;v=1.4} @self ~onTimer:57
+   - propel{v=1;delay=1} @target ~onTimer:57 #?~distance{d=>3}
+   - settarget @nearestplayer{r=100} ~onTimer:20
+   - look{headOnly=true} @nearestplayer{r=100} ~onTimer:20
+   - teleport @target ~onDamaged ?~entitytype{t=PLAYER} true 0.3
+   #- message{m="VAR = <caster.skill.poderEyeling>"} @PIR{r=20} ~onTimer:100
+   - sound{s=block.beacon.deactivate;p=0.7} @self ~onDeath
+   - sound{s=block.portal.trigger;p=2.0;v=0.3} @self ~onDeath
+   - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.20
+   - command{c="ei give <target.name> ojoEterno 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.40
+   Drops:
+   - exp 9to11
+   DamageModifiers:
+   - FALL -1
+   - PROJECTILE 0.99
+
+
+## - - - - Más rápido, más daño, más vida, que mas puedes pedir?
+
+EyelingII:
+   Type: ZOMBIE
+   Health: 72
+   Damage: 32 ##antes 43
+   Display: '&cEye of Death'
+   Options:
+     MovementSpeed: 0.38
+     PreventSunburn: true
+     Silent: true
+     KnockbackResistance: 0.99
+     PreventTransformation: true
+     Despawn: true
+     PreventOtherDrops: true
+   Disguise: player Eye2 setDynamicName true setSkin Eye2
+   KillMessages:
+   - 'Lo último que vió <target.name> fue al <caster.name>'
+   Skills:
+   - sound{s=block.beacon.deactivate;p=0.7} @self ~onDeath
+   - sound{s=block.portal.trigger;p=2.0;v=0.3} @self ~onDeath
+   - jump{velocity=0.90} ~onTimer:56 0.5 ?~distance{d=<2}
+   - sound{s=entity.ender_eye.death;p=0.2;v=2.0} @self ~onTimer:57
+   - propel{v=1;delay=1} @target ~onTimer:57 #?~distance{d=>3}
+   - settarget @nearestplayer{r=100} ~onTimer:20
+   - look{headOnly=true} @nearestplayer{r=100} ~onTimer:20
+   - teleport @target ~onDamaged ?~entitytype{t=PLAYER} true 0.3
+   - command{c="ei give <target.name> ojoEterno 1";asTrigger=true;asOp=true} @trigger ~onDeath
+   Drops:
+   - exp 17to27
+   DamageModifiers:
+   - FALL -1
+   - PROJECTILE 1
+  
+
+## - - - - tnt zombie, tiene una cabeza de tnt que no dudará en usar cuando ya no pueda batallar. la tnt que deja al morir, explota en un tiempo en el cual tu puedas evitar esta.
+
+TNTzombie:
+  Type: ZOMBIE
+  Display: '&c&lT&f&lN&c&lT &f&lZombie'
+  Health: 17
+  Damage: 3
+  Options:
+    MovementSpeed: 0.3
+    PreventTransformation: true
+    PreventSunburn: true
+  Equipment:
+  - TNT HEAD
+  - REDSTONE_TORCH HAND
+  DamageModifiers:
+  - BLOCK_EXPLOSION -1
+  - ENTITY_EXPLOSION -1
+  Skills:
+  - skill{s=TNT} @self ~onDeath 1
+  
+
+## - - - - Es un zombie invisible pero deja huellas a lo bedwars, si le das un hit o este da el hit, se le van todos sus efectos (fuerza II, inv I). Es recomendado ver el suelo para fijarse en sus huellas.
+
+ZombieEspia:
+  Type: ZOMBIE
+  Health: 18
+  Options:
+    PreventSunburn: true
+    Silent: false
+    PreventTransformation: true
+    PreventRandomEquipment: true
+  DamageModifiers:
+  - FIRE -1
+  - LAVA -4
+  - FIRE_TICK 0
+  Skills:    
+  - effect:particlering{particle=block;m=light_gray_stained_glass;a=1;y=0.1;r=0;points=10} @self ~onTimer:5
+  - skill{s=Inv} @self  ~onSpawn
+  - skill{s=Fuerza} @self ~onSpawn 
+  - potionclear{} @self ~onAttack
+  
+
+## - - - - oH NO, alguien más tiene recuerdos de estos tipos?
+
+GuardianTerrestre:
+  Type: DROWNED
+  Display: '&3 Guardian terrestre'
+  Health: 35
+  Options: 
+    MovementSpeed: 0.26
+    FollowRange: 19
+  Equipment:
+  - Guardianterrestre1:3
+  - Guardianterrestre2:2
+  - Guardianterrestre3:1
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjhlNzI1Nzc5YzIzNGM1OTBjY2U4NTRkYjVjMTA0ODVlZDhkOGEzM2ZhOWIyYmRjMzQyNGI2OGJiMTM4MGJlZCJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+  Skills:    
+  - skill{s=Delfin} @self ~onSpawn
+  - guardianbeam{d=40;i=1;syo=1;fromOrigin=true;oS=AStartingSkill;oT=ATickingSkill;oE=Guardian} @Target ~onTimer:40
+  Drops:
+  - PRISMARINE_SHARD 2 1
+  - PRISMARINE_CRYSTALS 1 0.5
+  
+  
+## - - - - Como un cubo de magma grande pero versión zombie, muy original zayd
+
+ZombieMagma:
+  Type: ZOMBIE
+  Display: '&cZombie de Magma'
+  Health: 28
+  Options:
+    MovementSpeed: 0.3
+  Equipment:
+  - Armadura_Magma CHEST
+  - Armadura_Magma2 LEGS
+  - Armadura_Magma3 FEET
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTFjOTdhMDZlZmRlMDRkMDAyODdiZjIwNDE2NDA0YWIyMTAzZTEwZjA4NjIzMDg3ZTFiMGMxMjY0YTFjMGYwYyJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+  Skills:
+  - skill{s=Rfuego} @self ~onSpawn 
+  - skill{s=Cubomagma} @self ~onDeath 
+  - effect:flames @target ~onAttack
+  - ignite{ticks=100} @trigger ~onAttack
+  Drops:
+  - exp 4to6
+  
+    
+## - - - - A veces funciona a veces no, creo que es porque me fala el world edit
+
+ArenaMovedisa:
+  Type: Husk
+  Display: '&6Arena viviente'
+  Health: 17
+  Skills:
+  - effect:blockmask{m=soul_sand;r=3;d=20} @PIR{r=20} ~onTimer:50
+  - effect:blockunmask{r=30} ~onDeath 
+  - effect:particles{particle=block;m=sand;amount=20;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+  - command{c="ei give <target.name> runaComun 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.25
+  Equipment:
+  - Sand HEAD
+  Options:
+    MovementSpeed: 0.33
+  Drops:
+  - exp 4to6
+    
+ 
+## - - - - Creeper que da slownes si estás cerca, debería ponerle una explosión de fuego o algo así
+
+CreeperDesertico:
+  Type: CREEPER
+  Display: '&6Creeper Desertico'
+  Health: 15
+  Options:
+    ExplosionRadius: 4
+    MovementSpeed: 0.20
+  Skills:
+  - skill{s=Lentitud} @PIR{r=20} ~onTimer:60
+  - effect:particles{particle=block;m=sand;amount=10;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+  Drops:
+  - exp 4to6
+  
+ 
+## - - - - Un pillager con un buen hacha, buena hacha significa buenos problemas
+
+
+## - - - - Zombie que dispara bolitas de nieve que te hacen lento
+
+ZombieHelado: 
+   Type: ZOMBIE
+   Display: '&bZombie Helado'
+   Health: 19
+   Skills:
+   - effect:particles{particle=block;m=snow_block;amount=10;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:8
+   - effect:particles{particle=reddust;color=#2EFFE3;amount=10;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+   - skill{s=Nieve} @target ~onTimer:100
+   Equipment:
+   - ICE HEAD
+   Drops:
+   - exp 4to6
+
+
+## - - - - Zombie con un área eléctrica, si estas allí te caeran mil rayos
+
+Gigante_electrico:
+  Type: ZOMBIE
+  Health: 57
+  Display: '&5Gigante Electrico'
+  Options:
+     MovementSpeed: 0.20
+     PreventOtherDrops: true
+     Silent: true
+     PreventTransformation: true
+     PreventRandomEquipment: true
+     PreventSunburn: true
+  Skills:
+  - skill{s=Areaelectrica} @self ~onTimer:100
+  - skill{s=Areaelectrica2} @self ~onTimer:100
+  DamageModifiers:
+  - PROJECTILE 0.65
+  Drops:
+  - exp 6to8
+
+
+## - - - - Su nombre lo dice, no tenía ideas, no me juzguen
+
+ZombieEmpuje:
+  Type: ZOMBIE
+  Health: 19
+  Damage: 4
+  Options:
+    MovementSpeed: 0.3
+  Equipment:
+    - slime_ball{name="&aSlimly";lore="&aUsada por muchos cleaners y geis";enchants=DAMAGE_ALL:3,KNOCKBACK:15} HAND
+  Drops:
+  - exp 4to6
+    
+    
+## - - - - Dispara proyectiles de shulker, dan levitación obviamente
+
+ShulkerCaminante:
+  Type: ZOMBIE
+  Health: 26
+  Display: '&dShulker Caminante'
+  Damage: 2
+  Options:
+     MovementSpeed: 0.19
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player jamerboy42 setCustomName "&dShulker Caminante" setSkin Shulk
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTM3YTI5NGY2YjdiNGJhNDM3ZTVjYjM1ZmIyMGY0Njc5MmU3YWMwYTQ5MGE2NjEzMmE1NTcxMjRlYzVmOTk3YSJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+  - SP CHEST
+  Skills:
+  - skill{s=TestingShootShulkerBullet} @target ~onTimer:160
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 6to9
+  DamageModifiers:
+  - FALL 0.99
+  - PROJECTILE 0.50
+  - ENTITY_ATTACK 0.30
+  
+  
+## - - - - Su proyectil es más rápido, además ahora da ceguera y nauseas además de que tiene más daño. El mob también tiene mucha más defensa y vida
+
+UltraShulkerCaminante:
+  Type: ZOMBIE
+  Health: 46
+  Display: '&d&lShulker Caminante'
+  Damage: 4
+  Options:
+     MovementSpeed: 0.24
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player jamerboy42 setCustomName "&d&lShulker Caminante" setSkin Shulk
+  Equipment:
+  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmIzMDliZjFiYjZkYzY3OGMyM2RhMzBhMGY2ZTgwMzU3NjI1ZjYzMTRlYWYzNjU5ZGIyYzQxMDZkNjg0Zjk3OSJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+  - SP CHEST
+  - SL LEGS
+  - SB FEET
+  Skills:
+  - skill{s=Levitar} @target ~onTimer:180
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 12to13
+  DamageModifiers:
+  - FALL -4
+  - PROJECTILE 0.90
+  - ENTITY_ATTACK 0.50
+  
+
+## - - - - Un nuevo tipo de evoker creo que era esto
+
+MontadorMaldito:
+   Type: GUARDIAN
+   Health: 35
+   Mount: MonturaMaldita
+   Options:
+     PreventOtherDrops: false
+
+BabyWither:
+  Type: BABY_ZOMBIE
+  Faction: Nether
+  Health: 39
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+    KnockbackResistance: 0.69
+    MovementSpeed: 0.27
+  Equipment:
+  #- Armadura_Negra:3
+  #- Armadura_Negra2:2
+  #- Armadura_Negra3:1
+  - WITHER_SKELETON_SKULL:4
+  - stone_sword:0
+  Skills:
+  - skill{s=Wither} ~onAttack
+  - effect:sound{s=entity.wither_skeleton.ambient} @self ~onTimer:90
+  - effect:sound{s=entity.wither_skeleton.step} @self ~onTimer:210 
+  - effect:sound{s=entity.wither_skeleton.death} @self ~onDamaged
+  - effect:sound{s=entity.wither_skeleton.death} @self ~onDeath
+  - skill{s=Rfuego} @self ~onSpawn 
+  - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.10
+  - command{c="ei give <target.name> esenciaLuz 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.01
+  Drops:
+  - WITHER_SKELETON_SKULL 0.10
+  - exp 6to7
+  DamageModifiers:
+  - FIRE -1
+  - LAVA 0
+  - FIRE_TICK -1
+
+BabyWither2:
+  Type: WITHER_SKELETON
+  Faction: Nether
+  Health: 39
+  Options:
+    PreventOtherDrops: false
+    PreventSunburn: true
+    Silent: true
+    Scale: 0.33
+    KnockbackResistance: 0.69
+  Equipment:
+  - stone_sword:0
+  Skills:
+  - skill{s=Wither} ~onAttack
+  - skill{s=Rfuego} @self ~onSpawn 
+  - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.10
+  - command{c="ei give <target.name> esenciaLuz 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.01
+  Drops:
+  #- WITHER_SKELETON_SKULL 0.10
+  - exp 6to7
+
+AlmaRevelde:
+  Type: VEX
+  Display: '&7Alma revelde'
+  Health: 19
+  Damage: 10
+  Equipment:
+  - stone_sword:0
+  Skills:
+  - skill{s=Lentitud} ~onAttack
+
+AlmaRevelde2:
+  Type: VEX
+  Display: '&7Alma revelde'
+  Health: 19
+  Damage: 12
+  Equipment:
+  - iron_sword:0
+  Skills:
+  - skill{s=Lentitud} ~onAttack
+  - skill{s=debilidad} ~onAttack
+
+Watchling:
+  Type: HUSK
+  Display: '&5Ejemplo'
+  Health: 40
+  Damage: 10
+  Options:
+    MovementSpeed: 0.33
+    Silent: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 30
+    PreventTransformation: true
+    PreventSunburn: true
+  Skills:
+  - model{m=watchling} @self ~onSpawn
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=attack} @self
+    - delay 7
+    - damage{a=30;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+  - skill{s=WatchlingTP} @self ~onDamaged 0.5
+  - jump{velocity=0.90} ~onTimer:56 0.5 ?~distance{d=<2}
+  - sound{s=entity.ender_eye.death;p=0.2;v=1.4} @self ~onTimer:57
+  - propel{v=1;delay=1} @target ~onTimer:57 #?~distance{d=>3}
+  - settarget @nearestplayer{r=100} ~onTimer:20
+  - look{headOnly=true} @nearestplayer{r=100} ~onTimer:20
+  - teleport @target ~onDamaged ?~entitytype{t=PLAYER} true 0.2
+  - sound{s=block.beacon.deactivate;p=0.7} @self ~onDeath
+  - sound{s=block.portal.trigger;p=2.0;v=0.3} @self ~onDeath
+  KillMessages:
+  - '<target.name> pestañó y vió al <caster.name>'
+  Drops:
+  - exp 9to11
+  DamageModifiers:
+  - FALL -1
+  - PROJECTILE 0.75
+
+Watchling2:
+  Type: HUSK
+  Display: '&5Ejemplo'
+  Health: 70
+  Damage: 10
+  Options:
+    Scale: 1.5
+    MovementSpeed: 0.353
+    Silent: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 30
+    PreventTransformation: true
+    PreventSunburn: true
+  Skills:
+  - model{m=watchling} @self ~onSpawn
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=attack} @self
+    - delay 7
+    - damage{a=40;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+  - jump{velocity=0.90} ~onTimer:56 0.5 ?~distance{d=<2}
+  - sound{s=entity.ender_eye.death;p=0.2;v=1.4} @self ~onTimer:57
+  - propel{v=1;delay=1} @target ~onTimer:57 #?~distance{d=>3}
+  - settarget @nearestplayer{r=100} ~onTimer:20
+  - look{headOnly=true} @nearestplayer{r=100} ~onTimer:20
+  - teleport @target ~onDamaged ?~entitytype{t=PLAYER} true 0.2
+  - sound{s=block.beacon.deactivate;p=0.7} @self ~onDeath
+  - sound{s=block.portal.trigger;p=2.0;v=0.3} @self ~onDeath
+  KillMessages:
+  - '<target.name> pestañó y vió al <caster.name>'
+  Drops:
+  - exp 9to11
+  DamageModifiers:
+  - FALL -1
+  - PROJECTILE 0.75
+
+Watchling3:
+  Type: HUSK
+  Display: '&5Ejemplo'
+  Health: 70
+  Damage: 10
+  Options:
+    Scale: 1.5
+    MovementSpeed: 0.353
+    Silent: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 30
+    PreventTransformation: true
+    PreventSunburn: true
+  Skills:
+  - model{m=watchling} @self ~onSpawn
+  - skill{s=WatchlingTP} @self ~onDamaged 0.5
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=attack} @self
+    - delay 7
+    - damage{a=10;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+
+Amongus1:
+  Type: BABY_ZOMBIE
+  Display: '&cEl Impostor'
+  Health: 20
+  Options:
+    Scale: 1.5
+    Silent: true
+    PreventSunburn: true
+  Skills:
+  - model{m=amongus} @self ~onSpawn
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=attack} @self
+    - delay 7
+    - damage{a=10;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+
+EndermitePLUS:
+  Type: silverfish
+  Health: 10
+  Damage: 5
+  Options:
+    MovementSpeed: 0.30
+    PreventBlockInfection: true
+  Equipment:
+  - IRON_SWORD{name="&dGolpe interdimencional";lore="&bParece indefenso pero hay muertes tras de él.";enchants=KNOCKBACK:1} HAND   
+  Skills:
+  - skill{s=Warp} ~onTimer:100 0.35
+  - particles{particle=portal;a=20;hs=0.3;vs=0.3;y=1;s=0.1125} @self ~onDeath
+  Disguise: ENDERMITE
+
+ArqueroMagico:
+  Type: SKELETON
+  Health: 25
+  Damage: 1
+  Faction: Esqueletos
+  Display: '&bArquero Mágico'
+  Options:
+    PreventSunburn: true
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 52
+    PreventRandomEquipment: true
+  Equipment:
+  - leather_helmet{name="Casco arquero";lore="Blanco";color=255,255,255} HEAD
+  - leather_chestplate{name="Peto arquero";lore="Verde";color=24,233,48} CHEST
+  - leather_leggings{name="Leggs arquero";lore="Marron";color=151,88,11} LEGS
+  - leather_boots{name="Botas arquero";lore="Negro";color=0,0,0} FEET
+  - bow HAND
+  DamageModifiers:
+  - PROJECTILE 0.75 
+  - MAGIC 0.5
+  Skills:
+  - look{headOnly=false;immediately=false} @NearestPlayer ~onTimer:60
+  - skill{s=DisparoMagico} @target ~onShoot
+  - command{c="ei give <target.name> runaComun 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.25
+  Drops:
+  - exp 4to6
+
+ArqueroMagico2:
+  Type: SKELETON
+  Health: 35
+  Damage: 1
+  Faction: Esqueletos
+  Display: '&bArquero Mágico'
+  Options:
+    PreventSunburn: true
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 52
+    PreventRandomEquipment: true
+  Equipment:
+  - leather_helmet{name="Casco arquero";lore="Blanco";color=255,255,255} HEAD
+  - leather_chestplate{name="Peto arquero";lore="Verde";color=24,233,48} CHEST
+  - leather_leggings{name="Leggs arquero";lore="Marron";color=151,88,11} LEGS
+  - leather_boots{name="Botas arquero";lore="Negro";color=0,0,0} FEET
+  - bow{enchants=POWER:6,ARROW_KNOCKBACK:4} HAND
+  - shield OFFHAND
+  DamageModifiers:
+  - PROJECTILE -1 
+  - MAGIC 0.5
+  Skills:
+  - look{headOnly=false;immediately=false} @NearestPlayer ~onTimer:60
+  - skill{s=DisparoMagico} @target ~onShoot
+  Drops:
+  - exp 6to8
+
+PillagerHacha:
+  Type: PILLAGER
+  Health: 27
+  Equipment:
+    - wooden_axe{name="&bMachete";lore="&bLeyendas de leñadores advertian el uso de esta arma...";enchants=DAMAGE_ALL:6,KNOCKBACK:7,DURABILITY:5} HAND
+  AIGoalSelectors:
+  - meleeattack
+  Drops:
+  - exp 4to6
+
+intercambiador:
+  Type: silverfish
+  Health: 3
+  Damage: 5
+  AITargetSelectors:
+  - clear
+  Options:
+    MovementSpeed: 0.08
+    PreventBlockInfection: true
+  Equipment:
+  - IRON_SWORD{name="&dGolpe interdimencional";lore="&bParece indefenso pero hay muertes tras de él.";enchants=KNOCKBACK:1,DAMAGE_ALL:5} HAND   
+  Skills:
+  - skill{s=intercambio} ~onTimer:250
+  - command{c="summon firework_rocket ~ ~1 ~ {LifeTime:45,FireworksItem:{id:firework_rocket,Count:1,tag:{Fireworks:{Flight:2,Explosions:[{Type:1,Flicker:0,Trail:0,Colors:[I;14188952]}]}}}}";asCaster=true;asOp=true} @self ~onTimer:120
+  - particles{particle=portal;a=20;hs=0.3;vs=0.3;y=1;s=0.1125} @self ~onDeath
+  Disguise: ENDERMITE
+
+ElEncantador:
+  Type: PILLAGER
+  Health: 55
+  Damage: 0
+  Display: "&5&lEl Encantador" ##<caster.hp> <&heart>
+  Faction: Support
+ # AIGoalSelectors:
+  #- fleeplayers{d=4;s=0.9;ss=1}
+  #- randomstroll
+  Options:
+    Scale: 1.15
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: false
+    FollowRange: 90
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    MovementSpeed: 0.27
+  Skills:
+  - model{m=enchanter} @self ~onSpawn
+  - skill{s=DispararRayo} @EntitiesInRadius{r=15;ignore=players,animals,ElEncantador} ~onTimer:180
+  - effect:sound{s=entity.evoker.cast_spell} @self ~onTimer:205
+  - skill{s=Rfuego} @self ~onSpawn 
+  - skill{s=SummonAmonb} @self ~onDamaged 0.19
+  - skill{s=Delfin} @self ~onSpawn
+  #   - teleport @EIR{r=20;l=1;sort=NEAREST} zombies y asi de type
+  Drops:  
+  - exp 8to10
+  - TOTEM_OF_UNDYING 1to2
+  DamageModifiers:
+  - FIRE -1
+  - FIRE_TICK -1
+  - FALL 0.85
+  - PROJECTILE -1
+
+VexHacha:
+  Type: VEX
+  Display: '&7Vex del encantador'
+  Health: 19
+  Damage: 16
+  Options:
+    Scale: 1.5
+    MovementSpeed: 0.27
+  Equipment:
+  - diamond_axe HAND
+  Skills:
+  - skill{s=Lentitud} ~onAttack
+
+FantasmaReal:
+  Type: HUSK
+  Health: 60
+  Damage: 25
+  Options:
+    Scale: 1
+    Silent: true
+    KnockbackResistance: -4
+  Skills:
+  - model{m=fantasma} @self ~onSpawn
+  - potion{t=INVISIBILITY;d=99998;l=2} @self ~onSpawn
+  #
+  - setvariable{var=caster.fantasmaC;type=INTEGER;val=1} @self ~onSpawn
+  - variableadd{var=caster.fantasmaC;amount=1} @self ~onTimer:20
+  #- command{c="say <caster.var.fantasmaC>"} @server
+  - skill{s=InvisibleCheck} ~onTimer:20
+  #
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - skill{s=GolpeFantasma}
+    - potionclear{type=INVISIBILITY} @self
+    - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=atack} @self
+    - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+    - delay 18
+    - damage{a=18;type=ATTACK} @PIR{r=2;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+
+FantasmaFake:
+  Type: HUSK
+  Health: 20
+  Damage: 25
+  Options:
+    Scale: 0.8
+    Silent: true
+    KnockbackResistance: -2
+  Skills:
+  - model{m=fantasma_clon} @self ~onSpawn
+  - skill{s=particulaCaer} ~onSpawn
+  #
+  - setvariable{var=caster.fantasmaC;type=INTEGER;val=1} @self ~onSpawn
+  - variableadd{var=caster.fantasmaC;amount=1} @self ~onTimer:20
+  #- command{c="say <caster.var.fantasmaC>"} @server
+  - skill{s=InvisibleCheck2} ~onTimer:20
+  #
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=atack} @self
+    - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+    - potionclear{type=INVISIBILITY} @self
+    - delay 16
+    - damage{a=18;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    - damage{a=1} @self
+    ];cooldown=1}
+    ];sync=true} ~onAttack
+
+EsqueleCreeper:
+  Type: SKELETON
+  Health: 20
+  Options:
+    Scale: 1
+    Silent: true
+    KnockbackResistance: -2
+    PreventSunburn: true
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - model{m=bogged} @self ~onSpawn
+  - skill{s=[
+    - cancelevent
+    - skill{s=[
+    - state{s=arrow} @self
+    - delay 14
+    - shoot{type=ARROW;velocity=1.5;damage=10} @target
+    ];cooldown=1}
+    ];sync=true} ~onShoot
+  - skill{s=xplosion} ~onDamaged
+
+espirituFuego:
+  Type: SILVERFISH
+  Health: 10
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventBlockInfection: true
+    MovementSpeed: 0.42
+  AITargetSelectors:
+    - 0 clear
+    - 1 players
+  Skills:
+    - model{m=espiritufuego} @self ~onSpawn
+    - skill{s=saltoFuego} @Target ~onTimer:20
+    #- skill{s=explosionFuego} @Target ~onAttack
+
+Horno:
+  Type: SKELETON
+  Health: 60
+  Options:
+    Silent: true
+    Scale: 1.33
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    MovementSpeed: 0.30
+    KnockbackResistance: 1
+  AITargetSelectors:
+    - 0 clear
+    - 1 players
+  Skills:
+    - model{m=furnance2} @self ~onSpawn
+    - skill{s=[
+      - cancelevent
+      - skill{s=[
+      - state{s=attack} @self
+      - delay 18
+      - skill{s=lanzaParticula} @NearestPlayer 
+      ];cooldown=1}
+      ];sync=true} @NearestPlayer ~onShoot
+    - skill{s=spawneaEspiritusCERCA} @Self ~onTimer:170
+    #- skill{s=FuegoSuelo} @Target ~onAttack
+  Equipment:
+  - bow HAND
+
+Iceologer:
+  Type: PILLAGER
+  Health: 37
+  Skills:
+    - model{m=iceologer} @self ~onSpawn
+    - state{s=attack} @self ~onTimer:200
+  Drops:
+  - exp 4to6
+
+Endergus:
+  Type: HUSK
+  Health: 60
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    PreventRandomEquipment: true
+    PreventSunburn: true
+    MovementSpeed: 0.30
+    KnockbackResistance: 0.9
+  Skills:
+    - model{m=enderungus} @self ~onSpawn
+    - setAI{ai=false} @self ~onSpawn
+    - state{s=summon} @self ~onSpawn
+    - potion{t=SLOW;d=99998;l=11} @self ~onSpawn
+    - skill{s=aparicionEndergus} ~onDamaged
+    #- skill{s=[
+    #  - cancelevent
+    #  - skill{s=[
+    #  - state{s=attack1} @self
+    #  - delay 9
+    #  - damage{a=19;type=ATTACK} @PIR{r=3.5;a=180;conditions=[ - isPlayer{} true ]}
+    #  ];cooldown=1}
+    #  ];sync=true} ~onAttack
+    - skill{s=[
+      - cancelevent
+      - skill{s=[
+      - state{s=attack1_v2} @self
+      - delay 7
+      - damage{a=17;type=ATTACK} @PIR{r=3.5;a=180;conditions=[ - isPlayer{} true ]}
+      - potion{t=POISON;d=88;l=0} @PIR{r=3.2;a=180;conditions=[ - isPlayer{} true ]}
+      - delay 30
+      - damage{a=26;type=ATTACK} @PIR{r=3.5;a=180;conditions=[ - isPlayer{} true ]}
+      - potion{t=POISON;d=88;l=5} @PIR{r=3.2;a=180;conditions=[ - isPlayer{} true ]}
+      - particlesphere{particle=reddust;color=#d8fa2d;amount=100;radius=1} @PIR{r=3.2;a=180;conditions=[ - isPlayer{} true ]}
+      ];cooldown=2}
+      ];sync=true} ~onAttack
+
+Snareling:
+  Type: HUSK
+  Health: 30
+  Damage: 0
+  Display: '&eSnareling'
+  Options:
+    MaxCombatDistance: 50 
+  Skills:
+  - model{m=snareling} @self ~onSpawn
+  - state{s=idle} @self ~onSpawn
+  - setvariable{var=caster.puedehuir;type=STRING;value="yes"} @self ~onSpawn
+  - skill{s=rangedCase2} ~onTimer:70
+  - skill{s=iaAlejarse} ~onTimer:20
+  - skill{s=modoAtaque} ~onSignal:ATTACK
+  - skill{s=tpScape} ~onDamaged 0.4
+  
+  - skill{s=[
+    - cancelevent
+    - delay 5
+    - skill{s=[
+    - state{s=snareling_attack} @self
+    - damage{a=18;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    - delay 10
+    - damage{a=18;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    - delay 10
+    - damage{a=18;type=ATTACK} @PIR{r=3;a=180;conditions=[ - isPlayer{} true ]}
+    ];cooldown=1.3}
+    ];sync=true} ~onAttack
+
+gatoExplosion:
+  Type: CAT
+  Health: 16
+  Damage: 6
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  AITargetSelectors:
+  - clear
+  - players
+  - attacker
+  Skills:
+  - explosion{y=3;fire=true} @self ~onAttack
+  DamageModifiers:
+  - FIRE -1
+  - ENTITY_EXPLOSION -1
+  - BLOCK_EXPLOSION -1 
+  KillMessages:
+  - 'El gato de MatereGato307 explotó junto a <target.name>.'
+
+gatoAtaque:
+  Type: CAT
+  Health: 20
+  Damage: 19
+  Options:
+    MovementSpeed: 0.32
+    MaxCombatDistance: 37
+    FollowRange: 95
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  AITargetSelectors:
+  - clear
+  - players
+  - attacker
+  Skills:
+  - skill{s=speedCat} @self ~onTimer:160
+  DamageModifiers:
+  - FIRE -1
+  - ENTITY_EXPLOSION -1
+  - BLOCK_EXPLOSION -1 
+  KillMessages:
+  - 'El gato de MatereGato307 mordió hasta la muerte a <target.name>.'
+
+
+## - - - - te lanza un efecto que no te permite saltar por 20 segundos
+
+Magnetizador:
+  Type: HUSK
+  Health: 40
+  Damage: 15
+  Options:
+    MovementSpeed: 0.22
+    KnockbackResistance: 0.90
+    PreventOtherDrops: true
+  Skills:
+  - skill{s=Magnetizar} @target ~onTimer:60
+  - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.20
+  Drops:
+  - exp 6to9
+  - iron_block 3
+  Disguise: iron_golem
+  DamageModifiers:
+  - FIRE -1
+  - FIRE_TICK -1
+  - FALL 0.85
+  - PROJECTILE 0.30
+  - ENTITY_ATTACK 0.10
+#- <gradient:#000000:#8B0000:#000000>Dies ist das Ultimative Katana, welches von Generation
+  
+
+## - - - - Aca biene la sección de los magos, uno hace daño conciderable/quema y el otro congela
+
+MagoFuego:
+  Type: ZOMBIE
+  Health: 29
+  Damage: 0
+  Display: "&4Mago Zombie <caster.hp> <&heart>"
+  Faction: Hostile
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 30
+    PreventSunburn: true
+    MovementSpeed: 0.18
+  Skills:
+  - skill{s=DispararEsferaFuego} @NearestPlayer{r=15} ~onTimer:60 0.88
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 6to9
+
+MagoHielo:
+  Type: ZOMBIE
+  Health: 20
+  Damage: 0
+  Display: "&bMago Hielo <caster.hp> <&heart>"
+  Faction: Hostile
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: true
+    FollowRange: 30
+    PreventSunburn: true
+    MovementSpeed: 0.18
+  Skills:
+  - skill{s=DispararEsferaHielo} @NearestPlayer{r=13} ~onTimer:60 0.88
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 6to9
+
+Inferno:
+  Type: HUSK
+  Display: "&c&lINFERNO"
+  Health: 60
+  Damage: 30
+  Options:
+    MovementSpeed: 0.30  
+    KnockbackResistance: 0.90
+    Silent: true
+    PreventOtherDrops: true
+  Skills:
+  - skill{s=kusarigama} @trigger ~onAttack
+  - skill{s=CrushingLeap} @self ~onTimer:60
+  - effect:particlesphere{p=flame;r=0.3;a=6;xs=0.1;yS=0.7} @origin 0.41 ~onTimer:5 >99%
+  - skill{s=Rfuego} @self ~onSpawn 
+  - command{c="ei give <target.name> esenciaLuz 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.10
+  - command{c="svar add misionD2 1 <target.name>"} @trigger ~onDeath
+  - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.28
+  Disguise: player P4wl16_ setNameVisible false setSkin P4wl16_ setCustomName "&c&lINFERNO"
+  Drops:
+  - exp 6to9
+  #- effect:particlesphere{p=flame;r=3;a=6;hS=0.15;vS=0.9} @origin ~onTimer:5 >99%
+  #- effect:particles{p=flame;a=10;hS=0.15;vS=0.9} @self ~onTimer:5 >99%
+  Equipment:
+  - diamond_sword HAND
+  DamageModifiers:
+  - FIRE -1
+  - LAVA -4
+  - FIRE_TICK 0
+  - PROJECTILE -1
+
+SlimeRadeactivo:
+  Type: SLIME
+  Health: 20
+  Options:
+    Size: 2
+    MovementSpeed: 0.34
+  Skills:
+  - throw{v=10;vy=7} @trigger ~onAttack
+  - skill{s=Rsalto} @self ~onSpawn
+  - skill{s=SlimeR} @self ~onTimer:60
+  - effect:particles{particle=Happy_Villager;a=5;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:14
+  DamageModifiers:
+  - FIRE -1
+  - LAVA -4
+  - FIRE_TICK 0 
+  Drops:
+  - exp 6to9
+
+PortadorVacio:
+  Type: HUSK
+  Health: 20
+  Skills:
+  - skill{s=ActivarVacio} ~onTimer:350
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 6to9
+
+EyeOfTruth:
+   Type: ZOMBIE
+   Health: 35
+   Damage: 18
+   Display: '&3Eye of Truth'
+   Options:
+     MovementSpeed: 0.34
+     #MovementSpeed: 0.36
+     KnockbackResistance: 0.99
+     FollowRange: 100
+     PreventSunburn: true
+     Silent: true
+     Despawn: false
+     PreventOtherDrops: true
+     PreventTransformation: true
+     Collidable: true
+   Disguise: player slavek208 setDynamicName true setSkin Eye1
+   AIGoalSelectors:
+   - LookAtTarget
+   AITargetSelectors:
+   - clear
+   - players
+   KillMessages:
+   - '<target.name> no fue lo suficientemente rápido para huir de <caster.name>'
+   Skills:
+   - sound{s=entity.ender_eye.death;p=0.2;v=1.4} @self ~onTimer:97
+   - look{headOnly=true} @nearestplayer{r=100} ~onTimer:20
+   - teleport @target ~onDamaged ?~entitytype{t=PLAYER} true 0.3
+   #- message{m="VAR = <caster.skill.poderEyeling>"} @PIR{r=20} ~onTimer:100
+   - sound{s=block.beacon.deactivate;p=0.8} @self ~onDeath
+   - sound{s=block.portal.trigger;p=2.0;v=0.3} @self ~onDeath
+   - effect:particles{particle=reddust;color=#16D68B;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:8
+   - command{c="ei give <target.name> runaRara 1";asTrigger=true;asOp=true} @trigger ~onDeath 0.20
+   Drops:
+   - exp 9to11
+   DamageModifiers:
+   - FALL -1
+   - ENTITY_ATTACK -1
+   - PROJECTILE 1.25
+
+
+## - - - - Uno de los mobs más difíciles que hay, espamea proyectiles como miercoles, hacen daño y te dan debilidad
+
+Enderast:
+  Type: HUSK
+  Health: 50
+  Damage: 10
+  Disguise: player Im_Zira setCustomName "&5Enderast" setSkin Boca
+  Display: '&5Enderast'
+  Skills:
+  - skill{s=Morado} @target ~onTimer:100
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 13to15
+  DamageModifiers:
+  - PROJECTILE -1
+  
+
+
+## - - - - Tiene más vida, es más rápido, más daño
+
+SmokeMan2:
+  Type: ZOMBIE
+  Display: '&0&lHombre de Humo'
+  Health: 30
+  Damage: 8
+  Options:
+    MovementSpeed: 0.36
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+    PreventTransformation: true
+  KillMessages:
+  - '<target.name> fue hecho humo gracias al <caster.name> &rreforzado'
+  Disguise: player padraoo_ setCustomName "&0&lHombre de Humo" setSkin Smoke  
+  Skills:
+  - effect:particles{particle=smoke_normal;a=30;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:6
+  - effect:particles{particle=smoke_large;a=40;y=0.9;hs=0.3;vs=0.3;s=0.1} @Self ~onDeath
+  - effect:particles{particle=cloud;a=5;y=0.8;hs=0.3;vs=0.3;s=0.1} @Self ~onTimer:7
+  - teleport{spreadh=4;spreadv=0} @Self ~onDamaged 0.8
+  - skill{s=Ceguera} ~onAttack
+  - sound{s=block.fire.extinguish} @self ~onDeath
+  - skill{s=Rfuego} @self ~onSpawn 
+  - sound{s=block.fire.extinguish} @self ~onDeath
+  - skill{s=Rfuego} @self ~onSpawn 
+  Drops:
+  - exp 8to11
+  DamageModifiers:
+  - FIRE -1
+  - LAVA 0
+  - FIRE_TICK -1
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#############################################
+
+#  ____   ____   _____ _____ ______  _____ 
+# |  _ \ / __ \ / ____/ ____|  ____|/ ____|
+# | |_) | |  | | (___| (___ | |__  | (___  
+# |  _ <| |  | |\___ \\___ \|  __|  \___ \ 
+# | |_) | |__| |____) |___) | |____ ____) |
+# |____/ \____/|_____/_____/|______|_____/ 
+
+#############################################
+
+
+
+## - - - - mob default
+
+ReyDelNether:
+  Type: WITHER_SKELETON
+  Display: '&6Rey del Nether'
+  Health: 770
+  Damage: 32
+  Skills:
+  - speak{m="Nadie nunca desafia al rey de este mundo!";cooldown=20} @PlayersInRadius{r=40} ~onCombat 0.2
+  - speak{m="Ahahahahah! eso fue muy facil, <trigger.name>!"} @PlayersInRadius{r=40} ~onPlayerKill
+  - skill{s=ReyDelNether-Invocacion} @self 0.12
+  - skill{s=tepeoFuego} @NearestPlayer ~onTimer:700
+  - skill{s=ReyDelNether-Golpe} @target 0.22
+  - lightning @self ~onDeath
+  - command{c="svar add misionD5 1 <target.name>"} @trigger ~onDeath
+  - speak{m="Es imposible... IMPOSIBLE! Tendré mi venganza <trigger.name>!";cooldown=20} @Server ~onDeath
+  - command{c="ei give <target.name> runaLegendaria 1";asTrigger=true;asOp=true} @trigger ~onDeath
+  Equipment:
+  - ReyDelNether-Corona HEAD
+  - ReyDelNether-Espada HAND
+  Drops:
+  - ReyDelNether-Botin
+  - WITHER_SKELETON_SKULL 1
+  - exp 40to55
+  - KingsCrownCLONE 1
+  Options:
+    AlwaysShowName: true
+    MovementSpeed: 0.22
+    MaxCombatDistance: 37
+    PreventOtherDrops: true
+    FollowRange: 95
+    Despawn: false
+  BossBar:
+    Enabled: true
+    Range: 32
+    Color: RED
+    Style: SOLID
+    Title: "Rey del Nether"
+  DamageModifiers:
+  - PROJECTILE 0.60
+  - ENTITY_ATTACK 0.32
+
+pankeiks:
+  Type: ZOMBIE
+  Display: 'pankeikS_og'
+  Health: 22
+  Damage: 12
+  Options:
+     MovementSpeed: 0.35
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player pankeiks_og
+  Equipment:
+  - NETHERITE_HELMET{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} HEAD
+  - NETHERITE_CHESTPLATE{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} CHEST
+  - NETHERITE_LEGGINGS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} LEGS
+  - NETHERITE_BOOTS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3,PROTECTION_FALL:4,DEPTH_STRIDER:5} FEET
+  - espadaPankeiks HAND
+  - TOTEM_OF_UNDYING OFFHAND
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  #- skill{s=TestingShootShulkerBullet} @target ~onTimer:260
+  - skill{s=Rfuego} @self ~onSpawn 
+  - skill{s=amuletoFuerzaEspada} @self ~onAttack
+  - skill{s=equipartotem} <9%
+  - potionclear{type=LEVITATION} @self ~onAttack
+  - propel{v=1;delay=1} @target @trigger ~onDamaged 0.5
+  - jump{velocity=0.4} @self ~onAttack 0.7
+  - propel{v=1;delay=1} @target @trigger ~onAttack 0.2
+  - command{c="ei give <target.name> ojoEterno 2";asTrigger=true;asOp=true} @trigger ~onDeath
+  Drops:
+  - exp 6to9
+  DamageModifiers:
+  - FALL 0.99
+  - PROJECTILE 0.50
+  KillMessages:
+  - '<target.name> fue mas que la kill &e#605 &fde <caster.name>'
+
+bingus:
+  Type: PILLAGER
+  Display: 'Bingusech'
+  Health: 29
+  Damage: 11
+  Options:
+     MovementSpeed: 0.30
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player Bingusech
+  #AIGoalSelectors:
+  #- LookAtTarget
+  AITargetSelectors:
+  - clear
+  - players
+  Equipment:
+  - KingsCrownCLONE HEAD
+  - NETHERITE_CHESTPLATE{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} CHEST
+  - NETHERITE_LEGGINGS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} LEGS
+  - NETHERITE_BOOTS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3,PROTECTION_FALL:4,DEPTH_STRIDER:5} FEET
+  - ballestaBingus HAND
+  - TOTEM_OF_UNDYING OFFHAND
+  Skills:
+  - skill{s=Rfuego} @self ~onSpawn 
+  - skill:SkeletonExtraDamage{sync=true} @trigger ~onAttack
+  - sound{s=entity.pig.death;p=0.8} @self ~onDeath
+  - look{headOnly=false} @nearestplayer{r=100} ~onTimer:200
+  - command{c="ei give <target.name> ojoEterno 2";asTrigger=true;asOp=true} @trigger ~onDeath
+  - setvariable{var=caster.puedehuir;type=STRING;value="no"} @self ~onSpawn
+  - skill{s=bingusCore} ~onDamaged 0.5
+  - skill{s=iaAlejarse} ~onTimer:10
+  - skill{s=BingusFuego} ~onTimer:500
+  - skill{s=finalBingusComboFuego} @PIR{r=50} <30% 0.4 ~onTimer:75
+  Drops:
+  - exp 6to9
+  DamageModifiers:
+  - FALL 0.99
+  - PROJECTILE 0.50
+  KillMessages:
+  - 'Mira p. <caster.name> le disparó a <target.name> con su &b[Meg]'
+
+elsda:
+  Type: ZOMBIE
+  Display: 'elsda059_'
+  Health: 29
+  Damage: 11
+  Options:
+     MovementSpeed: 0.35
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player elsda059_
+  AITargetSelectors:
+  - clear
+  - players
+  Equipment:
+  - NETHERITE_HELMET{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} HEAD
+  - ELYTRA{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} CHEST
+  - NETHERITE_LEGGINGS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3} LEGS
+  - NETHERITE_BOOTS{enchants=PROTECTION_ENVIRONMENTAL:6,DURABILITY:3,PROTECTION_FALL:4,DEPTH_STRIDER:5} FEET
+  - NETHERITE_PICKAXE{enchants=QUICK_CHARGE:4,PIERCING:4,DURABILITY:3} HAND
+  - GOLDEN_APPLE OFFHAND
+  Skills:
+  - skill{s=Rfuego} @self ~onSpawn 
+  - damage{a=22} @trigger ~onAttack
+  - skill{s=DodgeSkillPlayer} @self ~onTimer:270
+  - skill{s=ComerManzana} @self ~onTimer:20 <50%
+  - skill{s=ComerManzanaNOTCH} @self ~onTimer:5 <19%
+  - command{c="ei give <target.name> ojoEterno 2";asTrigger=true;asOp=true} @trigger ~onDeath
+  Drops:
+  - exp 6to9
+  DamageModifiers:
+  - FALL 0.99
+  - PROJECTILE 0.50
+  KillMessages:
+  - '<caster.name> asesinó a <target.name> con su pico de netherite. Nerfeadlo.'
+
+materegato:
+  Type: SKELETON
+  Display: 'MatereGato307'
+  Health: 20
+  Damage: 11
+  Options:
+     MovementSpeed: 0.45
+     PreventOtherDrops: true
+     Silent: true
+     PreventRandomEquipment: true
+  Disguise: player MatereGato307
+  AITargetSelectors:
+  - clear
+  - players
+  AIGoalSelectors:
+  - clear
+  - bowattack
+  Equipment:
+  - DIAMOND_HELMET{enchants=PROTECTION_ENVIRONMENTAL:5,DURABILITY:3} HEAD
+  - DIAMOND_CHESTPLATE{enchants=PROTECTION_ENVIRONMENTAL:5,DURABILITY:3} CHEST
+  - DIAMOND_LEGGINGS{enchants=PROTECTION_ENVIRONMENTAL:5,DURABILITY:3} LEGS
+  - DIAMOND_BOOTS{enchants=PROTECTION_ENVIRONMENTAL:5,DURABILITY:3,PROTECTION_FALL:4,DEPTH_STRIDER:5} FEET
+  - bow{enchants=POWER:12,ARROW_KNOCKBACK:5} HAND
+  - SHIELD OFFHAND
+  Skills:
+  - skill{s=Rfuego} @self ~onSpawn 
+  - command{c="ei give <target.name> ojoEterno 2";asTrigger=true;asOp=true} @trigger ~onDeath
+  - skill:esoarquin{sync=true} @trigger ~onAttack 0.4
+  - skill{s=pescadoGatos} ~onDamaged 0.7
+  Drops:
+  - exp 6to9
+  DamageModifiers:
+  - FALL 0.99
+  - PROJECTILE -1
+  KillMessages:
+  - '<caster.name> realmente mató a <target.name>???? Bruhhhhh que desepción.'
+
+Enderling:
+  Type: HUSK
+  Health: 260
+  Damage: 20
+  Options:
+    Scale: 1.5
+    Silent: true
+    KnockbackResistance: 2
+  BossBar:
+    Enabled: true
+    Range: 32
+    Color: RED
+    Style: SOLID
+    Title: "Protector del END" 
+  Skills:
+  - model{m=endersent} @self ~onSpawn
+  - potion{t=LEVITATION;d=5;l=20} @target ~onAttack
+  - skill{s=InvocarWatchilingsTP} @self ~onDamaged
+  - skill{s=summonEndermite} @self ~onTimer:160 0.5
+  - skill{s=GolpecriticoE;d=5;l=20} @target ~onAttack 0.2
+  DamageModifiers:
+  - FALL 0.5
+  - PROJECTILE -1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+###################################################
+
+#  ________   _________ _____             _____ 
+# |  ____\ \ / /__   __|  __ \     /\    / ____|
+# | |__   \ V /   | |  | |__) |   /  \  | (___  
+# |  __|   > <    | |  |  _  /   / /\ \  \___ \ 
+# | |____ / . \   | |  | | \ \  / ____ \ ____) |
+# |______/_/ \_\  |_|  |_|  \_\/_/    \_\_____/ 
+                                               
+###################################################
+
+
+## - - - - Es un proyectil y ya, se usa para una skill
+
+HieloPr:
+  Type: ARMOR_STAND
+  Health: 9
+  Options:
+    Marker: true
+    Small: false
+    HasArms: false
+    Invisible: true
+    Invincible: true
+  Equipment:
+  - ICE HEAD                                          
+
+                                          
+## - - - - que caballo crees que era el de SeudoFaraon?
+
+Caballoa:
+  Type: skeleton_horse
+  Health: 7
+  #Disguise: skeleton_horse
+  Damage: 2
+  AIGoalSelectors:
+  #- clear
+  - meleeattack
+  AITargetSelectors:
+  - clear
+  - players
+  Options:
+    MovementSpeed: 0.29  
+
+
+## - - - - Los riders
+
+SpiderJockey:
+  Type: CAVE_SPIDER
+  Faction: Esqueletos
+  Health: 27
+  AIGoalSelectors:
+  - clear
+  - spiderattack
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - players
+  Options: 
+    MovementSpeed: 0.26   
+  DamageModifiers:
+  - FIRE -1
+  - LAVA 0
+  - FIRE_TICK -1
+## - - - - Seguimos con los riders
+
+SkeletonSpider:
+  Type: SKELETON
+  Faction: Esqueletos
+  Health: 30
+  AITargetSelectors:
+  - clear
+  - players
+  Equipment:
+  - skeletoarmor:4
+  - bow:0  
+  Mount: SpiderJockey
+  Skills:
+  - skill{s=Lentitud} @target ~onShoot
+  DamageModifiers:
+  - PROJECTILE 0.85
+  - FIRE -1
+  - LAVA 0
+  - FIRE_TICK -1
+
+
+## - - - - la tnt que deja el zombie
+
+TNTa:
+  Type: TNT
+  Options:
+    FuseTicks: 70
+
+
+## - - - - Los cubos que despawnean
+
+MagmaCube:
+  Type: MAGMA_CUBE
+  Health: 10
+  Options:
+    Size: 2
+
+BloqueHielo:
+  Type: VEX
+  AIGoalSelectors:
+  - clear
+  Skills:
+    ##- model{m=BloqueHielo} @self ~onSpawn
+    - lunge{velocity=0.4;velocityY=0.01} @self ~onTimer:5
+    #- setTarget @trigger ~onSpawn
+    #- followpath{path=@randomLocationsNearTarget{amount=1;radius=12;minradius=1};speed=1;ongoalskill=xplosion;tolerance=3} @self
+
+    - setspeed{speed=2;type=walking} @self
+
+
+## - - - - zombie cerdo en un pollo, asi de simple.
+
+Pollo:
+  Type: CHICKEN
+  Health: 10
+  Options:
+    Silent: false
+    Angry: true
+    MovementSpeed: 0.37
+
+MonturaMaldita:
+   Type: ELDER_GUARDIAN
+   Health: 50
+   Options:
+     MovementSpeed: 0.19
+     PreventOtherDrops: true
+     Silent: true
+
+RAVAGER:
+  Skills:
+  - summon{mob=ElEncantador;a=0to1} @self ~onSpawn
+
+EVOKER:
+  Skills:
+  - summon{mob=ElEncantador;a=1} @self ~onSpawn
+
+Vacio:
+  Type: SILVERFISH
+  Health: 10
+  Options:
+    MovementSpeed: 0.01
+    Collidable: false
+    PreventBlockInfection: true
+    NoGravity: true
+    Invincible: true
+    Invisible: true
+    NoAI: true
+  Skills:
+  - skill{s=MyFirstTotem} @Origin ~onSpawn
+
+
+## - - - -
+
+ElPollo:
+  Type: ZOMBIE
+  Health: 10
+  Damage: 5
+  Mount: Pollo
+  Skills:
+  - skill{s=Pollos} @self ~onDeath 
+    
+    
+## - - - -
+
+ZombiePollo:
+  Type: ZOMBIE
+  Display: '&2ZombiePollo'
+  Health: 7
+  Damage: 3
+  Options:
+    MovementSpeed: 0.36
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Silent: true
+    PreventTransformation: true
+  Disguise: CHICKEN
+
+
+## - - - -
+
+Phanter:
+  Type: BEE
+  Health: 17
+  Display: '&9Phanter'
+  Damage: 9
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  AITargetSelectors:
+  - clear
+  - players
+  Equipment:
+  - IRON_SWORD{name="&5Garra de phantom";lore="&bAfiladas muy afiladas. . .";enchants=KNOCKBACK:4} HAND   
+  Disguise: PHANTOM
+  KillMessages:
+  - '<target.name> fue desgarrado por <caster.name> &ry sus afiladas garras'
+  Skills:
+  - skill{s=LevitacionP} @self ~onTimer:60
+
+ExampleMob:
+  Type: ZOMBIE
+  Skills:
+  - jump{velocity=-1} ~onTimer:56
+  - sound{s=entity.blaze.shoot} @self ~onTimer:57
+  - propel{v=1;delay=1} @target ~onTimer:58 #?~distance{d=>3}
+  Options:
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Collidable: false
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+## - - - - Prefiero no opinar a cerca de los mobs que se acercan, eran tiempos difíciles
+#Amongus1:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTdkNWViMGFlYTVkNjFiYTNmZjQ5OTY0MTZhOTAwOTZhOWQ3NzYwOWViY2QzYjMwOGY5MDZhZTg4OGE0NWY2ZCJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Roja:3
+#  - Armadura_Roja2:2
+#  - Armadura_Roja3:1
+#  - iron_sword:0
+#Amongus2:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNjY3MGJjNWYwNDU4MzAwOTQwNTRhZWJjNzViMmVkMzdmYzU1ZjUyNGQ5NzlkODFlZjYxZjNkZTVjMjE3ZDBjYSJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Azul:3
+#  - Armadura_Azul2:2
+#  - Armadura_Azul3:1
+#  - iron_sword:0
+#Amongus3:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWI2YjEyYzFiODYyYjY4OTM2ZThhZWU3YTI0OGMzZTI1MmU4OGIxZmNmZjA1NzAwZmNlMWM5NTkxMjBhMjI5ZCJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Amarilla:3
+#  - Armadura_Amarilla2:2
+#  - Armadura_Amarilla3:1
+#  - iron_sword:0
+#Amongus4:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzM1OWNjMWI0NjhiYmE1MTcwN2QwYjZlNGQyMjlkYTU1MGJjZDhiY2JkNGZjZmYyNzIwNTQwYTg1NjgxYjE3YiJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Marron:3
+#  - Armadura_Marron2:2
+#  - Armadura_Marron3:1
+#  - iron_sword:0
+#Amongus5:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2QzZWYxNTY0NjM2ODg5ZmUzYWNkM2JiMjY0ZWZkNzUyYzkwZDRjNmIyM2IwMGEzZWQ2YzJkN2Y1ZTgyMjc3NSJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Celeste:3
+#  - Armadura_Celeste2:2
+#  - Armadura_Celeste3:1
+#  - iron_sword:0
+#Amongus6:
+#  Type: BABY_ZOMBIE
+#  Display: '&cEl Impostor'
+#  Health: 20
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGU2MzM0ODBkNGJmYmVhYTA0OWQwMTNlZDU3NDZkOWY1ZGY5NDk1ZDBiYWUxZDlhNzBkNWUyNjQ5YmMyNjRmIn19fQ==;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_Verde:3
+#  - Armadura_Verde2:2
+#  - Armadura_Verde3:1
+#  - iron_sword:0
+
+#Sus:
+#  Type: ZOMBIE
+#  Display: '&c&nSUS'
+#  Health: 60
+#  Equipment:
+#  - PLAYER_HEAD{skullTexture=eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDM4NWZlNDM5YmIxNTkxOGM2ZmE0YTY1ZTlkMGVlMjczZTc3YTI1ZjY4YzNiMjhhZWVhNGJjNjZlZmY0YjY4NyJ9fX0=;enchants=WATER_WORKER:1,OXYGEN:3} HEAD
+#  - Armadura_SUS:3
+#  - Armadura_SUS2:2
+#  - Armadura_SUS3:1
+#  - diamond_sword:0
+#  Options:
+#    MovementSpeed: 0.2
+
+
+#ZombieCerdo:
+#  Type: BABY_PIG_ZOMBIE
+#  Display: 'Domador de pollos'
+#  Health: 20
+#  Options: 
+#    MovementSpeed: 0.37
+#    Anger: 80
+#  Mount: Pollo
+
+   
+#JugadorSkywars:
+#   Mobtype: HUSK
+#   Display: '&bJugador de Skywars'
+#   Health: 22
+#   Skills:
+#   - skill{s=Huevos} @target ~onTimer:100
+#   Equipment:
+#   - Iron_leggings{name="&aA";enchants=DURABILITY:3} LEGS
+#   - Snowball{name="&bLo mate con bolas de nieve, ez"} HAND
+#   Disguise: player jamerboy42 setCustomName "&bJugador de Skywars" setSkin Skywars
+ 
+
+#AjoloteRevelde:
+#   Mobtype: BABY_ZOMBIE
+#   Health: 12
+#   Damage: 3
+#   Options:
+#     MovementSpeed: 0.16
+#     PreventOtherDrops: true
+#     Silent: true
+#     PreventTransformation: true
+#   Equipment:
+#   - Ajolotecabeza HEAD
+#   - AJ1 CHEST
+#   - AJ2 LEGS
+#   - AJ3 FEET
+#   Skills:
+#   - skill{s=Delfin} @self  ~onSpawn
+#   - skill{s=Ajoloted} @self
+#   Disguise: AXOLOTL
+
+     
+#ZombieAmatista:
+#  Type: ZOMBIE
+#  Health: 10
+#  Equipment:
+#  - large_amethyst_bud HEAD
+#  - amethyst_shard{name="&5Amatista espinosa";lore="&bLas amatistas son bonitas, esta no.";enchants=DAMAGE_ALL:4,KNOCKBACK:1,DURABILITY:2} HAND   
+#  Disguise: player nightmarepi setCustomName "&dAmattler" setSkin Amatista
+#  Skills:
+#  - sound{s=block.amethyst_block.fall} @self ~onTimer:20
+#  - sound{s=block.amethyst_block.break} @self ~onDeath
+#  - particles{particle=reddust;color=#FF00FF;a=20;hs=0.3;vs=0.3;y=1;s=0.1125} @self ~onDeath
+  
+  
+# #MAGO DEL CAOS
+# boss
+# 500 de vida, tiene un area magica grande, todo enemigo dentro recibe boosts, hace una esferita de 1 bloque al rededor suyo donde todo dentro recibe veneno y debilidad cada X segundos
+# lanza rayitos de debilidad y ceguera
+# invoca minions
+# se tepea a un mob aleatorio cercano
+# hace totems de veneno en el suelo

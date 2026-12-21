@@ -1,0 +1,413 @@
+# Adapt configuration - mutations
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Experimental Mutation settings. Mutations are off by default and must be enabled by the server owner.
+
+# Turns on the experimental Mutation feature.
+# Effect: Saved choices stay intact while the feature is off.
+enabled = false
+# Player level needed for the first Mutation slot.
+slotOneUnlockLevel = 25
+# Player level needed for the second Mutation slot.
+slotTwoUnlockLevel = 50
+# Player level at which active Mutations lose their drawbacks.
+perfectAdaptationLevel = 200
+# Allows level 200 to remove Mutation drawbacks.
+perfectAdaptationEnabled = true
+# Required level for one learned Adaptation in each of the two skill groups.
+minimumAdaptationLevel = 1
+# Wait time after changing either Mutation slot.
+switchCooldownMillis = 600000
+# How long combat blocks Mutation changes.
+combatLockMillis = 10000
+# Allows players to change Mutations at an Adapt bookshelf.
+switchingEnabled = true
+# Makes each first choice permanent until an administrator changes it.
+permanentSelection = false
+# Allows Mutation control effects in PvP.
+pvpEnabled = true
+# Allows group Mutation effects when each player has opted in.
+cooperativeEffectsEnabled = true
+# How players opt in to group Mutation effects.
+cooperativeConsentMode = "EXPLICIT"
+# How long a bookshelf interaction allows Mutation changes.
+bookshelfTokenMillis = 60000
+# How far a player may move from the bookshelf while changing Mutations.
+bookshelfMaximumDistance = 8.0
+# Turns on Mutation particles.
+particlesEnabled = true
+# Turns on Mutation sounds.
+soundsEnabled = true
+# Worlds where Mutations do not work.
+worldBlacklist = []
+
+# Which skills belong to each Mutation skill group.
+[domainMembership]
+hunt = ["swords", "ranged", "hunter", "stealth"]
+anomaly = ["nether", "rift", "chronos", "tragoul"]
+craft = ["crafting", "brewing", "enchanting", "discovery"]
+industry = ["architect", "axes", "excavation", "pickaxe"]
+body = ["agility", "blocking", "unarmed", "kinetics"]
+wild = ["herbalism", "taming", "seaborne"]
+
+# Settings for Gale lung.
+[galeLung]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Maximum Momentum charge.
+maximumMomentum = 100.0
+# Momentum gained per block while sprinting.
+sprintMomentumPerBlock = 8.0
+# Momentum gained per block while airborne.
+airborneMomentumPerBlock = 4.0
+# How quickly Momentum empties after the player stops moving.
+stationaryVentMillis = 1250
+# Knockback taken at full Momentum. 1.35 means 35 percent more.
+burdenKnockbackMultiplier = 1.35
+# How far the player moves around a target after a charged melee hit.
+meleeFlankDistance = 1.5
+# How far a charged projectile moves its target.
+projectileDisplacement = 0.45
+
+# Settings for Bastion spine.
+[bastionSpine]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# How long the player must stand still before bracing.
+anchorChargeMillis = 1500
+# Maximum force stored while braced.
+maximumStability = 8.0
+# Stored force gained per point of incoming damage.
+stabilityPerDamage = 0.5
+# Range of the forward push.
+waveRange = 5.0
+# Width of the forward push in degrees.
+waveAngleDegrees = 90.0
+# Maximum push speed applied to a target.
+maximumVelocity = 0.85
+# Maximum targets hit by one push.
+maximumTargets = 12
+
+# Settings for Verdant molt.
+[verdantMolt]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Ticks the player must crouch and hold still before cleansing.
+chargeTicks = 50
+# Wait time between cleanses.
+cooldownMillis = 90000
+# Saturation removed when cleansing before level 200.
+saturationCost = 6.0
+# Ticks during which new effects are blocked after cleansing.
+recoveryTicks = 40
+# Maximum potion effects checked by one cleanse.
+maximumEffects = 32
+
+# Settings for Temperbound.
+[temperbound]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# How long linked armor stops working after a piece is removed or swapped.
+rejectionMillis = 30000
+
+# Settings for Paradox scar.
+[paradoxScar]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Minimum move or teleport distance needed to create a Return Point.
+minimumDistance = 8.0
+# How long a Return Point remains available.
+echoLifetimeMillis = 12000
+# Maximum distance a player may return.
+maximumReturnDistance = 64.0
+# Delay before an enemy-damaged Return Point breaks.
+hostileCollapseTicks = 60
+
+# Settings for Arsenal cortex.
+[arsenalCortex]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Time allowed between different weapon or tool types in a combo.
+chainTimeoutMillis = 5000
+# Maximum number of steps stored in a combo.
+maximumChain = 4
+# How long repeating the same type stops the combo.
+dullnessMillis = 3000
+
+# Settings for Packmind.
+[packmind]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# How long a marked target remains marked.
+quarryMillis = 20000
+# Maximum distance for pets and opted-in players to help.
+participationRange = 16.0
+# Maximum teamwork charge.
+maximumTempo = 6
+# Maximum pets and players counted for one target.
+maximumMembers = 8
+# Owner damage before someone helps. 0.8 means 20 percent less.
+waitingDamageFactor = 0.8
+
+# Settings for Trophy crucible.
+[trophyCrucible]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# How long a prepared trophy remains ready.
+imprintLifetimeMillis = 1800000
+# Extra distance from which the matching mob type can notice the player.
+recognitionRange = 16.0
+
+# Settings for Umbral echo.
+[umbralEcho]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Angle change that counts as attacking from a new side.
+angleBucketDegrees = 45.0
+# How long the last angle and weapon type are remembered.
+techniqueMemoryMillis = 5000
+# Delay before the repeated control effect occurs.
+echoDelayTicks = 8
+# How long repeating the same approach reveals the player.
+exposureTicks = 60
+# Maximum enemy attack histories stored per player.
+maximumTargetMemories = 8
+
+# Settings for Living lattice.
+[livingLattice]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Maximum Root Charge earned from harvesting and replanting.
+maximumRootCharge = 12.0
+# Maximum blocks placed in a temporary path.
+pathLength = 5
+# How long temporary path blocks remain.
+blockLifetimeMillis = 15000
+# How long early collapse blocks another path.
+collapseLockMillis = 4000
+# Maximum temporary path blocks tracked per player.
+maximumBlocks = 16
+# Maximum temporary paths tracked per player.
+maximumStructures = 3
+
+# Settings for Masterwork bond.
+[masterworkBond]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Wait time before linking a replacement Masterwork tool.
+abandonCooldownMillis = 86400000
+
+# Settings for Deepblood.
+[deepblood]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Highest Y level where natural mining earns Deep Charge.
+maximumDepthY = 16
+# Deep Charge earned per natural block mined.
+ichorPerBlock = 1.0
+# Maximum Deep Charge stored.
+maximumIchor = 100.0
+# Deep Charge spent for one underground natural-healing step.
+regenerationCost = 4.0
+# Deep Charge spent to stop the linked tool from breaking.
+toolPreservationCost = 25.0
+# Time above ground for stored Deep Charge to fall by half.
+aboveGroundHalfLifeMillis = 300000
+
+# Settings for Mycelial nerve.
+[mycelialNerve]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Maximum distance for sharing a helpful effect.
+range = 16.0
+# Shared effect duration. 0.5 means half of the original time.
+copiedDurationFactor = 0.5
+# Owner effect duration before level 200. 0.75 means three quarters.
+rootDurationFactor = 0.75
+# Maximum pets and opted-in players receiving one effect.
+maximumRecipients = 8
+# How long fire stops effect sharing.
+reconnectLockMillis = 5000
+
+# Settings for Gravebloom.
+[gravebloom]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# How long each flower remains active.
+lifetimeMillis = 20000
+# Range in which a flower helps crops and animals.
+radius = 6.0
+# Maximum active flowers per player.
+maximumBlooms = 3
+# Natural healing while a flower is active. 0.5 means half healing.
+regenerationFactor = 0.5
+# Ticks between flower pulses.
+pulseTicks = 20
+# Maximum crops checked by one flower pulse.
+maximumCrops = 16
+# Maximum animals checked by one flower pulse.
+maximumAnimals = 8
+
+# Settings for Resonant formula.
+[resonantFormula]
+# Turns this Mutation on after the experimental feature is enabled.
+enabled = true
+# Allows this Mutation to affect player-versus-player combat.
+pvpEnabled = true
+# Shows this Mutation's particles.
+particlesEnabled = true
+# Plays this Mutation's sounds.
+soundsEnabled = true
+# Worlds where this Mutation does not work.
+worldBlacklist = []
+# Other Mutation IDs that cannot be equipped with this one.
+conflicts = []
+# Time allowed to craft, brew, and enchant once each.
+sigilLifetimeMillis = 600000
+# How long a repeated activity blocks new progress.
+collapseLockMillis = 30000
+# Strength of the repeated control effect. 0.5 means half strength.
+echoFactor = 0.5
+# Delay before the repeated control effect occurs.
+echoDelayTicks = 10
+

@@ -1,0 +1,28 @@
+Name: Bomber
+Description: []
+Permission_Required: false
+Icon:
+  Material: minecraft:tnt
+  Lore: []
+Commands: []
+Cost:
+  vault: 7500.0
+Attributes:
+  movement_speed:
+    Amount: 0.1
+    Multiplier: true
+  armor:
+    Amount: 0.3
+    Multiplier: true
+Equipment:
+  HEAD: '{count:1,id:"minecraft:tnt"}'
+  CHEST: '{components:{"minecraft:dyed_color":13783120,"minecraft:enchantments":{"minecraft:blast_protection":5}},count:1,id:"minecraft:leather_chestplate"}'
+  LEGS: '{components:{"minecraft:dyed_color":13783120,"minecraft:enchantments":{"minecraft:blast_protection":5}},count:1,id:"minecraft:leather_leggings"}'
+  FEET: '{components:{"minecraft:dyed_color":13783120,"minecraft:enchantments":{"minecraft:blast_protection":5}},count:1,id:"minecraft:leather_boots"}'
+Inventory:
+  '0': '{count:1,id:"minecraft:golden_sword"}'
+  '1': '{count:64,id:"minecraft:cooked_beef"}'
+  '8': '{count:16,id:"minecraft:creeper_spawn_egg"}'
+  '18': '{count:64,id:"minecraft:tnt"}'
+  '19': '{count:64,id:"minecraft:tnt"}'
+  '20': '{count:64,id:"minecraft:tnt"}'
