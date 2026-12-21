@@ -404,74 +404,74 @@ Music GUI size: 6
 Music GUI empty materials: {}
 Music GUI previous page button slots: 48
 Music GUI previous page button material:
-- "37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645"
+- 37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645
 - 0
 Music GUI next page button slots: 50
 Music GUI next page button material:
-- "682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e"
+- 682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e
 - 0
 Music GUI page button slots: 49
 # ➥ Page: ['Material', Custom model data(or item model)]
 #   The text of the buttons also MUST BE configured in the message config.
 Music GUI page button materials:
-  1:
-  - "d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575"
+  '1':
+  - d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575
   - 0
-  2:
-  - "96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38"
+  '2':
+  - 96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38
   - 0
-  3:
-  - "cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749"
+  '3':
+  - cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749
   - 0
-  4:
-  - "d198d56216156114265973c258f57fc79d246bb65e3c77bbe8312ee35db6"
+  '4':
+  - d198d56216156114265973c258f57fc79d246bb65e3c77bbe8312ee35db6
   - 0
-  5:
-  - "7fb91bb97749d6a6eed4449d23aea284dc4de6c3818eea5c7e149ddda6f7c9"
+  '5':
+  - 7fb91bb97749d6a6eed4449d23aea284dc4de6c3818eea5c7e149ddda6f7c9
   - 0
-  6:
-  - "9c613f80a554918c7ab2cd4a278752f151412a44a73d7a286d61d45be4eaae1"
+  '6':
+  - 9c613f80a554918c7ab2cd4a278752f151412a44a73d7a286d61d45be4eaae1
   - 0
-  7:
-  - "9e198fd831cb61f3927f21cf8a7463af5ea3c7e43bd3e8ec7d2948631cce879"
+  '7':
+  - 9e198fd831cb61f3927f21cf8a7463af5ea3c7e43bd3e8ec7d2948631cce879
   - 0
-  8:
-  - "84ad12c2f21a1972f3d2f381ed05a6cc088489fcfdf68a713b387482fe91e2"
+  '8':
+  - 84ad12c2f21a1972f3d2f381ed05a6cc088489fcfdf68a713b387482fe91e2
   - 0
-  9:
-  - "9f7aa0d97983cd67dfb67b7d9d9c641bc9aa34d96632f372d26fee19f71f8b7"
+  '9':
+  - 9f7aa0d97983cd67dfb67b7d9d9c641bc9aa34d96632f372d26fee19f71f8b7
   - 0
-  10:
-  - "b0cf9794fbc089dab037141f67875ab37fadd12f3b92dba7dd2288f1e98836"
+  '10':
+  - b0cf9794fbc089dab037141f67875ab37fadd12f3b92dba7dd2288f1e98836
   - 0
-  11:
-  - "3997e7c194c4702cd214428e1f5e64615726a52f7c6e3a337893091e786722a"
+  '11':
+  - 3997e7c194c4702cd214428e1f5e64615726a52f7c6e3a337893091e786722a
   - 0
-  12:
-  - "7e14f14f1e12ea72575f68134bb4f2b9ec6ce6205525bfc4c62654c55dae547"
+  '12':
+  - 7e14f14f1e12ea72575f68134bb4f2b9ec6ce6205525bfc4c62654c55dae547
   - 0
-  13:
-  - "ed3d5a31819af5665e1ce396bbf8f1e4d98ffd18222da46fadb61cf79562f8"
+  '13':
+  - ed3d5a31819af5665e1ce396bbf8f1e4d98ffd18222da46fadb61cf79562f8
   - 0
-  14:
-  - "edc3c228dc17254124b6be51f5cb26d08f89727ad27463ff9c4bc29918e1ab"
+  '14':
+  - edc3c228dc17254124b6be51f5cb26d08f89727ad27463ff9c4bc29918e1ab
   - 0
-  15:
-  - "f6bec38d26c02f43dcbf9b1d48b34f1bc4737a6938f2664d4e764272a9b39b61"
+  '15':
+  - f6bec38d26c02f43dcbf9b1d48b34f1bc4737a6938f2664d4e764272a9b39b61
   - 0
-  16:
-  - "42d9786a312cb0b5167312f43d747150e7eb528c3d6e9dd27438507dd979a7f3"
+  '16':
+  - 42d9786a312cb0b5167312f43d747150e7eb528c3d6e9dd27438507dd979a7f3
   - 0
-  17:
-  - "7be20edf7c2ee65251f771d8673d5ba72adf8945d3eb27d79b9ba97407f76"
+  '17':
+  - 7be20edf7c2ee65251f771d8673d5ba72adf8945d3eb27d79b9ba97407f76
   - 0
-  18:
-  - "1beb64cf826831eca246f12c3d397f6881decf98ade887e6bc01ab54263128"
+  '18':
+  - 1beb64cf826831eca246f12c3d397f6881decf98ade887e6bc01ab54263128
   - 0
-  19:
-  - "1f4de1282fbe384975d91c7ec4e2df2ff17c9da4642bb4ae36af4541a4987b16"
+  '19':
+  - 1f4de1282fbe384975d91c7ec4e2df2ff17c9da4642bb4ae36af4541a4987b16
   - 0
-  20:
+  '20':
   - PAPER
   - 0
 
@@ -500,9 +500,9 @@ Music GUI songs:
     filename: defeat
   background_4:
     filename: background_4
-    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    material-activated: a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756
     lore: []
-    material: "MUSIC_DISC_MALL"
+    material: MUSIC_DISC_MALL
     custom-model-data: 0
     permission: ''
     custom-model-data-activated: 0
@@ -511,9 +511,9 @@ Music GUI songs:
     title: '&eAhxello - Frisbee'
   background_3:
     filename: background_3
-    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    material-activated: a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756
     lore: []
-    material: "MUSIC_DISC_BLOCKS"
+    material: MUSIC_DISC_BLOCKS
     custom-model-data: 0
     permission: ''
     custom-model-data-activated: 0
@@ -526,9 +526,9 @@ Music GUI songs:
     filename: jackpot
   background_2:
     filename: background_2
-    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    material-activated: a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756
     lore: []
-    material: "MUSIC_DISC_11"
+    material: MUSIC_DISC_11
     custom-model-data: 0
     permission: ''
     custom-model-data-activated: 0
@@ -539,9 +539,9 @@ Music GUI songs:
     filename: victory
   background_1:
     filename: background_1
-    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    material-activated: a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756
     lore: []
-    material: "MUSIC_DISC_CAT"
+    material: MUSIC_DISC_CAT
     custom-model-data: 0
     permission: ''
     custom-model-data-activated: 0
@@ -589,26 +589,26 @@ Decorations GUI previous page button slots:
 - 8
 - 17
 Decorations GUI previous page button material:
-- "37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645"
+- 37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645
 - 0
 Decorations GUI next page button slots:
 - 35
 - 44
 Decorations GUI next page button material:
-- "682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e"
+- 682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e
 - 0
 Decorations GUI page button slots: 49
 # ➥ Page: ['Material', Custom model data(or item model)]
 #   The text of the buttons also MUST BE configured in the message config.
 Decorations GUI page button materials:
-  1:
-  - "d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575"
+  '1':
+  - d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575
   - 0
-  2:
-  - "96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38"
+  '2':
+  - 96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38
   - 0
-  3:
-  - "cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749"
+  '3':
+  - cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749
   - 0
 
 
@@ -645,17 +645,17 @@ Main GUI empty slots: {}
 # ➥ Slot: [Material, Price with dot, Glowing, Custom model data(or item model)]
 #   Works only with "CHIPS" type
 Chips slots:
-  48:
+  '48':
   - STICK
   - 100.0
   - false
   - 5658122
-  49:
+  '49':
   - STICK
   - 1000.0
   - false
   - 5658123
-  50:
+  '50':
   - STICK
   - 10000.0
   - false
@@ -698,17 +698,17 @@ Main GUI empty slots (one game): {}
 # ➥ Slot: [Material, Price with dot, Enchanted, Custom model data(or item model)]
 #   Works only with "CHIPS" type
 Chips slots (one game):
-  48:
+  '48':
   - STICK
   - 100.0
   - false
   - 5658122
-  49:
+  '49':
   - STICK
   - 1000.0
   - false
   - 5658123
-  50:
+  '50':
   - STICK
   - 10000.0
   - false
@@ -958,7 +958,7 @@ Roulette-settings:
   permission: vegas.roulette
   gui-size: 5
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658101
     slots:
       all-games: 10
@@ -1083,7 +1083,7 @@ Roulette-settings:
     max-items-amount: 64
     money-bet:
       slots: 14
-      material: "ANVIL"
+      material: ANVIL
       custom-model-data: 0
       default-bet: 1000.0
       change-per-click: 100.0
@@ -1111,14 +1111,14 @@ Roulette-settings:
     music-button:
       slots: 32
       inactive:
-        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        material: 1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d
         custom-model-data: 0
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 23
-      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      material: 16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f
       custom-model-data: 0
     empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
       {}
@@ -1166,7 +1166,7 @@ Darts-settings:
   permission: vegas.darts
   gui-size: 5
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658102
     slots:
       all-games: 11
@@ -1315,7 +1315,7 @@ Darts-settings:
       material: STICK
       custom-model-data: 5611113
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -1329,71 +1329,71 @@ Darts-settings:
         custom-model-data: 5611104
     statistics:
       slots: 26
-      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      material: 16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f
       custom-model-data: 0
     empty-slots: {}
     cells: # Required. Cells where the target can appear. There must be more than 5
-      32:
+      '32':
       - STICK
       - 5600000
-      2:
+      '2':
       - STICK
       - 5600000
-      3:
+      '3':
       - STICK
       - 5600000
-      4:
+      '4':
       - STICK
       - 5600000
-      38:
+      '38':
       - STICK
       - 5600000
-      39:
+      '39':
       - STICK
       - 5600000
-      40:
+      '40':
       - STICK
       - 5600000
-      10:
+      '10':
       - STICK
       - 5600000
-      11:
+      '11':
       - STICK
       - 5600000
-      12:
+      '12':
       - STICK
       - 5600000
-      13:
+      '13':
       - STICK
       - 5600000
-      14:
+      '14':
       - STICK
       - 5600000
-      19:
+      '19':
       - STICK
       - 5600000
-      20:
+      '20':
       - STICK
       - 5600000
-      21:
+      '21':
       - STICK
       - 5600000
-      22:
+      '22':
       - STICK
       - 5600000
-      23:
+      '23':
       - STICK
       - 5600000
-      28:
+      '28':
       - STICK
       - 5600000
-      29:
+      '29':
       - STICK
       - 5600000
-      30:
+      '30':
       - STICK
       - 5600000
-      31:
+      '31':
       - STICK
       - 5600000
 
@@ -1408,7 +1408,7 @@ Drums-settings:
   permission: vegas.drums
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658103
     slots:
       all-games: 12
@@ -1742,19 +1742,19 @@ Drums-settings:
       multiplier: 1.0
       custom-model-data: 5612108
     - chance: 10.0
-      material: "GOLD_NUGGET"
+      material: GOLD_NUGGET
       multiplier: 1.0
       custom-model-data: 0
     - chance: 10.0
-      material: "BLAZE_POWDER"
+      material: BLAZE_POWDER
       multiplier: 1.0
       custom-model-data: 0
     - chance: 10.0
-      material: "CHEST"
+      material: CHEST
       multiplier: 1.0
       custom-model-data: 0
     - chance: 10.0
-      material: "DIAMOND"
+      material: DIAMOND
       multiplier: 1.0
       custom-model-data: 0
   jackpot:
@@ -1891,16 +1891,16 @@ Drums-settings:
     - 48
     - 50
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -1933,7 +1933,7 @@ Races-settings:
   permission: vegas.races
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658104
     slots:
       all-games: 13
@@ -2037,19 +2037,19 @@ Races-settings:
     - 48
     - 50
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     choose: # Required
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -2156,7 +2156,7 @@ Pyramid-settings:
   permission: vegas.pyramid
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658105
     slots:
       all-games: 14
@@ -2281,7 +2281,7 @@ Pyramid-settings:
     max-items-amount: 64
     money-bet:
       slots: 0
-      material: "ANVIL"
+      material: ANVIL
       custom-model-data: 0
       default-bet: 1000.0
       change-per-click: 100.0
@@ -2295,10 +2295,10 @@ Pyramid-settings:
     music-button:
       slots: 17
       inactive:
-        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        material: 1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d
         custom-model-data: 0
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 8
@@ -2324,14 +2324,14 @@ Stairs-settings:
   permission: vegas.stairs
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658106
     slots:
       all-games: 15
       one-game: 22
   line-width: 6 # Required. This is how many buttons will there be to choose from
   lines: # Required. Same as gui-size. If gui-size: 6 = 6 lines
-    4:
+    '4':
       chance: 40.0
       tnt-number: 2
       multiplier: 1.6
@@ -2347,11 +2347,11 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
-    5:
+    '5':
       chance: 20.0
       tnt-number: 2
       multiplier: 3.5
@@ -2367,11 +2367,11 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
-    6:
+    '6':
       chance: 10.0
       tnt-number: 3
       multiplier: 6.5
@@ -2387,11 +2387,11 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
-    1:
+    '1':
       chance: 70.0
       tnt-number: 1
       multiplier: 0.45
@@ -2407,11 +2407,11 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
-    2:
+    '2':
       chance: 60.0
       tnt-number: 1
       multiplier: 0.55
@@ -2427,11 +2427,11 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
-    3:
+    '3':
       chance: 50.0
       tnt-number: 1
       multiplier: 1.0
@@ -2447,7 +2447,7 @@ Stairs-settings:
           material: STICK
         background:
           custom-model-data: 0
-          material: "LIME_STAINED_GLASS_PANE"
+          material: LIME_STAINED_GLASS_PANE
         tnt:
           custom-model-data: 5615104
           material: STICK
@@ -2571,63 +2571,63 @@ Stairs-settings:
   lever:
     slots: 52
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
     music-button:
       slots: 16
       inactive:
-        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        material: 1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d
         custom-model-data: 0
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 34
       material: STICK
       custom-model-data: 5615105
     empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
-      18:
+      '18':
       - STICK
       - '&5&lBOOSTER ✕1.6'
       - []
       - false
       - 5600000
-      45:
+      '45':
       - STICK
       - '&2&lBOOSTER ✕0.45'
       - []
       - false
       - 5600000
-      9:
+      '9':
       - STICK
       - '&c&lBOOSTER ✕3.5'
       - []
       - false
       - 5600000
-      36:
+      '36':
       - STICK
       - '&b&lBOOSTER ✕0.55'
       - []
       - false
       - 5600000
-      0:
+      '0':
       - STICK
       - '&6&lBOOSTER ✕6.5'
       - []
       - false
       - 5600000
-      27:
+      '27':
       - STICK
       - '&9&lBOOSTER ✕1.0'
       - []
@@ -2645,7 +2645,7 @@ Lottery-settings:
   permission: vegas.lottery
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658107
     slots:
       all-games: 16
@@ -2934,21 +2934,21 @@ Lottery-settings:
       multiplier: 4.0
     - lore: []
       custom-model-data: 0
-      material: "bc1415973b42f8286f948e2140992b9a29d80965593b14553d644f4feafb7"
+      material: bc1415973b42f8286f948e2140992b9a29d80965593b14553d644f4feafb7
       title: '&a✕5'
       glowing: false
       chance: 0.03
       multiplier: 5.0
     - lore: []
       custom-model-data: 0
-      material: "16f5fbfbc8944a50777113798e9fe3aeac2e39648947b70cc103deb6c9e8661"
+      material: 16f5fbfbc8944a50777113798e9fe3aeac2e39648947b70cc103deb6c9e8661
       title: '&a✕6'
       glowing: false
       chance: 0.02
       multiplier: 6.0
     - lore: []
       custom-model-data: 0
-      material: "df3acd6dfd5bcbfa9fc84df3d704bbd9d1487ea87cf564427bb8ec95c65227"
+      material: df3acd6dfd5bcbfa9fc84df3d704bbd9d1487ea87cf564427bb8ec95c65227
       title: '&a✕7'
       glowing: false
       chance: 0.01
@@ -3073,16 +3073,16 @@ Lottery-settings:
   lever:
     slots: 43
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -3101,76 +3101,76 @@ Lottery-settings:
     empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
       {}
     cells: # Required. Places where the player can click to open a cell. Should be more than 4 in the list
-      0:
+      '0':
       - STICK
       - 5600000
-      1:
+      '1':
       - STICK
       - 5600000
-      2:
+      '2':
       - STICK
       - 5600000
-      3:
+      '3':
       - STICK
       - 5600000
-      4:
+      '4':
       - STICK
       - 5600000
-      36:
+      '36':
       - STICK
       - 5600000
-      37:
+      '37':
       - STICK
       - 5600000
-      38:
+      '38':
       - STICK
       - 5600000
-      39:
+      '39':
       - STICK
       - 5600000
-      40:
+      '40':
       - STICK
       - 5600000
-      9:
+      '9':
       - STICK
       - 5600000
-      10:
+      '10':
       - STICK
       - 5600000
-      11:
+      '11':
       - STICK
       - 5600000
-      12:
+      '12':
       - STICK
       - 5600000
-      13:
+      '13':
       - STICK
       - 5600000
-      18:
+      '18':
       - STICK
       - 5600000
-      19:
+      '19':
       - STICK
       - 5600000
-      21:
+      '21':
       - STICK
       - 5600000
-      22:
+      '22':
       - STICK
       - 5600000
-      27:
+      '27':
       - STICK
       - 5600000
-      28:
+      '28':
       - STICK
       - 5600000
-      29:
+      '29':
       - STICK
       - 5600000
-      30:
+      '30':
       - STICK
       - 5600000
-      31:
+      '31':
       - STICK
       - 5600000
 
@@ -3185,7 +3185,7 @@ Crash-settings:
   permission: vegas.crash
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658108
     slots:
       all-games: 19
@@ -3214,13 +3214,13 @@ Crash-settings:
     - min-range: 2.5
       custom-model-data: 0
       color-tag: '&6'
-      material: "ORANGE_CONCRETE"
+      material: ORANGE_CONCRETE
       max-range: 10.0
       chance: 6.0
     - min-range: 10.0
       custom-model-data: 0
       color-tag: '&c'
-      material: "RED_CONCRETE"
+      material: RED_CONCRETE
       max-range: 100.0
       chance: 2.0
   victory:
@@ -3323,16 +3323,16 @@ Crash-settings:
   lever:
     slots: 4
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -3361,7 +3361,7 @@ Classic-settings:
   permission: vegas.classic
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658109
     slots:
       all-games: 20
@@ -3424,7 +3424,7 @@ Classic-settings:
     max-items-amount: 64
     money-bet:
       slots: 49
-      material: "ANVIL"
+      material: ANVIL
       custom-model-data: 0
       default-bet: 1000.0
       change-per-click: 100.0
@@ -3441,100 +3441,100 @@ Classic-settings:
       material: STICK
       custom-model-data: 5600000
   slots: # Required. All slots from "slots: [37, 38, 39, 40, 41, 42, 43]" should be here
-    37:
+    '37':
       color-tag: '&a&l[LIME]&r&a'
-      material: "LIME_CONCRETE"
+      material: LIME_CONCRETE
       custom-model-data: 0
-    38:
+    '38':
       color-tag: '&b&l[BLUE]&r&b'
-      material: "LIGHT_BLUE_CONCRETE"
+      material: LIGHT_BLUE_CONCRETE
       custom-model-data: 0
-    39:
+    '39':
       color-tag: '&e&l[YELLOW]&r&e'
-      material: "YELLOW_CONCRETE"
+      material: YELLOW_CONCRETE
       custom-model-data: 0
-    40:
+    '40':
       color-tag: '&6&l[ORANGE]&r&6'
-      material: "ORANGE_CONCRETE"
+      material: ORANGE_CONCRETE
       custom-model-data: 0
-    41:
+    '41':
       color-tag: '&d&l[PINK]&r&d'
-      material: "PINK_CONCRETE"
+      material: PINK_CONCRETE
       custom-model-data: 0
-    42:
+    '42':
       color-tag: '&5&l[PURPLE]&r&5'
-      material: "PURPLE_CONCRETE"
+      material: PURPLE_CONCRETE
       custom-model-data: 0
-    43:
+    '43':
       color-tag: '&c&l[RED]&r&c'
-      material: "RED_CONCRETE"
+      material: RED_CONCRETE
       custom-model-data: 0
   lever:
     slots: 22
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
     music-button:
       slots: 19
       inactive:
-        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        material: 1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d
         custom-model-data: 0
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 25
-      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      material: 16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f
       custom-model-data: 0
     empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
-      32:
+      '32':
       - STICK
       - '&d&l[PINK]'
       - []
       - false
       - 5600000
-      33:
+      '33':
       - STICK
       - '&5&l[PURPLE]'
       - []
       - false
       - 5600000
-      34:
+      '34':
       - STICK
       - '&c&l[RED]'
       - []
       - false
       - 5600000
-      28:
+      '28':
       - STICK
       - '&a&l[LIME]'
       - []
       - false
       - 5600000
-      29:
+      '29':
       - STICK
       - '&b&l[BLUE]'
       - []
       - false
       - 5600000
-      30:
+      '30':
       - STICK
       - '&e&l[YELLOW]'
       - []
       - false
       - 5600000
-      31:
+      '31':
       - STICK
       - '&6&l[ORANGE]'
       - []
@@ -3555,7 +3555,7 @@ Blackjack-settings:
   permission: vegas.blackjack
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658110
     slots:
       all-games: 21
@@ -3645,7 +3645,7 @@ Blackjack-settings:
     max-items-amount: 64
     money-bet:
       slots: 45
-      material: "ANVIL"
+      material: ANVIL
       custom-model-data: 0
       default-bet: 1000.0
       change-per-click: 100.0
@@ -3655,7 +3655,7 @@ Blackjack-settings:
       - 0
       - 9
       - 18
-      material: "BARRIER"
+      material: BARRIER
       custom-model-data: 0
   lever:
     slots: 49
@@ -3682,55 +3682,55 @@ Blackjack-settings:
     music-button:
       slots: 36
       inactive:
-        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        material: 1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d
         custom-model-data: 0
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 53
-      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      material: 16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f
       custom-model-data: 0
     empty-slots: {}
     player: # Required. All fields are required. What will be displayed as the players head
       you:
-        material: "PLAYER_HEAD"
+        material: PLAYER_HEAD
         custom-model-data: 0
       rivals: # Player heads. Will be selected randomly.
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
     dealer: # Required. What will be displayed as the dealers head
       slot: 27
-      material: "f6fdae3ec042fd22a1cfed4b41326a6fed64869b67778a517fc36ccdbe2bf095"
+      material: f6fdae3ec042fd22a1cfed4b41326a6fed64869b67778a517fc36ccdbe2bf095
       custom-model-data: 0
     game-statuses: # Required
       victory:
-        material: "a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6"
+        material: a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6
         custom-model-data: 0
       defeat:
-        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        material: beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7
         custom-model-data: 0
       draw:
-        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        material: 36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63
         custom-model-data: 0
       left:
-        material: "DARK_OAK_DOOR"
+        material: DARK_OAK_DOOR
         custom-model-data: 0
     buttons: # Required
       hit: # Required
@@ -3762,7 +3762,7 @@ RockPaperScissors-settings:
   permission: vegas.rockpaperscissors
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658111
     slots:
       all-games: 22
@@ -3837,11 +3837,11 @@ RockPaperScissors-settings:
       material: STICK
       custom-model-data: 5600000
   slots: # Required
-    28:
+    '28':
       figure: 21
       head: 19
       score: 39
-    34:
+    '34':
       figure: 23
       head: 25
       score: 41
@@ -3886,51 +3886,51 @@ RockPaperScissors-settings:
     empty-slots: {}
     player: # Required. All fields are required. What will be displayed as the players head
       you:
-        material: "PLAYER_HEAD"
+        material: PLAYER_HEAD
         custom-model-data: 0
       rivals: # Player heads. Will be selected randomly.
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
     figures: # Required. Choice of figures. Rock, paper, scissors is mandatory.
       rock: # Required
         slots: 45
-        material: "STONE"
+        material: STONE
         custom-model-data: 0
       paper: # Required
         slots: 46
-        material: "PAPER"
+        material: PAPER
         custom-model-data: 0
       scissors: # Required
         slots: 47
-        material: "SHEARS"
+        material: SHEARS
         custom-model-data: 0
       well: # Optional
         slots: 51
-        material: "WATER_BUCKET"
+        material: WATER_BUCKET
         custom-model-data: 0
       fire: # Optional
         slots: 52
-        material: "BLAZE_POWDER"
+        material: BLAZE_POWDER
         custom-model-data: 0
       tree: # Optional
         slots: 53
-        material: "OAK_SAPLING"
+        material: OAK_SAPLING
         custom-model-data: 0
     score: # Required. Displays the number of points. If your 'games-to-win' is 2, then the values below should be 0, 1, 2. If your 'games-to-win' is 4, then 0, 1, 2, 3, 4
       '0': # Required
@@ -3959,16 +3959,16 @@ RockPaperScissors-settings:
         material: STICK
         custom-model-data: 5620106
       left:
-        material: "DARK_OAK_DOOR"
+        material: DARK_OAK_DOOR
         custom-model-data: 0
       round-victory-left:
-        material: "49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec"
+        material: 49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec
         custom-model-data: 0
       round-victory-right:
-        material: "141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca"
+        material: 141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca
         custom-model-data: 0
       round-draw:
-        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        material: 36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63
         custom-model-data: 0
 
 
@@ -3982,7 +3982,7 @@ TicTacToe-settings:
   permission: vegas.tictactoe
   gui-size: 5
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658112
     slots:
       all-games: 23
@@ -4077,12 +4077,12 @@ TicTacToe-settings:
       slots:
       - 19
       - 25
-      material: "BARRIER"
+      material: BARRIER
       custom-model-data: 0
   slots: # Required. All slots from "slots: [19, 25]" should be here
-    19:
+    '19':
       head: 10
-    25:
+    '25':
       head: 16
   background:
     music: background_2
@@ -4101,27 +4101,27 @@ TicTacToe-settings:
     empty-slots: {}
     player: # Required. All fields are required. What will be displayed as the players head
       you:
-        material: "PLAYER_HEAD"
+        material: PLAYER_HEAD
         custom-model-data: 0
       rivals: # Player heads. Will be selected randomly.
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
     cells: # Required. Fields "1" and "2" are required
       '1':
         material: STICK
@@ -4131,32 +4131,32 @@ TicTacToe-settings:
         custom-model-data: 5600000
     figures: # Required. All fields are required
       cross:
-        material: "1d1a3c96562348527d5798f291609281f72e16d611f1a76c0fa7abe043665"
+        material: 1d1a3c96562348527d5798f291609281f72e16d611f1a76c0fa7abe043665
         custom-model-data: 0
       circle:
-        material: "3f09018f46f349e553446946a38649fcfcf9fdfd62916aec33ebca96bb21b5"
+        material: 3f09018f46f349e553446946a38649fcfcf9fdfd62916aec33ebca96bb21b5
         custom-model-data: 0
       final-cross:
-        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        material: beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7
         custom-model-data: 0
       final-circle:
-        material: "85bd1e613ff32b523ccf9e574cc311b798c2b3a6828f0f71a254c995e6db8e5"
+        material: 85bd1e613ff32b523ccf9e574cc311b798c2b3a6828f0f71a254c995e6db8e5
         custom-model-data: 0
       draw:
-        material: "TNT"
+        material: TNT
         custom-model-data: 0
     game-statuses: # Required. All fields are required
       victory:
-        material: "a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6"
+        material: a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6
         custom-model-data: 0
       defeat:
-        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        material: beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7
         custom-model-data: 0
       draw:
-        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        material: 36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63
         custom-model-data: 0
       left:
-        material: "DARK_OAK_DOOR"
+        material: DARK_OAK_DOOR
         custom-model-data: 0
 
 
@@ -4170,7 +4170,7 @@ DeadMansChest-settings:
   permission: vegas.deadmanschest
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658113
     slots:
       all-games: 24
@@ -4417,13 +4417,13 @@ DeadMansChest-settings:
       material: STICK
       custom-model-data: 5600000
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -4463,15 +4463,15 @@ DeadMansChest-settings:
           material: STICK
           custom-model-data: 5622113
         active:
-          material: "eef425b4db7d62b200e89c013e421a9e110bfb27f2d8b9f5884d10104d00f4f4"
+          material: eef425b4db7d62b200e89c013e421a9e110bfb27f2d8b9f5884d10104d00f4f4
           custom-model-data: 0
       hard:
         slots: 5
         inactive:
-          material: "RED_CONCRETE"
+          material: RED_CONCRETE
           custom-model-data: 0
         active:
-          material: "ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7"
+          material: ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7
           custom-model-data: 0
 
 
@@ -4485,7 +4485,7 @@ Poker-settings:
   permission: vegas.poker
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658114
     slots:
       all-games: 25
@@ -4586,22 +4586,22 @@ Poker-settings:
       material: STICK
       custom-model-data: 5623105
   slots: # Required. There are should be all values from "slots: [9, 17, 36, 44]"
-    44:
+    '44':
       cards:
       - 52
       - 53
       bet: 43
-    36:
+    '36':
       cards:
       - 45
       - 46
       bet: 37
-    9:
+    '9':
       cards:
       - 18
       - 19
       bet: 10
-    17:
+    '17':
       cards:
       - 25
       - 26
@@ -4609,19 +4609,19 @@ Poker-settings:
   lever:
     slots: 22
     inactive:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     active:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     dealer:
-      material: "SUNFLOWER"
+      material: SUNFLOWER
       custom-model-data: 0
     rolling:
-      material: "SUNFLOWER"
+      material: SUNFLOWER
       custom-model-data: 0
     end:
-      material: "SUNFLOWER"
+      material: SUNFLOWER
       custom-model-data: 0
   bossbar:
     color: GREEN
@@ -4638,32 +4638,32 @@ Poker-settings:
         custom-model-data: 5623104
     statistics:
       slots: 8
-      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      material: 16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f
       custom-model-data: 0
     empty-slots: {}
     player: # Required. All fields are required. What will be displayed as the players head
       you:
-        material: "PLAYER_HEAD"
+        material: PLAYER_HEAD
         custom-model-data: 0
       rivals: # Player heads. Will be selected randomly.
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
     game-statuses: # Required. All fields are required
       victory:
         material: STICK
@@ -4675,15 +4675,15 @@ Poker-settings:
         material: STICK
         custom-model-data: 5623108
       fold:
-        material: "DARK_OAK_DOOR"
+        material: DARK_OAK_DOOR
         custom-model-data: 0
     game-items: # Required. All fields are required
       raise-balance:
         slots: 40
-        material: "SUNFLOWER"
+        material: SUNFLOWER
         custom-model-data: 0
       player-bet:
-        material: "SUNFLOWER"
+        material: SUNFLOWER
         custom-model-data: 0
       timer:
         slots: 22
@@ -4744,7 +4744,7 @@ Dice-settings:
   permission: vegas.dice
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658115
     slots:
       all-games: 28
@@ -4841,14 +4841,14 @@ Dice-settings:
       material: STICK
       custom-model-data: 5600000
   slots: # Required. All slots from "slots: [19, 25]" should be here
-    25:
+    '25':
       dice:
       - 34
       - 43
       head: 16
       score: 23
     comparison: 22
-    19:
+    '19':
       dice:
       - 28
       - 37
@@ -4857,22 +4857,22 @@ Dice-settings:
   lever:
     slots: 13
     inactive:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     active:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     rolling:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     draw:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     end:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
     left:
-      material: "CLOCK"
+      material: CLOCK
       custom-model-data: 0
   background:
     music: background_2
@@ -4891,80 +4891,80 @@ Dice-settings:
     empty-slots: {}
     player: # Required. All fields are required. What will be displayed as the players head
       you:
-        material: "PLAYER_HEAD"
+        material: PLAYER_HEAD
         custom-model-data: 0
       rivals: # Player heads. Will be selected randomly.
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
         - custom-model-data: 0
-          material: "PLAYER_HEAD"
+          material: PLAYER_HEAD
     dice: # Required. All fields from 2 to 6
-      4:
+      '4':
         custom-model-data: 0
-        material: "f2a3d53898141c58d5acbcfc87469a87d48c5c1fc82fb4e72f7015a3648058"
-      5:
+        material: f2a3d53898141c58d5acbcfc87469a87d48c5c1fc82fb4e72f7015a3648058
+      '5':
         custom-model-data: 0
-        material: "d1fe36c4104247c87ebfd358ae6ca7809b61affd6245fa984069275d1cba763"
-      6:
+        material: d1fe36c4104247c87ebfd358ae6ca7809b61affd6245fa984069275d1cba763
+      '6':
         custom-model-data: 0
-        material: "3ab4da2358b7b0e8980d03bdb64399efb4418763aaf89afb0434535637f0a1"
-      1:
+        material: 3ab4da2358b7b0e8980d03bdb64399efb4418763aaf89afb0434535637f0a1
+      '1':
         custom-model-data: 0
-        material: "ca516fbae16058f251aef9a68d3078549f48f6d5b683f19cf5a1745217d72cc"
-      2:
+        material: ca516fbae16058f251aef9a68d3078549f48f6d5b683f19cf5a1745217d72cc
+      '2':
         custom-model-data: 0
-        material: "4698add39cf9e4ea92d42fadefdec3be8a7dafa11fb359de752e9f54aecedc9a"
-      3:
+        material: 4698add39cf9e4ea92d42fadefdec3be8a7dafa11fb359de752e9f54aecedc9a
+      '3':
         custom-model-data: 0
-        material: "fd9e4cd5e1b9f3c8d6ca5a1bf45d86edd1d51e535dbf855fe9d2f5d4cffcd2"
+        material: fd9e4cd5e1b9f3c8d6ca5a1bf45d86edd1d51e535dbf855fe9d2f5d4cffcd2
     score: # Required. All fields from 2 to 12
-      2:
+      '2':
         custom-model-data: 0
-        material: "b13b778c6e5128024214f859b4fadc7738c7be367ee4b9b8dbad7954cff3a"
-      3:
+        material: b13b778c6e5128024214f859b4fadc7738c7be367ee4b9b8dbad7954cff3a
+      '3':
         custom-model-data: 0
-        material: "031f66be0950588598feeea7e6c6779355e57cc6de8b91a44391b2e9fd72"
-      4:
+        material: 031f66be0950588598feeea7e6c6779355e57cc6de8b91a44391b2e9fd72
+      '4':
         custom-model-data: 0
-        material: "95bc42c69846c3da9531ac7dba2b55363f8f9472576e17d423b7a9b81c9151"
-      5:
+        material: 95bc42c69846c3da9531ac7dba2b55363f8f9472576e17d423b7a9b81c9151
+      '5':
         custom-model-data: 0
-        material: "df3f565a88928ee5a9d6843d982d78eae6b41d9077f2a1e526af867d78fb"
-      6:
+        material: df3f565a88928ee5a9d6843d982d78eae6b41d9077f2a1e526af867d78fb
+      '6':
         custom-model-data: 0
-        material: "c5da1cb6c4c23710224b4f4e8d6ffcf8b4b55f7fe891c1204af7485cf252a1d8"
-      7:
+        material: c5da1cb6c4c23710224b4f4e8d6ffcf8b4b55f7fe891c1204af7485cf252a1d8
+      '7':
         custom-model-data: 0
-        material: "af4e7a5cf5b5a4d2ff4fb0433b1a68751aa12e9a021d3918e92e219a953b"
-      8:
+        material: af4e7a5cf5b5a4d2ff4fb0433b1a68751aa12e9a021d3918e92e219a953b
+      '8':
         custom-model-data: 0
-        material: "1683440c6447c195aaf764e27a1259219e91c6d8ab6bd89a11ca8d2cc799fa8"
-      9:
+        material: 1683440c6447c195aaf764e27a1259219e91c6d8ab6bd89a11ca8d2cc799fa8
+      '9':
         custom-model-data: 0
-        material: "f8977adedfa6c81a67f825ea37c4d5aa90dfe3c2a72dd98791f4521e1da36"
-      10:
+        material: f8977adedfa6c81a67f825ea37c4d5aa90dfe3c2a72dd98791f4521e1da36
+      '10':
         custom-model-data: 0
-        material: "f5987f43ff57d4dabaa2d2ceb9f01fc6ee46db162a5e12dfdbb57fd468132b8"
-      11:
+        material: f5987f43ff57d4dabaa2d2ceb9f01fc6ee46db162a5e12dfdbb57fd468132b8
+      '11':
         custom-model-data: 0
-        material: "d92536c753d7308c9afe371ed8a853b5f988b84c943dfe9b6aa60fac7aa4dbb"
-      12:
+        material: d92536c753d7308c9afe371ed8a853b5f988b84c943dfe9b6aa60fac7aa4dbb
+      '12':
         custom-model-data: 0
-        material: "8bedfe349bc32cfd961abe40a856197b59e5d45e69ce9715589dc8e820be29f"
+        material: 8bedfe349bc32cfd961abe40a856197b59e5d45e69ce9715589dc8e820be29f
     game-statuses: # Required. All fields are required
       victory:
         material: STICK
@@ -4973,19 +4973,19 @@ Dice-settings:
         material: STICK
         custom-model-data: 5624106
       draw:
-        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        material: 36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63
         custom-model-data: 0
       left:
-        material: "DARK_OAK_DOOR"
+        material: DARK_OAK_DOOR
         custom-model-data: 0
       round-victory-left:
-        material: "49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec"
+        material: 49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec
         custom-model-data: 0
       round-victory-right:
-        material: "141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca"
+        material: 141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca
         custom-model-data: 0
       round-draw:
-        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        material: 36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63
         custom-model-data: 0
 
 
@@ -4999,7 +4999,7 @@ Minesweeper-settings:
   permission: vegas.minesweeper
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658116
     slots:
       all-games: 29
@@ -5039,21 +5039,21 @@ Minesweeper-settings:
         chance-to-open: 85.0
         multiplier-per-click: 0.13
         item:
-          material: "LIME_CONCRETE"
+          material: LIME_CONCRETE
           custom-model-data: 0
       medium: # Optional
         mines-amount: 9
         chance-to-open: 75.0
         multiplier-per-click: 0.23
         item:
-          material: "YELLOW_CONCRETE"
+          material: YELLOW_CONCRETE
           custom-model-data: 0
       hard: # Optional
         mines-amount: 14
         chance-to-open: 65.0
         multiplier-per-click: 0.35
         item:
-          material: "RED_CONCRETE"
+          material: RED_CONCRETE
           custom-model-data: 0
     fireworks: true
     bossbar:
@@ -5148,16 +5148,16 @@ Minesweeper-settings:
     - 48
     - 50
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf"
+      material: 7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf
       custom-model-data: 0
     end:
-      material: "7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf"
+      material: 7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf
       custom-model-data: 0
   background:
     music: background_2
@@ -5175,88 +5175,88 @@ Minesweeper-settings:
       custom-model-data: 5625101
     empty-slots: {}
     cells: # Required
-      10:
+      '10':
       - STICK
       - 5600000
-      11:
+      '11':
       - STICK
       - 5600000
-      12:
+      '12':
       - STICK
       - 5600000
-      13:
+      '13':
       - STICK
       - 5600000
-      14:
+      '14':
       - STICK
       - 5600000
-      15:
+      '15':
       - STICK
       - 5600000
-      16:
+      '16':
       - STICK
       - 5600000
-      19:
+      '19':
       - STICK
       - 5600000
-      20:
+      '20':
       - STICK
       - 5600000
-      21:
+      '21':
       - STICK
       - 5600000
-      22:
+      '22':
       - STICK
       - 5600000
-      23:
+      '23':
       - STICK
       - 5600000
-      24:
+      '24':
       - STICK
       - 5600000
-      25:
+      '25':
       - STICK
       - 5600000
-      28:
+      '28':
       - STICK
       - 5600000
-      29:
+      '29':
       - STICK
       - 5600000
-      30:
+      '30':
       - STICK
       - 5600000
-      31:
+      '31':
       - STICK
       - 5600000
-      32:
+      '32':
       - STICK
       - 5600000
-      33:
+      '33':
       - STICK
       - 5600000
-      34:
+      '34':
       - STICK
       - 5600000
-      37:
+      '37':
       - STICK
       - 5600000
-      38:
+      '38':
       - STICK
       - 5600000
-      39:
+      '39':
       - STICK
       - 5600000
-      40:
+      '40':
       - STICK
       - 5600000
-      41:
+      '41':
       - STICK
       - 5600000
-      42:
+      '42':
       - STICK
       - 5600000
-      43:
+      '43':
       - STICK
       - 5600000
     mine: # Required
@@ -5285,7 +5285,7 @@ Minesweeper-settings:
           material: STICK
           custom-model-data: 5625110
         active:
-          material: "ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7"
+          material: ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7
           custom-model-data: 0
 
 
@@ -5299,7 +5299,7 @@ DoubleRoulette-settings:
   permission: vegas.doubleroulette
   gui-size: 6
   icon:
-    material: "STICK"
+    material: STICK
     custom-model-data: 5658117
     slots:
       all-games: 30
@@ -5408,7 +5408,7 @@ DoubleRoulette-settings:
     black:
       spot-slot: 46 # Required. Spot slot from "slots: [46, 49, 52]" connected to this color
       rolling-item: # Required. The element that will scroll
-        material: "GRAY_CONCRETE"
+        material: GRAY_CONCRETE
         custom-model-data: 0
       info-item: # Required. The element that will display all the information
         slots: 37
@@ -5417,7 +5417,7 @@ DoubleRoulette-settings:
     red:
       spot-slot: 52
       rolling-item:
-        material: "RED_CONCRETE"
+        material: RED_CONCRETE
         custom-model-data: 0
       info-item:
         slots: 43
@@ -5426,7 +5426,7 @@ DoubleRoulette-settings:
     green:
       spot-slot: 49
       rolling-item:
-        material: "LIME_CONCRETE"
+        material: LIME_CONCRETE
         custom-model-data: 0
       info-item:
         slots: 40
@@ -5435,16 +5435,16 @@ DoubleRoulette-settings:
   lever:
     slots: 13
     inactive:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     active:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     rolling:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
     end:
-      material: "LEVER"
+      material: LEVER
       custom-model-data: 0
   background:
     music: background_2
@@ -5454,7 +5454,7 @@ DoubleRoulette-settings:
         material: STICK
         custom-model-data: 5626103
       active:
-        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        material: 86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2
         custom-model-data: 0
     statistics:
       slots: 26
