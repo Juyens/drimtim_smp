@@ -1,0 +1,34 @@
+# Adapt configuration - adaptation:unarmed-glass-cannon
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Bonus unarmed damage the lower your armor value is.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.425
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 7
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 6
+# Scaling applied to the unarmed-glass-cannon adaptation.
+perLevelBonusMultiplier = 0.25
+# Scaling applied to the unarmed-glass-cannon adaptation.
+maxDamageFactor = 4.0
+# Scaling applied to the unarmed-glass-cannon adaptation.
+maxDamagePerLevelMultiplier = 0.15
+

@@ -1,0 +1,413 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | For permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+General-Settings:
+  OP-Bypass: true
+  Language:
+    Default: en_US
+    Allow-Player-Overrides: true
+  Check-For-Updates: true
+  Reset-All-Trade-Stock-Timer:
+    Enabled: false
+    Interval: 1h
+    Restock-Window: ANY # When timed stock resets can run: ANY, DAY, or NIGHT.
+  Display-Disabled-Items-For-Traders:
+    Enabled: true
+  Restricted-Trading-Hours:
+    Enabled: false
+    Time: 0-18000
+    Prevent-Trade-Window:
+      Enabled: false
+      Random-Disabled-Message: &id001 []
+  Only-Display-Custom-Trades:
+    Enabled: false
+  Disable-Zombie-Villagers:
+    Enabled: false
+  Disable-Villager-Rerolling:
+    Enabled: false
+  Disabled-Worlds: *id001
+  Last-Villager-Trade-Reset: '0'
+
+Villager-Trades:
+  Farmer:
+    # Disabled Trade Format:
+    # 
+    #   COST_1->COST_2->RESULT
+    #   EMPTY_SLOT->EMPTY_SLOT->RESULT
+    # 
+    # Base Item Format:
+    #   MATERIAL:AMOUNT
+    #   MATERIAL{amount=MIN-MAX}
+    #   EMPTY_SLOT
+    #   FAMILY{...}                (see 'Family Materials' below)
+    # 
+    # Filter Syntax:
+    #   Combine any number of filters with commas inside { }:
+    # 
+    #   {amount=MIN-MAX}                - Amount range
+    #   {enchants=ALL}                  - Any enchantment
+    #   {enchants=ENCHANT:LEVEL}        - Enchant at exact level
+    #   {enchants=ENCHANT:MIN-MAX}      - Enchant within level range
+    #   {enchants=ENCHANT:LVL,OTHER:LVL} - Multiple enchants (OR)
+    #   {maps=ocean,trail,trial}        - Explorer / structure map type(s)
+    #   {potions=poison,slowness}       - Matches base, long and strong variants
+    #   {potions=long_poison}           - Specific variant only
+    #   {color=red,blue}                - Dyed item color(s)
+    #   {discs=cat,blocks}              - Music disc(s)
+    #   {horns=ponder,seek}             - Goat horn instrument(s)
+    #   {stews=blindness,poison}        - Suspicious stew effect(s)
+    # 
+    # Filter Aliases:
+    #   maps     ->  map
+    #   potions  ->  potion, effects, effect
+    #   color    ->  colors, dye, dyes, banner, banners, banner-color, banner-colors
+    #   discs    ->  disc
+    #   horns    ->  horn, instrument, instruments
+    #   stews    ->  stew
+    # 
+    # Map Keywords:
+    #   Explorer Maps:
+    #     ocean, woodland, jungle, swamp
+    #   Village Maps:
+    #     desert, plains, savanna, snowy, taiga
+    #   Structure Maps:
+    #     trial, pillager, outpost, treasure, trail, ruins, village
+    #   Generic:
+    #     explorer, mansion
+    #   (aliases such as ocean_explorer, woodland_explorer, buried_treasure,
+    #    jungle_temple, trial_chambers and trail_ruins are also accepted.)
+    # 
+    # Color Aliases:
+    #   silver -> light_gray    grey -> gray    dark_gray -> gray
+    #   lightgrey -> light_gray    lightblue -> light_blue
+    # 
+    # Family Materials (match any coloured/dyed variant):
+    #   BANNER, WOOL, CARPET, CONCRETE, CONCRETE_POWDER,
+    #   TERRACOTTA, STAINED_CLAY, GLAZED_TERRACOTTA,
+    #   STAINED_GLASS, STAINED_GLASS_PANE,
+    #   SHULKER_BOX, CANDLE, BED, DYE
+    # 
+    # Disabled Trade Examples:
+    #   EMERALD:5->EMPTY_SLOT->DIAMOND:1
+    #   EMPTY_SLOT->EMPTY_SLOT->IRON_SHOVEL:1
+    #   EMPTY_SLOT->EMPTY_SLOT->IRON_SHOVEL{enchants=ALL}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->IRON_SHOVEL{enchants=UNBREAKING:2,FORTUNE:1}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->ENCHANTED_BOOK{enchants=POWER:1-3}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->FILLED_MAP{maps=ocean,trail,trial}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->FILLED_MAP{maps=trial}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->WHITE_BANNER{color=red}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->BANNER{color=red,blue}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->TIPPED_ARROW{potions=poison,slowness}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->POTION{potions=long_invisibility}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->MUSIC_DISC_13{discs=13}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->GOAT_HORN{horns=ponder,seek}:1
+    #   EMPTY_SLOT->EMPTY_SLOT->SUSPICIOUS_STEW{stews=blindness}:1
+    # 
+    # Notes:
+    #   - COST_1/COST_2 empty (EMPTY_SLOT) matches any cost.
+    #   - EMPTY_SLOT->EMPTY_SLOT->RESULT disables by result only, regardless of cost.
+    #   - Filters use OR within a single list (red,blue matches red OR blue).
+    #   - Filters use AND across different keys (color=red,enchants=ALL requires both).
+    #   - enchants=ALL strips every enchant from matching results and removes the
+    #     trade entirely if the result would become empty.
+    #   - Disabled rules do not use chance/weight syntax; use ENCHANT:LEVEL only.
+    #   - If the base item itself is disabled, the entire trade is removed.
+    #   - If only enchantments are disabled, matching enchantments are stripped
+    #     from the result when disabled trades are hidden.
+    #   - Potion names match base, long and strong variants unless you use the
+    #     long_/strong_ prefix.
+    Disabled-Trades: *id001
+    # Custom Trade Format:
+    # 
+    #   COST_1->COST_2->RESULT->Weight->Max Uses->Cooldown Seconds->Trade Level->Trade Exp->Per-Player Limit->Restock Cooldown->Biome->Weather->Time->Per-Player Max Uses->Per-Player Max Uses Timer->Roll ID (optional)->Restock Window (optional)
+    # 
+    # Item Format:
+    #   MATERIAL:AMOUNT
+    #   EMPTY_SLOT
+    #   MONEY:AMOUNT
+    #   MATERIAL{amount=MIN-MAX}
+    #   MATERIAL{enchants=ENCHANT(CHANCE):LEVEL}
+    #   MATERIAL{enchants=ENCHANT(WEIGHT):LEVEL}
+    #   MATERIAL{amount=MIN-MAX,enchants=ENCHANT(WEIGHT):LEVEL}
+    # 
+    # Enchant Format for Custom Trades:
+    #   ENCHANT(25%):1       = 25% chance
+    #   ENCHANT(12.5%):1     = decimal chance
+    #   ENCHANT(80):1        = weighted roll
+    #   ENCHANT(80):1-3      = weighted roll with random level
+    # 
+    # Custom Trade Examples:
+    #   EMERALD:5->EMPTY_SLOT->DIAMOND:1->100->5->0->NOVICE->0->0->0->ALL->ANY->ANY->0->600
+    #   EMERALD:10->EMPTY_SLOT->DIAMOND{amount=1-3}:1->100->5->0->NOVICE->0->0->0->ALL->ANY->ANY->0->600
+    #   EMERALD:16->EMPTY_SLOT->BOW{enchants=POWER(80):1-2,UNBREAKING(40):1,PUNCH(20):1}:1->100->5->0->NOVICE->0->0->0->ALL->ANY->ANY->0->600
+    #   EMERALD:20->EMPTY_SLOT->ENCHANTED_BOOK{enchants=POWER(80):1-2,UNBREAKING(40):1,PUNCH(20):1}:1->100->5->0->NOVICE->0->0->0->ALL->ANY->ANY->0->600
+    # 
+    # Notes:
+    #   - COST_2 can be EMPTY_SLOT.
+    #   - Weight controls how likely this custom trade is to be selected.
+    #   - Trade Level: NOVICE, APPRENTICE, JOURNEYMAN, EXPERT, MASTER.
+    #   - Biome: ALL, DESERT, JUNGLE, PLAINS, SAVANNA, SNOW, SWAMP, TAIGA.
+    #   - Weather: ANY, SUN, RAIN, THUNDER, SNOW.
+    #   - Time: ANY, DAWN, DAY, DUSK, NIGHT.
+    #   - Per-Player Max Uses set to 0 means disabled.
+    #   - Per-Player Max Uses Timer is in seconds.
+    #   - The editor may add a Roll ID to keep an existing villager's trade when you edit its items.
+    #   - Restock Window: ANY, DAY, or NIGHT. DAY and NIGHT use the trade's own Restock Cooldown.
+    #   - For normal items, % enchants roll independently and can apply multiple enchants.
+    #   - For weighted enchants, one enchant is picked from the weighted pool.
+    #   - ENCHANTED_BOOK always uses weighted mode and stores the selected enchantment.
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Fisherman:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Mason:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Librarian:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Armorer:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Weaponsmith:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Toolsmith:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Cleric:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Fletcher:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Leatherworker:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Butcher:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Cartographer:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Shepherd:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Infection-Chance: -1
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Wandering-Trader:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Custom-Trade-Selection-Mode: PERCENT
+    Custom-Trades-Per-Level:
+      NOVICE: 2
+      APPRENTICE: 2
+      JOURNEYMAN: 2
+      EXPERT: 2
+      MASTER: 2
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+
+Villager-Spawns: # This setting only affects future spawning entities. Already spawned entities are unaffected.
+  Farmer:
+    Enabled: true
+  Fisherman:
+    Enabled: true
+  Shepherd:
+    Enabled: true
+  Fletcher:
+    Enabled: true
+  Librarian:
+    Enabled: true
+  Cartographer:
+    Enabled: true
+  Cleric:
+    Enabled: true
+  Armorer:
+    Enabled: true
+  Weaponsmith:
+    Enabled: true
+  Toolsmith:
+    Enabled: true
+  Butcher:
+    Enabled: true
+  Leatherworker:
+    Enabled: true
+  Mason:
+    Enabled: true
+  Nitwit:
+    Enabled: true
+  Wandering-Trader:
+    Enabled: true
+  Unemployed:
+    Enabled: true

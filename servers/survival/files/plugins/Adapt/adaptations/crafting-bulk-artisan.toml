@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:crafting-bulk-artisan
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Shift-click a craft result to pull extra ingredients from your inventory and craft a bigger batch in one action.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.3
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Bonus crafted items available at level 1 per shift-craft.
+# Effect: Higher values allow larger batches even at low levels.
+batchCapBase = 32
+# Additional bonus crafted items granted across levels.
+# Effect: Higher values raise the maximum batch size at full level.
+batchCapFactor = 96.0
+# Skill XP granted per bonus item produced.
+# Effect: Higher values reward bulk crafting with more XP.
+xpPerBatchItem = 0.5
+# Minimum delay in milliseconds between bulk batches.
+# Effect: Higher values throttle rapid shift-clicks more aggressively.
+throttleMs = 250
+

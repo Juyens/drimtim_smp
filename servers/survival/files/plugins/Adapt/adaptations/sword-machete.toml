@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:sword-machete
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Cut through foliage with ease using a sword.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.225
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 7
+# Distance/area limit used by the sword-machete adaptation.
+radiusBase = 0.6
+# Scaling applied to the sword-machete adaptation.
+radiusFactor = 2.36
+# Cooldown between the sword-machete adaptation activations.
+cooldownTicksBase = 7.0
+# Cooldown between the sword-machete adaptation activations.
+cooldownTicksSlowest = 35.0
+# Controls Tool damage base for the sword-machete adaptation.
+toolDamageBase = 1.0
+# Scaling applied to the sword-machete adaptation.
+toolDamageInverseLevelFactor = 5.0
+

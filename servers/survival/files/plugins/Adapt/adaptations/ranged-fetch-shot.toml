@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:ranged-fetch-shot
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Shoot dropped items with projectiles to pull them straight into your inventory.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.3
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Distance/area limit used by the ranged-fetch-shot adaptation.
+radiusBase = 1.6
+# Scaling applied to the ranged-fetch-shot adaptation.
+radiusFactor = 2.4
+# XP gain tuning for the ranged-fetch-shot adaptation.
+xpPerItemFetched = 3.0
+# Maximum dropped-item candidates inspected by one projectile impact.
+# Effect: Lower values reduce dense-item scheduling; values are clamped to an absolute maximum of 32.
+maxCandidatesPerActivation = 16
+# Maximum dropped-item entities transferred by one projectile impact.
+# Effect: Lower values cap inventory and entity work in item piles; values are clamped to an absolute maximum of 16.
+maxAffectedPerActivation = 8
+# Maximum successful fetches that receive individual trail effects.
+# Effect: Lower values reduce particle and sound dispatch; values are clamped to an absolute maximum of 8.
+maxTargetFxPerActivation = 3
+

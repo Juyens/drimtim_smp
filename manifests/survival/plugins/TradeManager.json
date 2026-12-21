@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/TradeManager/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/trade-logging.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/messages.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/vanilla-override.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/global-defaults.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/currency-gain-limits.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/TradeManager/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

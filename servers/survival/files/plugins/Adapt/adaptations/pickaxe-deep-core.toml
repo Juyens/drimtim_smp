@@ -1,0 +1,37 @@
+# Adapt configuration - adaptation:pickaxe-deep-core
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Gain Haste-equivalent mining speed while mining deepslate so it digs like normal stone.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Haste-equivalent amplifier granted at level 1 while mining deepslate.
+# Effect: Higher values make deepslate mine faster at every level.
+amplifierBase = 2
+# Maximum Haste-equivalent amplifier this adaptation can grant.
+# Effect: Higher values allow stronger mining speed at high levels.
+maxAmplifier = 5
+# Duration in ticks of the mining-speed boost applied when damaging deepslate.
+# Effect: Higher values keep the effect active longer between swings.
+durationTicks = 60
+

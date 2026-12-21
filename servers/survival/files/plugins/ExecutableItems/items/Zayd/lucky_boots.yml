@@ -1,0 +1,70 @@
+name: '&#EAC95E&lBotas de la Fortuna'
+lore:
+- '&6Set Lucky'
+- '&7Protección equivalente a diamante.'
+- '&7(2 piezas) &a1% + 4 puntos por nivel de Suerte'
+- '&7(4 piezas) &a1% + 8 puntos por nivel de Suerte'
+- '&8Evasión PvE: hasta 25%. PvP: hasta 12%.'
+- '&7Combina con la Lucky Sword y los Lucky Cats.'
+material: LEATHER_BOOTS
+glow: false
+disableStack: true
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+usage: 1
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+armorColor: 13939531
+dropFeatures:
+  glowDrop: true
+  glowDropColor: RED
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes:
+  armor:
+    attribute: ARMOR
+    operation: ADD_NUMBER
+    amount: 3.0
+    slot: FEET
+    uuid: aae9673e-8da4-4a02-a2c5-69d4508abaa4
+  armor_toughness:
+    attribute: ARMOR_TOUGHNESS
+    operation: ADD_NUMBER
+    amount: 2.0
+    slot: FEET
+    uuid: 64124c0d-98ff-49db-ace8-4b267326ce23
+maxDurability: 429
+durability: 0
+isDurabilityBasedOnUsage: false
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: false

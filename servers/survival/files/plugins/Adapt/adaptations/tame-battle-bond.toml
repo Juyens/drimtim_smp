@@ -1,0 +1,45 @@
+# Adapt configuration - adaptation:tame-battle-bond
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# When one of your pets lands a kill, you and the nearby pack gain brief strength, speed, and regeneration.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Highest buff amplifier (tier) reachable at max level; level 1 grants tier 1.
+# Effect: Higher values grant stronger strength, speed, and regeneration at high levels.
+maxBuffTier = 1
+# Duration or timing used by the tame-battle-bond adaptation.
+buffTicksBase = 80.0
+# Scaling applied to the tame-battle-bond adaptation.
+buffTicksFactor = 120.0
+# Radius searched for pack members to buff on a pet kill.
+packRadius = 16.0
+# Xp granted each time Battle Bond triggers on a pet kill.
+xpPerKill = 10.0
+# Maximum pack members buffed per kill, capped internally at 24.
+# Effect: Lower values reduce entity scheduling in very large packs.
+maxPack = 12
+# Number of ticks bonded pets glow, capped internally at 60.
+# Effect: Higher values keep the Battle Bond activation marker visible longer.
+glowTicks = 30
+

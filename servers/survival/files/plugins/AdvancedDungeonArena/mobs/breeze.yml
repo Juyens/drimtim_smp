@@ -1,0 +1,35 @@
+EntityType: breeze
+DisplayName:
+  Value: Breeze
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.6299999952316284
+    PerLevel: 0.0062999999523162846
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 3.0
+    PerLevel: 0.15000000000000002
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 30.0
+    PerLevel: 1.5
+    Min: 0.0
+    Max: 1000.0

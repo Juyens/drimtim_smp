@@ -1,0 +1,64 @@
+combo-cast:
+  Skills:
+  - skill{s=combo-exec;maxcombo=5;reset=2;
+          cast-1=slash-cast;
+          cast-2=slash-vert-cast;
+          cast-3=slash-wide-cast;
+          cast-4=slash-x-cast;
+          cast-5=slash-multi-cast} @self
+
+combo-exec:
+  Skills:
+  - setvariable{var=caster.currentcombo;value="0"} ?!variableisset{var=caster.currentcombo} 
+  - setvariable{var=caster.currentcombo;value="<caster.var.currentcombo>+1"}
+  - setvariable{var=caster.maxcombo;value=<skill.maxcombo|3>} 
+
+  - aura{auraName=comboreset;d="<skill.reset|1>*20";ma=true;oe=combo-reset;bartimer=false}
+#  - setvariable{var=skill.executeskill;value="cast-<caster.var.currentcombo>";type=STRING}  
+ # - message{m="<caster.var.currentcombo> <caster.var.maxcombo>"} @Server
+
+  #skill-<caster.var.currentcombo>
+  #- vskill{s=<skill.<skill.var.executeskill>>}
+  - skill{s=combo-switch}
+  - skill{s=combo-end} 
+
+#?variableInRange{var=caster.currentcombo;value=><skill.var.maxcombo>} 
+# Combo switch case controller
+
+combo-switch:
+  Skills:
+  - switch{condition=variableequals{var=caster.currentcombo;value=<case>};cases=
+        case 1=[ - vskill{s=<skill.cast-1>} ]
+        case 2=[ - vskill{s=<skill.cast-2>} ]
+        case 3=[ - vskill{s=<skill.cast-3>} ]
+        case 4=[ - vskill{s=<skill.cast-4>} ]
+        case 5=[ - vskill{s=<skill.cast-5>} ]
+        case 6=[ - vskill{s=<skill.cast-6>} ]
+        case 7=[ - vskill{s=<skill.cast-7>} ]
+        case 8=[ - vskill{s=<skill.cast-8>} ]
+        case 9=[ - vskill{s=<skill.cast-9>} ]
+        case DEFAULT=[
+          - skill{s=combo-noskill}
+          - skill{s=combo-reset}
+          ]
+      }
+
+combo-noskill:
+  Skills:
+  - message{m="No skill set, out of bounds!"}
+
+combo-end:
+  Conditions:
+  - variableEquals{var=caster.currentcombo;value="<caster.var.maxcombo>"}
+  Skills:
+  - message{m="combo ended"} @server
+  - variableUnset{var=caster.currentcombo} @self
+  - removeaura{aura=comboreset}
+#  - skill{s=combo-exec}
+
+combo-reset:
+  Conditions:
+  - variableisset{var=caster.currentcombo} 
+  Skills:
+  - variableUnset{var=caster.currentcombo} 
+  - message{m="reset"} @server

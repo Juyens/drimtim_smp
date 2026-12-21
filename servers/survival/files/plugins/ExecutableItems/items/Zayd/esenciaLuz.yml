@@ -1,0 +1,56 @@
+name: '&#fdffd7E&#fdfeb6s&#fdfe96e&#fdfd75n&#fdfc55c&#fdfb34i&#fdfb34a &#fdfc55d&#fdfd75e
+  &#fdfe96l&#fdfeb6u&#fdffd7z'
+lore:
+- §r
+- §§x§f§d§f§f§d§7E§§x§f§d§f§f§c§fl §§x§f§d§f§f§c§7e§§x§f§d§f§e§b§fs§§x§f§d§f§e§b§6p§§x§f§d§f§e§a§ei§§x§f§d§f§e§a§6r§§x§f§d§f§e§9§ei§§x§f§d§f§e§9§6t§§x§f§d§f§d§8§eu
+  §§x§f§d§f§d§8§6d§§x§f§d§f§d§7§ee §§x§f§d§f§d§7§5m§§x§f§d§f§d§6§du§§x§f§d§f§c§6§5c§§x§f§d§f§c§5§dh§§x§f§d§f§c§5§5o§§x§f§d§f§c§4§ds
+  §§x§f§d§f§c§4§5s§§x§f§d§f§c§3§ce§§x§f§d§f§b§3§4r§§x§f§d§f§b§2§ce§§x§f§d§f§b§2§4s
+- §§x§f§d§f§f§d§7s§§x§f§d§f§f§c§fe §§x§f§d§f§f§c§7p§§x§f§d§f§e§c§0u§§x§f§d§f§e§b§8e§§x§f§d§f§e§b§0d§§x§f§d§f§e§a§8e
+  §§x§f§d§f§e§a§1s§§x§f§d§f§e§9§9e§§x§f§d§f§d§9§1n§§x§f§d§f§d§8§9t§§x§f§d§f§d§8§1i§§x§f§d§f§d§7§ar
+  §§x§f§d§f§d§7§2e§§x§f§d§f§d§6§an §§x§f§d§f§c§6§2e§§x§f§d§f§c§5§as§§x§f§d§f§c§5§3t§§x§f§d§f§c§4§be
+  §§x§f§d§f§c§4§3i§§x§f§d§f§c§3§bt§§x§f§d§f§b§3§4e§§x§f§d§f§b§2§cm§§x§f§d§f§b§2§4.
+material: TURTLE_SCUTE
+glow: true
+disableStack: false
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+usage: 0
+usageLimit: -1
+cancelEventIfNoPerm: false
+whitelistedWorlds: []
+recognitions: []
+config_5: true
+config_update: true
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: false
+  hidePotionEffects: false
+  hideUsage: false
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+enchantments: {}
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions: {}
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+attributes: {}
+itemModel: "calaverita:legacy/luz"

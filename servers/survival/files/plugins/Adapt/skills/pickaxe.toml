@@ -1,0 +1,45 @@
+# Adapt configuration - skill:pickaxe
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Controls Debris bonus for the pickaxe skill.
+debrisBonus = 210.0
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the pickaxe skill.
+skillColor = "&6"
+# XP gain tuning for the pickaxe skill.
+getXpForAttackingWithTools = true
+# XP gain tuning for the pickaxe skill.
+damageXPMultiplier = 6.0
+# Scaling applied to the pickaxe skill.
+blockValueMultiplier = 0.125
+# Maximum cap applied to the pickaxe skill.
+maxHardnessBonus = 9.0
+# Maximum cap applied to the pickaxe skill.
+maxBlastResistanceBonus = 10.0
+# Controls Coal bonus for the pickaxe skill.
+coalBonus = 18.0
+# Controls Iron bonus for the pickaxe skill.
+ironBonus = 30.0
+# Controls Redstone bonus for the pickaxe skill.
+redstoneBonus = 55.0
+# Controls Copper bonus for the pickaxe skill.
+copperBonus = 22.0
+# Controls Gold bonus for the pickaxe skill.
+goldBonus = 38.0
+# Controls Lapis bonus for the pickaxe skill.
+lapisBonus = 75.0
+# Cooldown between the pickaxe skill activations.
+cooldownDelay = 1250
+# Controls Diamond bonus for the pickaxe skill.
+diamondBonus = 175.0
+# Controls Emerald bonus for the pickaxe skill.
+emeraldBonus = 210.0
+# Controls Nether gold bonus for the pickaxe skill.
+netherGoldBonus = 105.0
+# Controls Nether quartz bonus for the pickaxe skill.
+netherQuartzBonus = 125.0
+# Scaling applied to the pickaxe skill.
+deepslateMultiplier = 1.35
+

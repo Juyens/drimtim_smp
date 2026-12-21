@@ -1,0 +1,32 @@
+Name: Support
+Description: []
+Permission_Required: false
+Icon:
+  Material: minecraft:potion
+  Lore: []
+Commands: []
+Cost:
+  vault: 2500.0
+Equipment:
+  HEAD: '{count:1,id:"minecraft:chainmail_helmet"}'
+  CHEST: '{count:1,id:"minecraft:golden_chestplate"}'
+  LEGS: '{count:1,id:"minecraft:chainmail_leggings"}'
+  FEET: '{count:1,id:"minecraft:golden_boots"}'
+Inventory:
+  '0': '{components:{"minecraft:enchantments":{"minecraft:knockback":1,"minecraft:sharpness":1}},count:1,id:"minecraft:golden_sword"}'
+  '1': '{count:64,id:"minecraft:cooked_beef"}'
+  '18': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,duration:1800,id:"minecraft:speed",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '19': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,duration:1800,id:"minecraft:speed",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '20': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,duration:1800,id:"minecraft:speed",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '21': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Haste",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16445570,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:haste",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '22': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Haste",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16445570,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:haste",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '23': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Haste",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16445570,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:haste",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '27': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Heal",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15745380,custom_effects:[{ambient:1b,amplifier:1b,duration:1,id:"minecraft:instant_health",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '28': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Heal",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15745380,custom_effects:[{ambient:1b,amplifier:1b,duration:1,id:"minecraft:instant_health",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '29': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Heal",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15745380,custom_effects:[{ambient:1b,amplifier:1b,duration:1,id:"minecraft:instant_health",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '30': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '31': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '32': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Regeneration",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:15110595,custom_effects:[{ambient:1b,amplifier:1b,duration:600,id:"minecraft:regeneration",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '33': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Fire Resistance",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16427580,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:fire_resistance",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '34': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Fire Resistance",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16427580,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:fire_resistance",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'
+  '35': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Fire Resistance",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:16427580,custom_effects:[{ambient:1b,amplifier:1b,duration:1800,id:"minecraft:fire_resistance",show_icon:1b}]}},count:8,id:"minecraft:splash_potion"}'

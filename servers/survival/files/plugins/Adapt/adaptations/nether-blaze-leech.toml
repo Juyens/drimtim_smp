@@ -1,0 +1,56 @@
+# Adapt configuration - adaptation:nether-blaze-leech
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Fire interactions can grant hunger and regeneration in short bursts.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.62
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Chance for the nether-blaze-leech adaptation to trigger.
+triggerChanceBase = 0.16
+# Chance for the nether-blaze-leech adaptation to trigger.
+triggerChanceFactor = 0.34
+# Chance for the nether-blaze-leech adaptation to trigger.
+maxTriggerChance = 0.7
+# Duration or timing used by the nether-blaze-leech adaptation.
+regenTicksBase = 28.0
+# Scaling applied to the nether-blaze-leech adaptation.
+regenTicksFactor = 42.0
+# Controls Regen amplifier base for the nether-blaze-leech adaptation.
+regenAmplifierBase = 0.0
+# Scaling applied to the nether-blaze-leech adaptation.
+regenAmplifierFactor = 1.0
+# Controls Food restore base for the nether-blaze-leech adaptation.
+foodRestoreBase = 1.0
+# Scaling applied to the nether-blaze-leech adaptation.
+foodRestoreFactor = 2.0
+# Controls Saturation restore for the nether-blaze-leech adaptation.
+saturationRestore = 0.6
+# Cooldown between the nether-blaze-leech adaptation activations.
+cooldownMillisBase = 1400.0
+# Cooldown between the nether-blaze-leech adaptation activations.
+cooldownMillisFactor = 900.0
+# XP gain tuning for the nether-blaze-leech adaptation.
+xpOnDefensiveProc = 6.0
+# XP gain tuning for the nether-blaze-leech adaptation.
+xpOnOffensiveProc = 5.0
+

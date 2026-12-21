@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:kinetics-windburst
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Heavy smashes erupt in a radial shockwave that hurls nearby enemies away.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Base shockwave radius in blocks at level 1.
+# Effect: Higher values let the burst reach more distant enemies.
+radiusBase = 2.5
+# Additional shockwave radius granted at max level.
+# Effect: Higher values extend the burst reach as levels increase.
+radiusFactor = 2.5
+# Base knockback force at level 1.
+# Effect: Higher values hurl enemies further from the smash point.
+forceBase = 0.6
+# Additional knockback force granted at max level.
+# Effect: Higher values hurl enemies further as levels increase.
+forceFactor = 0.8
+# Base fall distance in blocks required to trigger a burst at level 1.
+# Effect: Higher values demand higher drops before smashes burst.
+minFallDistanceBase = 3.0
+# Fall distance requirement change applied at max level.
+# Effect: Negative values make bursts easier to trigger as levels increase.
+minFallDistanceFactor = -1.0
+# Cooldown in milliseconds between bursts.
+# Effect: Higher values make bursts available less often.
+cooldownMs = 4000
+# XP granted per triggered burst.
+# Effect: Higher values speed up kinetics skill progression from bursts.
+xpPerBurst = 8.0
+

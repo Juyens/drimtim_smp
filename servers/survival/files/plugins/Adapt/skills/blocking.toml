@@ -1,0 +1,15 @@
+# Adapt configuration - skill:blocking
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the blocking skill.
+skillColor = "&8"
+# XP gain tuning for the blocking skill.
+xpOnBlockedAttack = 25.0
+# Cooldown between the blocking skill activations.
+cooldownDelay = 1500
+# XP gain tuning for the blocking skill.
+passiveXpForUsingShield = 0
+

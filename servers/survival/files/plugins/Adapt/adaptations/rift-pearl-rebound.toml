@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:rift-pearl-rebound
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Plain thrown pearls bounce once off the first surface toward your crosshair, and their ender pearl landing damage is reduced.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.35
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Fraction of ender pearl teleport damage removed at level 1.
+# Effect: Higher values soften pearl landings more; capped at 90 percent.
+damageReductionBase = 0.3
+# Extra pearl damage reduction fraction per adaptation level beyond the first.
+# Effect: Higher values make leveling reduce pearl damage faster.
+damageReductionPerLevel = 0.15
+# Fraction the rebounded pearl steers toward your look direction at level 1.
+# Effect: Higher values aim the bounce more at your crosshair and less like a pure reflection; capped at 90 percent.
+aimBiasBase = 0.3
+# Extra aim steering fraction per adaptation level beyond the first.
+# Effect: Higher values make leveling aim the bounce at you more precisely.
+aimBiasPerLevel = 0.15
+# Launch speed of the rebounded pearl.
+# Effect: Higher values throw the bounced pearl further and faster.
+reboundSpeed = 1.5
+# Skill XP granted each time a pearl rebounds.
+# Effect: Higher values grant more skill XP per rebound.
+xpOnRebound = 6.0
+

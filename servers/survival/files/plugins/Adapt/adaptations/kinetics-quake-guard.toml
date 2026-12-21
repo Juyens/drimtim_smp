@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:kinetics-quake-guard
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Landing a smash braces you: knockback resistance, toughness, and safe footing for a moment.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Knockback resistance granted at level 0 progression after landing a smash.
+# Effect: Higher values make low-level players harder to push around while braced.
+kbResistBase = 0.3
+# Additional knockback resistance granted at maximum level progression.
+# Effect: Higher values make max-level players harder to push around while braced.
+kbResistFactor = 0.5
+# Armor toughness granted at level 0 progression after landing a smash.
+# Effect: Higher values reduce incoming damage more for low-level players while braced.
+toughnessBase = 2.0
+# Additional armor toughness granted at maximum level progression.
+# Effect: Higher values reduce incoming damage more for max-level players while braced.
+toughnessFactor = 4.0
+# Safe fall distance in blocks granted at level 0 progression after landing a smash.
+# Effect: Higher values absorb more fall damage for low-level players while braced.
+safeFallBase = 2.0
+# Additional safe fall distance in blocks granted at maximum level progression.
+# Effect: Higher values absorb more fall damage for max-level players while braced.
+safeFallFactor = 4.0
+# Duration in ticks of the brace at level 0 progression.
+# Effect: Higher values keep the post-smash protections active longer for low-level players.
+braceTicksBase = 40.0
+# Additional brace duration in ticks at maximum level progression.
+# Effect: Higher values keep the post-smash protections active longer for max-level players.
+braceTicksFactor = 40.0
+

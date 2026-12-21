@@ -1,0 +1,35 @@
+EntityType: skeleton_horse
+DisplayName:
+  Value: Caballo esqueleto
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.20000000298023224
+    PerLevel: 0.0020000000298023225
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 15.0
+    PerLevel: 0.75
+    Min: 0.0
+    Max: 1000.0

@@ -1,0 +1,40 @@
+Ferryman:
+  Type: HUSK
+  Display: '&9Ferryman'
+  Health: 360
+  Damage: 0
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Options:
+    FollowRange: 24
+    MaxCombatDistance: 24
+    KnockbackResistance: 1
+    PreventVanillaDamage: true
+    PreventOtherDrops: true
+    PreventItemPickup: true
+    PreventTransformation: true
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    Silent: true
+    ReviveHealth: 180
+  DamageModifiers:
+  - FALL 0
+  Skills:
+  - setstance{s=ferryman_combat;sync=true} @self ~onSpawn
+  - setvariable{var=caster.ferryman_close;type=INTEGER;value=0} @self ~onSpawn
+  - setvariable{var=caster.ferryman_overheads;type=INTEGER;value=0;save=true} @self ~onSpawn
+  - skill{s=Ferryman-InitializeModel;sync=true} @self ~onSpawnOrLoad
+  - skill{s=Ferryman-CreateBar;sync=true} @self ~onSpawnOrLoad
+  - skill{s=Ferryman-ClearUppercutHover;sync=true} @self ~onLoad
+  - skill{s=Ferryman-RestoreWaiting;sync=true} @self ~onLoad
+  - skill{s=Ferryman-Decision;sync=true} @PIR{r=24;limit=1;sort=NEAREST;targetcreative=false;targetspectator=false} ~onTimer:2
+  - skill{s=Ferryman-AirCheck;sync=true} @self ~onTimer:2
+  - skill{s=Ferryman-CheckHalf;sync=true} @self ~onTimer:2
+  - skill{s=Ferryman-UpdateBar;sync=true} @self ~onTimer:5
+  - skill{s=Ferryman-RollIgnoreDamage;sync=true} @self ~onDamaged
+  - skill{s=Ferryman-IgnoreDamage;sync=true} @self ~onDamaged
+  - skill{s=Ferryman-PreventDeath;sync=true} @self ~onDeath
+  - skill{s=Ferryman-DebugOn;sync=true} @self ~onSignal:FERRYDEBUGON
+  - skill{s=Ferryman-DebugOff;sync=true} @self ~onSignal:FERRYDEBUGOFF

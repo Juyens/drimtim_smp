@@ -1,0 +1,43 @@
+Name: Archer
+Description: []
+Permission_Required: false
+Icon:
+  Material: minecraft:bow
+  Lore: []
+Commands: []
+Cost:
+  vault: 1500.0
+Attributes:
+  attack_knockback:
+    Amount: 0.2
+    Multiplier: true
+  movement_speed:
+    Amount: 0.3
+    Multiplier: true
+Equipment:
+  HEAD: '{components:{"minecraft:dyed_color":9890810},count:1,id:"minecraft:leather_helmet"}'
+  CHEST: '{components:{"minecraft:dyed_color":9890810},count:1,id:"minecraft:leather_chestplate"}'
+  LEGS: '{components:{"minecraft:dyed_color":9890810},count:1,id:"minecraft:leather_leggings"}'
+  FEET: '{components:{"minecraft:dyed_color":9890810},count:1,id:"minecraft:leather_boots"}'
+Inventory:
+  '0': '{components:{"minecraft:enchantments":{"minecraft:infinity":1,"minecraft:power":3,"minecraft:punch":1}},count:1,id:"minecraft:bow"}'
+  '1': '{components:{"minecraft:enchantments":{"minecraft:knockback":2}},count:1,id:"minecraft:stone_sword"}'
+  '2': '{count:64,id:"minecraft:cooked_beef"}'
+  '18': '{count:64,id:"minecraft:arrow"}'
+  '19': '{count:64,id:"minecraft:arrow"}'
+  '20': '{count:64,id:"minecraft:arrow"}'
+  '21': '{count:64,id:"minecraft:arrow"}'
+  '22': '{count:64,id:"minecraft:arrow"}'
+  '23': '{count:64,id:"minecraft:arrow"}'
+  '24': '{count:64,id:"minecraft:arrow"}'
+  '25': '{count:64,id:"minecraft:arrow"}'
+  '26': '{count:64,id:"minecraft:arrow"}'
+  '27': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '28': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '29': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '30': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '31': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '32': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '33': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '34': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'
+  '35': '{components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,obfuscated:0b,strikethrough:0b,text:"Potion of Swiftness",underlined:0b}],text:""},"minecraft:potion_contents":{custom_color:9890810,custom_effects:[{ambient:1b,amplifier:1b,duration:1200,id:"minecraft:speed",show_icon:1b}]}},count:1,id:"minecraft:potion"}'

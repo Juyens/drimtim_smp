@@ -1,0 +1,44 @@
+# Adapt configuration - adaptation:nether-lava-walker
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Stride over lava in the Nether at the cost of hunger.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.75
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Stride base for the nether-lava-walker adaptation.
+strideBase = 0.18
+# Scaling applied to the nether-lava-walker adaptation.
+strideFactor = 0.6
+# Controls Hunger cost base for the nether-lava-walker adaptation.
+hungerCostBase = 3.0
+# Scaling applied to the nether-lava-walker adaptation.
+hungerCostFactor = 2.0
+# Cooldown between the nether-lava-walker adaptation activations.
+cooldownMillisBase = 900.0
+# Cooldown between the nether-lava-walker adaptation activations.
+cooldownMillisFactor = 700.0
+# Duration or timing used by the nether-lava-walker adaptation.
+fireResistTicks = 80
+# XP gain tuning for the nether-lava-walker adaptation.
+xpPerStride = 3.5
+

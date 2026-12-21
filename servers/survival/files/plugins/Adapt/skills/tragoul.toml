@@ -1,0 +1,21 @@
+# Adapt configuration - skill:tragoul
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Amount of tragoul XP removed on death, clamped so XP never drops below zero.
+deathXpLoss = 250.0
+# Controls Take away skills on death for the tragoul skill.
+takeAwaySkillsOnDeath = false
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the tragoul skill.
+skillColor = "&b"
+# Controls Show particles for the tragoul skill.
+showParticles = true
+# Cooldown between the tragoul skill activations.
+cooldownDelay = 450
+# XP gain tuning for the tragoul skill.
+damageReceivedXpMultiplier = 4.8
+# XP gain tuning for the tragoul skill.
+lowHealthSurvivalXP = 28.0
+

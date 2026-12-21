@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:stealth-cutpurse
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# While Stealth reports you undetected, hits on pillagers, vindicators, and piglins can steal loot without a kill.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.4
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base chance to pick a pocket on a qualifying sneak-hit.
+# Effect: Higher values steal more often.
+stealChanceBase = 0.25
+# Extra steal chance gained across levels.
+# Effect: Higher values raise steal chance more per level.
+stealChanceFactor = 0.4
+# Maximum steal chance after scaling.
+# Effect: Caps how reliable pickpocketing becomes.
+stealChanceMax = 0.9
+# Base loot luck used when rolling stolen loot.
+# Effect: Higher values bias steals toward rarer drops.
+lootQualityBase = 0.0
+# Extra loot luck gained across levels.
+# Effect: Higher values improve stolen loot quality more per level.
+lootQualityFactor = 2.0
+# Base number of loot stacks taken per successful steal.
+# Effect: Higher values steal more items at once.
+lootStacksBase = 1.0
+# Extra loot stacks gained across levels.
+# Effect: Higher values steal more items at higher levels.
+lootStacksFactor = 2.0
+# Experience granted per successful steal.
+# Effect: Higher values level the adaptation faster.
+xpOnSteal = 15.0
+

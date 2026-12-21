@@ -1,0 +1,1406 @@
+Ferryman-InitializeModel:
+  Skills:
+  - log{m="[Ferryman debug] InitializeModel uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setrotation{y=0;p=0;sync=true} @self
+  - model{m=ferryman;sync=true} @self
+  - bodyrotation{maxbody=0;stable=0;rdelay=0;rduration=1;delay=1;sync=true} @self
+  - defaultstate{m=ferryman;t=walk;s=walk;li=1;lo=2;delay=1;sync=true} @self
+  - defaultstate{m=ferryman;t=idle;s=idle;li=1;lo=1;delay=1;sync=true} @self
+
+Ferryman-FaceSafely:
+  Skills:
+  - log{m="[Ferryman debug] FaceSafely uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-MeasureFacing}
+  - skill{s=Ferryman-ApplyFacing}
+  - skill{s=Ferryman-TraceSkippedFacing} @self ?variableisset{var=global.ferryman_debug}
+
+Ferryman-MeasureFacing:
+  Skills:
+  - log{m="[Ferryman debug] MeasureFacing uuid=<caster.uuid> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  # No hay angulo horizontal cuando el destino coincide con el eje vertical del jefe.
+  - variableUnset{var=caster.ferryman_face_distance_sq} @self
+  - setvariable{var=caster.ferryman_face_distance_sq;type=DOUBLE;value="((<target.l.x>)-(<caster.l.x>))^2+((<target.l.z>)-(<caster.l.z>))^2"}
+
+Ferryman-TrackStrike:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to4.0} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] TrackStrike uuid=<caster.uuid> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-MeasureFacing}
+  - skill{s=Ferryman-ApplyStrikeTurn}
+
+Ferryman-ApplyStrikeTurn:
+  Conditions:
+  - variableinrange{var=caster.ferryman_face_distance_sq;value=0.04to1000000} true
+  Skills:
+  - log{m="[Ferryman debug] ApplyStrikeTurn uuid=<caster.uuid> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - rotatetowards{pitch=false;maxyaw=30;sync=true}
+  - setpitch{p=0;sync=true} @self
+
+Ferryman-ApplyFacing:
+  Conditions:
+  - variableinrange{var=caster.ferryman_face_distance_sq;value=0.04to1000000} true
+  Skills:
+  - log{m="[Ferryman debug] ApplyFacing uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - rotatetowards{pitch=false;maxyaw=180;sync=true}
+  - setpitch{p=0;sync=true} @self
+  - log{m="[Ferryman debug] facing applied uuid=<caster.uuid> horizontalSq=<caster.var.ferryman_face_distance_sq> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+
+Ferryman-TraceSkippedFacing:
+  Conditions:
+  - variableinrange{var=caster.ferryman_face_distance_sq;value=0.04to1000000} false
+  Skills:
+  - log{m="[Ferryman debug] TraceSkippedFacing uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - log{m="[Ferryman debug] facing skipped uuid=<caster.uuid> horizontalSq=<caster.var.ferryman_face_distance_sq> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self
+
+Ferryman-DebugOn:
+  Skills:
+  - log{m="[Ferryman debug] DebugOn uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=global.ferryman_debug;type=BOOLEAN;value=true;duration=400} @self
+  - log{m="[Ferryman debug] enabled for 400 ticks by signal on <caster.uuid>"} @self
+
+Ferryman-DebugOff:
+  Skills:
+  - log{m="[Ferryman debug] DebugOff uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=global.ferryman_debug} @self
+  - log{m="[Ferryman debug] disabled by signal on <caster.uuid>"} @self
+
+Ferryman-CreateBar:
+  Skills:
+  - log{m="[Ferryman debug] CreateBar uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - barCreate{name=FerrymanBar;display="&9Ferryman";value=1;color=BLUE;style=SEGMENTED_10} @self
+
+Ferryman-UpdateBar:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] UpdateBar uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - barSet{name=FerrymanBar;display="&9Ferryman &7- &f<caster.hp{round=0}>";value="<caster.hp>/<caster.mhp>";color=BLUE;style=SEGMENTED_10} @self
+
+Ferryman-Decision:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - isPlayer true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] Decision uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-ReadPlayer}
+  - skill{s=Ferryman-SavePlayerSample}
+  - skill{s=Ferryman-ObserveClose}
+  - skill{s=Ferryman-ObserveFar}
+  - skill{s=Ferryman-Think}
+
+Ferryman-SavePlayerSample:
+  Skills:
+  - log{m="[Ferryman debug] SavePlayerSample uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=target.ferryman_sample_x;type=FLOAT;value="<target.l.x>";duration=8}
+  - setvariable{var=target.ferryman_sample_y;type=FLOAT;value="<target.l.y>";duration=8}
+  - setvariable{var=target.ferryman_sample_z;type=FLOAT;value="<target.l.z>";duration=8}
+
+Ferryman-ReadPlayer:
+  TargetConditions:
+  - variableisset{var=target.ferryman_sample_x} true
+  Skills:
+  - log{m="[Ferryman debug] ReadPlayer uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  # Las diferencias se miden cada dos ticks, incluso durante otros ataques.
+  - setvariable{var=caster.ferryman_dx;type=FLOAT;value="(<target.l.x>)-(<caster.l.x>)"}
+  - setvariable{var=caster.ferryman_dz;type=FLOAT;value="(<target.l.z>)-(<caster.l.z>)"}
+  - setvariable{var=caster.ferryman_range;type=FLOAT;value="sqrt((<caster.var.ferryman_dx>)^2+(<caster.var.ferryman_dz>)^2+0.01)"}
+  - setvariable{var=caster.ferryman_vx;type=FLOAT;value="(<target.l.x>)-(<target.var.ferryman_sample_x>)"}
+  - setvariable{var=caster.ferryman_vy;type=FLOAT;value="(<target.l.y>)-(<target.var.ferryman_sample_y>)"}
+  - setvariable{var=caster.ferryman_vz;type=FLOAT;value="(<target.l.z>)-(<target.var.ferryman_sample_z>)"}
+  - setvariable{var=caster.ferryman_motion;type=FLOAT;value="(<caster.var.ferryman_vx>)^2+(<caster.var.ferryman_vz>)^2"}
+  # El signo mide la retirada o la aproximacion del jugador, sin sumar el movimiento del jefe.
+  - setvariable{var=caster.ferryman_radial;type=FLOAT;value="((<caster.var.ferryman_dx>)*(<caster.var.ferryman_vx>)+(<caster.var.ferryman_dz>)*(<caster.var.ferryman_vz>))/(<caster.var.ferryman_range>)";duration=6}
+
+Ferryman-ObserveClose:
+  Conditions:
+  - variableinrange{var=caster.ferryman_close;value=>5} false
+  TargetConditions:
+  - distance{d=0to4.3} true
+  Skills:
+  - log{m="[Ferryman debug] ObserveClose uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableadd{var=caster.ferryman_close;amount=1} @self
+
+Ferryman-ObserveFar:
+  TargetConditions:
+  - distance{d=>4.3} true
+  Skills:
+  - log{m="[Ferryman debug] ObserveFar uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_close;type=INTEGER;value=0}
+
+Ferryman-Think:
+  Conditions:
+  - offgcd true
+  - onGround true
+  Skills:
+  - log{m="[Ferryman debug] Think uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-ReadCharge}
+  - skill{s=Ferryman-ReadCritical}
+  - skill{s=Ferryman-MakeSpaceRoll}
+  - skill{s=Ferryman-CloseAttack}
+  - skill{s=Ferryman-Intercept}
+  - skill{s=Ferryman-PickAttack}
+  - skill{s=Ferryman-MakeSpaceWalk}
+  - skill{s=Ferryman-Advance}
+  - skill{s=Ferryman-MidFootwork}
+
+Ferryman-CloseAttack:
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0to4.1} true
+  Skills:
+  - log{m="[Ferryman debug] CloseAttack uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Feint} 0.48
+  - skill{s=Ferryman-Overhead} 0.66
+  - skill{s=Ferryman-KickCombo} 0.65
+  - skill{s=Ferryman-Uppercut} 0.55
+  - skill{s=Ferryman-Leap} 0.23
+  - skill{s=Ferryman-Uppercut}
+
+Ferryman-PickAttack:
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=4.6to14} true
+  Skills:
+  - log{m="[Ferryman debug] PickAttack uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Stinger} 0.70
+  - skill{s=Ferryman-OarCombo} 0.78
+  - skill{s=Ferryman-Tornado} 0.65
+  - skill{s=Ferryman-Punch} 0.58
+  - skill{s=Ferryman-HighKick}
+
+Ferryman-ReadCharge:
+  Conditions:
+  - offgcd true
+  - variableinrange{var=caster.ferryman_radial;value=-1.15to-0.34} true
+  - variableinrange{var=caster.ferryman_motion;value=0to1.45} true
+  TargetConditions:
+  - distance{d=1to5.3} true
+  Skills:
+  - log{m="[Ferryman debug] ReadCharge uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Evade}
+
+Ferryman-ReadCritical:
+  Conditions:
+  - offgcd true
+  - variableinrange{var=caster.ferryman_radial;value=-1.15to0.12} true
+  - variableinrange{var=caster.ferryman_vy;value=-0.92to-0.09} true
+  TargetConditions:
+  - distance{d=0to4.25} true
+  - onGround false
+  Skills:
+  - log{m="[Ferryman debug] ReadCritical uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Evade}
+
+Ferryman-Evade:
+  Cooldown: 3.6
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] Evade uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=-10.5;lockpitch=true}
+  - skill{s=Ferryman-LongBackstep} @self
+  - skill{s=Ferryman-PickCrossRoll}
+
+Ferryman-ScanLane:
+  Skills:
+  - log{m="[Ferryman debug] ScanLane uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FlagBlocked} @Line{r=0.35;yo=0.12}
+  - skill{s=Ferryman-FlagBlocked} @Line{r=0.35;yo=1.15}
+
+Ferryman-FlagBlocked:
+  TargetConditions:
+  - blocktype{type=AIR,CAVE_AIR,VOID_AIR} false
+  Skills:
+  - log{m="[Ferryman debug] FlagBlocked uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_blocked;type=BOOLEAN;value=true;duration=3} @self
+
+Ferryman-LongBackstep:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] LongBackstep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=21}
+  - state{s=backstep;li=1;lo=2;sp=0.85} @self
+  - skill{s=Ferryman-BackstepPulse;repeat=16;repeatInterval=1} @self
+  - delay 17
+  - skill{s=Ferryman-EndBackstep} @self
+
+Ferryman-BackstepPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] BackstepPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=-0.625} @self
+
+Ferryman-EndBackstep:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] EndBackstep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;x=0;z=0} @self
+  - state{s=backstep;r=true;lo=2} @self
+
+Ferryman-PickCrossRoll:
+  Conditions:
+  - offgcd true
+  - variableisset{var=caster.ferryman_blocked} true
+  Skills:
+  - log{m="[Ferryman debug] PickCrossRoll uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-CrossLeft}
+  - skill{s=Ferryman-CrossRight}
+
+Ferryman-CrossLeft:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] CrossLeft uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_side;type=INTEGER;value=1} @self
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=51} @self
+  - skill{s=Ferryman-CrossRoute}
+
+Ferryman-CrossRight:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] CrossRight uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_side;type=INTEGER;value=-1} @self
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=-51} @self
+  - skill{s=Ferryman-CrossRoute}
+
+Ferryman-CrossRoute:
+  Skills:
+  - log{m="[Ferryman debug] CrossRoute uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=2.7;lockpitch=true}
+  - skill{s=Ferryman-CrossRoll}
+
+Ferryman-CrossRoll:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] CrossRoll uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=25}
+  - skill{s=Ferryman-RollStart} @self
+  # Punto al otro lado de la posicion del jugador, con margen lateral para bordearlo.
+  - setvariable{var=caster.ferryman_cross_x;type=FLOAT;value="(<target.l.x>)+((<caster.var.ferryman_dx>)*2.4-(<caster.var.ferryman_dz>)*(<caster.var.ferryman_side>)*1.45)/(<caster.var.ferryman_range>)"}
+  - setvariable{var=caster.ferryman_cross_z;type=FLOAT;value="(<target.l.z>)+((<caster.var.ferryman_dz>)*2.4+(<caster.var.ferryman_dx>)*(<caster.var.ferryman_side>)*1.45)/(<caster.var.ferryman_range>)"}
+  - variableUnset{var=caster.ferryman_cross_point} @self
+  - setvariable{var=caster.ferryman_cross_point;type=LOCATION;value="<caster.l.w>,<caster.var.ferryman_cross_x>,<caster.l.y>,<caster.var.ferryman_cross_z>"}
+  - delay 1
+  - skill{s=Ferryman-CrossEntryPulse;repeat=5;repeatInterval=1} @self
+  - delay 6
+  - skill{s=Ferryman-CrossFinish} @VariableLocation{var=caster.ferryman_cross_point}
+  - delay 15
+  - skill{s=Ferryman-EndRoll} @self
+
+Ferryman-CrossEntryPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] CrossEntryPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=0.44} @self
+
+Ferryman-CrossFinish:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] CrossFinish uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - skill{s=Ferryman-CrossExitPulse;repeat=14;repeatInterval=1}
+
+Ferryman-CrossExitPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] CrossExitPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopAtGoal}
+  - skill{s=Ferryman-RollStep}
+
+Ferryman-RollStep:
+  TargetConditions:
+  - distance{d=>0.48} true
+  Skills:
+  - log{m="[Ferryman debug] RollStep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=0.55} @self
+
+Ferryman-EndRoll:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] EndRoll uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;x=0;z=0} @self
+  - state{s=dodge_roll;r=true;lo=2} @self
+  - variableUnset{var=caster.ferryman_rolling} @self
+
+Ferryman-Brace:
+  Skills:
+  - log{m="[Ferryman debug] Brace uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - velocity{m=set;x=0;y=0;z=0} @self
+
+Ferryman-StopHorizontal:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] StopHorizontal uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;x=0;z=0} @self
+
+
+Ferryman-MakeSpaceRoll:
+  Cooldown: 4.8
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0.4to3.7} true
+  Skills:
+  - log{m="[Ferryman debug] MakeSpaceRoll uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-SpaceRollLeft} 0.5
+  - skill{s=Ferryman-SpaceRollRight}
+  - skill{s=Ferryman-SpaceRollLeft}
+
+Ferryman-SpaceRollLeft:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] SpaceRollLeft uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=145} @self
+  - skill{s=Ferryman-SpaceRollCheck} @self
+
+Ferryman-SpaceRollRight:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] SpaceRollRight uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=-145} @self
+  - skill{s=Ferryman-SpaceRollCheck} @self
+
+Ferryman-SpaceRollCheck:
+  Skills:
+  - log{m="[Ferryman debug] SpaceRollCheck uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=6.8;lockpitch=true}
+  - skill{s=Ferryman-SpaceRollRun} @self
+
+Ferryman-SpaceRollRun:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] SpaceRollRun uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=21}
+  - skill{s=Ferryman-RollStart} @self
+  - skill{s=Ferryman-SpaceRollPulse;repeat=12;repeatInterval=1} @self
+  - delay 13
+  - skill{s=Ferryman-StopHorizontal} @self
+  - delay 6
+  - skill{s=Ferryman-EndRoll} @self
+
+Ferryman-SpaceRollPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] SpaceRollPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=0.54} @self
+
+Ferryman-RollStart:
+  Skills:
+  - log{m="[Ferryman debug] RollStart uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_rolling;type=BOOLEAN;value=true;duration=24} @self
+  - state{s=dodge_roll;li=1;lo=2;sp=0.75} @self
+
+Ferryman-RollIgnoreDamage:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_rolling} true
+  Skills:
+  - log{m="[Ferryman debug] RollIgnoreDamage uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - cancelevent{sync=true}
+
+Ferryman-MakeSpaceWalk:
+  Cooldown: 2.6
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0.35to4.6} true
+  Skills:
+  - log{m="[Ferryman debug] MakeSpaceWalk uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=155} @self
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=4.8;lockpitch=true}
+  - skill{s=Ferryman-AdvanceIfClear} @self
+
+Ferryman-MidFootwork:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] MidFootwork uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StrafeLeft} 0.5
+  - skill{s=Ferryman-StrafeRight}
+  - skill{s=Ferryman-StrafeLeft}
+
+Ferryman-StrafeLeft:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] StrafeLeft uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setvariable{var=caster.ferryman_left_flank;type=BOOLEAN;value=true} @self
+  - setrotation{relative=true;y=73} @self
+  - skill{s=Ferryman-StrafeCheck}
+
+Ferryman-StrafeRight:
+  Conditions:
+  - offgcd true
+  Skills:
+  - log{m="[Ferryman debug] StrafeRight uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - variableUnset{var=caster.ferryman_left_flank} @self
+  - setrotation{relative=true;y=-73} @self
+  - skill{s=Ferryman-StrafeCheck}
+
+Ferryman-StrafeCheck:
+  Skills:
+  - log{m="[Ferryman debug] StrafeCheck uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=3.35;lockpitch=true}
+  - skill{s=Ferryman-Strafe}
+
+Ferryman-Strafe:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] Strafe uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FlankRun} @self
+  - delay 14
+  - skill{s=Ferryman-DoubleStrafe} 0.38
+
+Ferryman-DoubleStrafe:
+  Cooldown: 2.8
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to5.2} true
+  Skills:
+  - log{m="[Ferryman debug] DoubleStrafe uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - skill{s=Ferryman-SecondLeft} @self
+  - skill{s=Ferryman-SecondRight} @self
+
+Ferryman-SecondLeft:
+  Conditions:
+  - variableisset{var=caster.ferryman_left_flank} false
+  Skills:
+  - log{m="[Ferryman debug] SecondLeft uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setrotation{relative=true;y=49} @self
+  - skill{s=Ferryman-SecondCheck} @self
+
+Ferryman-SecondRight:
+  Conditions:
+  - variableisset{var=caster.ferryman_left_flank} true
+  Skills:
+  - log{m="[Ferryman debug] SecondRight uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setrotation{relative=true;y=-49} @self
+  - skill{s=Ferryman-SecondCheck} @self
+
+Ferryman-SecondCheck:
+  Skills:
+  - log{m="[Ferryman debug] SecondCheck uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=3.35;lockpitch=true}
+  - skill{s=Ferryman-FlankRun} @self
+
+Ferryman-FlankRun:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] FlankRun uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=16}
+  - setvarloc{var=caster.ferryman_walk_goal;v=@Forward{f=3.35;lockpitch=true}} @self
+  - skill{s=Ferryman-WalkStart} @self
+  - skill{s=Ferryman-WalkPulse;repeat=12;repeatInterval=1} @VariableLocation{var=caster.ferryman_walk_goal}
+  - delay 13
+  - skill{s=Ferryman-WalkEnd} @self
+
+Ferryman-WalkStart:
+  Skills:
+  - log{m="[Ferryman debug] WalkStart uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - state{m=ferryman;s=walk;li=2;lo=2;sp=0.88;sync=true} @self
+
+Ferryman-WalkEnd:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] WalkEnd uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopHorizontal} @self
+  - state{m=ferryman;s=walk;r=true;lo=2;sync=true} @self
+
+Ferryman-WalkPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] WalkPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopAtGoal}
+  - skill{s=Ferryman-WalkStep}
+
+Ferryman-StopAtGoal:
+  TargetConditions:
+  - distance{d=0to0.48} true
+  Skills:
+  - log{m="[Ferryman debug] StopAtGoal uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopHorizontal} @self
+
+Ferryman-WalkStep:
+  TargetConditions:
+  - distance{d=>0.48} true
+  Skills:
+  - log{m="[Ferryman debug] WalkStep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=0.28} @self
+
+Ferryman-Advance:
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=>11.0} true
+  Skills:
+  - log{m="[Ferryman debug] Advance uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=18} @self
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=4.8;lockpitch=true}
+  - skill{s=Ferryman-AdvanceIfClear} @self
+
+Ferryman-AdvanceIfClear:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] AdvanceIfClear uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=20}
+  - setvarloc{var=caster.ferryman_walk_goal;v=@Forward{f=4.8;lockpitch=true}} @self
+  - skill{s=Ferryman-WalkStart} @self
+  - skill{s=Ferryman-WalkPulse;repeat=17;repeatInterval=1} @VariableLocation{var=caster.ferryman_walk_goal}
+  - delay 18
+  - skill{s=Ferryman-WalkEnd} @self
+
+Ferryman-Intercept:
+  Cooldown: 2.4
+  Conditions:
+  - offgcd true
+  - variableinrange{var=caster.ferryman_radial;value=0.20to1.10} true
+  - variableinrange{var=caster.ferryman_motion;value=0to1.45} true
+  TargetConditions:
+  - distance{d=3.65to17} true
+  Skills:
+  - log{m="[Ferryman debug] Intercept uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-PredictPoint}
+  - skill{s=Ferryman-FaceSafely} @VariableLocation{var=caster.ferryman_aim_point}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-ScanLane} @Forward{f=7.4;lockpitch=true}
+  - skill{s=Ferryman-InterceptRun}
+
+Ferryman-PredictPoint:
+  Skills:
+  - log{m="[Ferryman debug] PredictPoint uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_aim_point} @self
+  # Cuatro muestras de dos ticks. El limite evita apuntar lejos tras un teletransporte.
+  - setvariable{var=caster.ferryman_aim_x;type=FLOAT;value="(<target.l.x>)+max(-3.2,min(3.2,(<caster.var.ferryman_vx>)*4))"}
+  - setvariable{var=caster.ferryman_aim_z;type=FLOAT;value="(<target.l.z>)+max(-3.2,min(3.2,(<caster.var.ferryman_vz>)*4))"}
+  - setvariable{var=caster.ferryman_aim_point;type=LOCATION;value="<caster.l.w>,<caster.var.ferryman_aim_x>,<caster.l.y>,<caster.var.ferryman_aim_z>"}
+
+Ferryman-InterceptRun:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] InterceptRun uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=23}
+  - setvarloc{var=caster.ferryman_walk_goal;v=@Forward{f=7.4;lockpitch=true}} @self
+  - skill{s=Ferryman-WalkStart} @self
+  - skill{s=Ferryman-InterceptPulse;repeat=20;repeatInterval=1} @VariableLocation{var=caster.ferryman_walk_goal}
+  - delay 21
+  - skill{s=Ferryman-WalkEnd} @self
+  - skill{s=Ferryman-InterceptStrike}
+
+Ferryman-InterceptPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] InterceptPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopAtGoal}
+  - skill{s=Ferryman-InterceptStep}
+
+Ferryman-InterceptStep:
+  TargetConditions:
+  - distance{d=>0.48} true
+  Skills:
+  - log{m="[Ferryman debug] InterceptStep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-LongTrail} @self
+  - velocity{m=set;r=true;x=0;y=0;z=0.36} @self
+
+Ferryman-InterceptStrike:
+  Cooldown: 2.4
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=4.6to10.5} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] InterceptStrike uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-PredictPoint}
+  - skill{s=Ferryman-FaceSafely} @VariableLocation{var=caster.ferryman_aim_point}
+  - randomskill{s=Ferryman-PunchApproach,Ferryman-HighKickApproach}
+
+Ferryman-Stinger:
+  Cooldown: 5.5
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=8to13} true
+  Skills:
+  - log{m="[Ferryman debug] Stinger uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=23}
+  - skill{s=Ferryman-Brace}
+  - state{s=stinger;li=0;lo=1} @self
+  - sound{s=block.chain.hit;p=1.1;v=0.9} @self
+  - delay 8
+  - skill{s=Ferryman-StingerDash}
+
+Ferryman-StingerDash:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] StingerDash uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setvariable{var=caster.ferryman_stinger_target;type=STRING;value="<target.name>"}
+  - variableUnset{var=caster.ferryman_stinger_hit} @self
+  - state{s=stinger2;li=0;lo=1} @self
+  - sound{s=entity.player.attack.strong;p=0.95;v=0.85} @self
+  # Ocho impulsos cortos. Cada tramo comprueba el contacto antes de avanzar.
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerPulse} @self
+  - delay 1
+  - skill{s=Ferryman-StingerEnd} @self
+
+Ferryman-StingerEnd:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] StingerEnd uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - state{s=stinger2;r=true;lo=1} @self
+  - skill{s=Ferryman-LongTrail} @self
+  - skill{s=Ferryman-StingerContact} @PlayerByName{name=<caster.var.ferryman_stinger_target>}
+  - velocity{m=set;x=0;y=0;z=0} @self
+
+Ferryman-StingerPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] StingerPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-LongTrail} @self
+  - skill{s=Ferryman-StingerContact} @PlayerByName{name=<caster.var.ferryman_stinger_target>}
+  - velocity{m=set;r=true;x=0;y=0;z=1.25} @self
+
+Ferryman-StingerContact:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_stinger_hit} false
+  TargetConditions:
+  - distance{d=0to1.55} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] StingerContact uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_stinger_hit;type=BOOLEAN;value=true} @self
+  - damage{a=13}
+
+Ferryman-Overhead:
+  Cooldown: 5
+  Conditions:
+  - offgcd true
+  - variableinrange{var=caster.ferryman_close;value=>4} true
+  TargetConditions:
+  - distance{d=0to4.2} true
+  Skills:
+  - log{m="[Ferryman debug] Overhead uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=38}
+  - skill{s=Ferryman-Brace}
+  - state{s=attack_down;li=0;lo=2} @self
+  - variableadd{var=caster.ferryman_overheads;amount=1;save=true} @self
+  - sound{s=block.chain.place;p=0.7;v=0.8} @self
+  - delay 22
+  - skill{s=Ferryman-OverheadImpact}
+
+Ferryman-OverheadImpact:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] OverheadImpact uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - particles{p=explosion;a=2;hs=0.35;vs=0.06} @SelfLocation
+  - particlering{p=cloud;r=5.8;points=40;a=1;hs=0.04;vs=0.04;s=0.04} @SelfLocation{yo=0.15}
+  - particlering{p=cloud;r=5.8;points=40;a=1;hs=0.04;vs=0.04;s=0.035} @SelfLocation{yo=0.68}
+  - particlering{p=crit;r=5.8;points=40;a=1;hs=0.04;vs=0.04;s=0.03} @SelfLocation{yo=1.21}
+  - particlering{p=cloud;r=5.8;points=40;a=1;hs=0.04;vs=0.04;s=0.035} @SelfLocation{yo=1.74}
+  - sound{s=entity.generic.explode;p=0.85;v=1.0} @self
+  - skill{s=Ferryman-OverheadHit}
+
+Ferryman-OverheadHit:
+  TargetConditions:
+  - distance{d=0to5.8} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] OverheadHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - damage{a=17}
+
+Ferryman-Feint:
+  Cooldown: 11
+  Conditions:
+  - offgcd true
+  - variableinrange{var=caster.ferryman_overheads;value=>1} true
+  - variableinrange{var=caster.ferryman_close;value=2to4} true
+  TargetConditions:
+  - distance{d=1to4.3} true
+  Skills:
+  - log{m="[Ferryman debug] Feint uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=33}
+  - skill{s=Ferryman-Brace}
+  - state{s=attack_down_bait;li=0;lo=2} @self
+  - sound{s=block.chain.place;p=0.7;v=0.8} @self
+  - delay 19
+  - skill{s=Ferryman-FeintBack}
+
+Ferryman-FeintBack:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] FeintBack uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - skill{s=Ferryman-FeintPush;repeat=2;repeatInterval=1} @self
+  - delay 5
+  - skill{s=Ferryman-StopHorizontal} @self
+
+Ferryman-FeintPush:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] FeintPush uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=-0.80} @self
+
+Ferryman-LongTrail:
+  Skills:
+  - log{m="[Ferryman debug] LongTrail uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - particles{p=end_rod;a=6;hs=0.26;vs=0.15;s=0.005;y=0.7} @SelfLocation
+  - particles{p=end_rod;a=3;hs=0.11;vs=0.08;s=0.005;y=0.7} @Forward{f=-0.55;lockpitch=true}
+
+Ferryman-OarCombo:
+  Cooldown: 7
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=6.5to13} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] OarCombo uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=23}
+  - skill{s=Ferryman-Brace}
+  - state{m=ferryman;s=oar_combo_dash;li=1;lo=2;sync=true} @self
+  - sound{s=block.wood.break;v=0.55;p=0.65} @self
+  - delay 8
+  - skill{s=Ferryman-OarDash}
+  - delay 12
+  - skill{s=Ferryman-OarFollowup}
+
+Ferryman-OarDash:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] OarDash uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setvariable{var=caster.ferryman_oar_target;type=STRING;value="<target.name>"}
+  - variableUnset{var=caster.ferryman_oar_hit} @self
+  - sound{s=entity.player.attack.sweep;p=0.75;v=0.9} @self
+  - skill{s=Ferryman-OarDashPulse;repeat=9;repeatInterval=1} @self
+  - delay 10
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-OarDashContact} @PlayerByName{name=<caster.var.ferryman_oar_target>}
+
+Ferryman-OarDashPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] OarDashPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-LongTrail} @self
+  - skill{s=Ferryman-OarDashContact} @PlayerByName{name=<caster.var.ferryman_oar_target>}
+  - velocity{m=set;r=true;x=0;y=0;z=1.12} @self
+
+Ferryman-OarDashContact:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_oar_hit} false
+  TargetConditions:
+  - distance{d=0to2.25} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] OarDashContact uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_oar_hit;type=BOOLEAN;value=true} @self
+  - damage{a=9}
+
+Ferryman-OarFollowup:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to7.2} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] OarFollowup uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=22}
+  - skill{s=Ferryman-Brace}
+  - state{m=ferryman;s=oar_combo_followup;li=2;lo=2;sync=true} @self
+  - setrotation{relative=true;y=-38} @self
+  - skill{s=Ferryman-OarReposition;repeat=2;repeatInterval=1} @self
+  - delay 3
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-FaceSafely}
+  - skill{s=Ferryman-ApproachPulse;repeat=5;repeatInterval=1}
+  - delay 6
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-OarFinish}
+
+Ferryman-OarReposition:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] OarReposition uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;r=true;x=0;y=0;z=0.42} @self
+
+Ferryman-OarFinish:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.6} true
+  - fieldofview{angle=125} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] OarFinish uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - sound{s=entity.player.attack.strong;p=0.72;v=0.95} @self
+  - particles{p=sweep_attack;a=1;y=1} @SelfLocation
+  - damage{a=8;ii=true}
+
+Ferryman-Uppercut:
+  Cooldown: 4.2
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0to3.1} true
+  Skills:
+  - log{m="[Ferryman debug] Uppercut uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=38}
+  - skill{s=Ferryman-Brace}
+  - state{s=uppercut;li=1;lo=7;sp=0.95} @self
+  - delay 6
+  - skill{s=Ferryman-UppercutRise}
+
+Ferryman-UppercutRise:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] UppercutRise uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - velocity{m=set;x=0;y=0.42;z=0} @self
+  - particles{p=cloud;a=6;hs=0.06;vs=0.44;s=0.02;y=1.1} @SelfLocation
+  - skill{s=Ferryman-UppercutTrail;repeat=4;repeatInterval=1} @self
+  - skill{s=Ferryman-UppercutHit}
+  - delay 6
+  - skill{s=Ferryman-UppercutHover} @self
+
+Ferryman-UppercutHover:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - onGround false
+  - variableisset{var=caster.ferryman_falling} false
+  Skills:
+  - log{m="[Ferryman debug] UppercutHover uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_uppercut_hover;type=BOOLEAN;value=true} @self
+  - setgravity{g=false;sync=true} @self
+  - velocity{m=set;x=0;y=0;z=0;sync=true} @self
+  - delay 8
+  - skill{s=Ferryman-UppercutDrop} @self
+
+Ferryman-UppercutDrop:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_uppercut_hover} true
+  Skills:
+  - log{m="[Ferryman debug] UppercutDrop uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=1.95}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=2.7}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=3.45}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=4.2}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=4.95}
+  - skill{s=Ferryman-LiftFull} @self
+  - skill{s=Ferryman-LiftLow} @self
+  - skill{s=Ferryman-ClearUppercutHover} @self
+  - skill{s=Ferryman-SpinFall} @self
+
+Ferryman-LiftFull:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] LiftFull uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - teleportin{vector=0,3,0;sync=true} @self
+
+Ferryman-LiftLow:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} true
+  Skills:
+  - log{m="[Ferryman debug] LiftLow uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - variableUnset{var=caster.ferryman_blocked} @self
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=1.95}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=2.6}
+  - skill{s=Ferryman-FlagBlocked} @SelfLocation{yo=3.2}
+  - skill{s=Ferryman-LiftShortIfClear} @self
+
+Ferryman-LiftShortIfClear:
+  Conditions:
+  - variableisset{var=caster.ferryman_blocked} false
+  Skills:
+  - log{m="[Ferryman debug] LiftShortIfClear uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - teleportin{vector=0,1.25,0;sync=true} @self
+
+Ferryman-ClearUppercutHover:
+  Skills:
+  - log{m="[Ferryman debug] ClearUppercutHover uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setgravity{g=true;sync=true} @self
+  - variableUnset{var=caster.ferryman_uppercut_hover} @self
+
+Ferryman-UppercutTrail:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] UppercutTrail uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - particles{p=crit;a=7;hs=0.13;vs=0.22;s=0.07;y=0.6} @SelfLocation
+
+Ferryman-UppercutHit:
+  TargetConditions:
+  - distance{d=0to3.25} true
+  - fieldofview{angle=100} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] UppercutHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - sound{s=entity.player.attack.knockback;p=1.2;v=0.85} @self
+  - damage{a=9}
+
+Ferryman-Punch:
+  Cooldown: 5.5
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=5.1to10.6} true
+  Skills:
+  - log{m="[Ferryman debug] Punch uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-PunchApproach}
+
+Ferryman-PunchApproach:
+  Skills:
+  - log{m="[Ferryman debug] PunchApproach uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-MidrangeApproach}
+  - delay 14
+  - skill{s=Ferryman-PunchCommit}
+
+Ferryman-PunchCommit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.5} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] PunchCommit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=19}
+  - skill{s=Ferryman-Brace}
+  - state{s=attack_lunge_punch;li=1;lo=2} @self
+  - delay 4
+  - skill{s=Ferryman-TrackStrike}
+  - delay 2
+  - skill{s=Ferryman-PunchHit}
+
+Ferryman-HighKick:
+  Cooldown: 6
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=4.6to10.6} true
+  Skills:
+  - log{m="[Ferryman debug] HighKick uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-HighKickApproach}
+
+Ferryman-HighKickApproach:
+  Skills:
+  - log{m="[Ferryman debug] HighKickApproach uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-MidrangeApproach}
+  - delay 14
+  - skill{s=Ferryman-HighKickCommit}
+
+Ferryman-HighKickCommit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.3} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] HighKickCommit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=21}
+  - skill{s=Ferryman-Brace}
+  - state{s=attack_high_kick;li=1;lo=2} @self
+  - delay 5
+  - skill{s=Ferryman-TrackStrike}
+  - delay 2
+  - skill{s=Ferryman-KickHit}
+
+Ferryman-MidrangeApproach:
+  Skills:
+  - log{m="[Ferryman debug] MidrangeApproach uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=16}
+  - skill{s=Ferryman-Brace}
+  - skill{s=Ferryman-WalkStart} @self
+  - skill{s=Ferryman-ApproachPulse;repeat=12;repeatInterval=1}
+  - delay 13
+  - skill{s=Ferryman-WalkEnd} @self
+
+Ferryman-ApproachPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] ApproachPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-ApproachStep}
+  - skill{s=Ferryman-ApproachBrake}
+
+Ferryman-ApproachStep:
+  TargetConditions:
+  - distance{d=2.45to13.5} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] ApproachStep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-LongTrail} @self
+  - velocity{m=set;r=true;x=0;y=0;z=0.64} @self
+
+Ferryman-ApproachBrake:
+  TargetConditions:
+  - distance{d=2.45to13.5} false
+  Skills:
+  - log{m="[Ferryman debug] ApproachBrake uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StopHorizontal} @self
+
+Ferryman-PunchHit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.5} true
+  - fieldofview{angle=95} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] PunchHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - sound{s=entity.player.attack.strong;p=0.9;v=0.9} @self
+  - damage{a=10}
+
+Ferryman-KickHit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.3} true
+  - fieldofview{angle=95} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] KickHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - sound{s=entity.player.attack.knockback;p=1.0;v=0.85} @self
+  - damage{a=8}
+
+Ferryman-Tornado:
+  Cooldown: 6.5
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=5.2to10.4} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] Tornado uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=21}
+  - skill{s=Ferryman-Brace}
+  - state{s=tornado_swing;li=1;lo=2} @self
+  - delay 5
+  - skill{s=Ferryman-TornadoAdvance}
+
+Ferryman-TornadoAdvance:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] TornadoAdvance uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - variableUnset{var=caster.ferryman_tornado_hit} @self
+  - skill{s=Ferryman-TornadoPulse;repeat=11;repeatInterval=1}
+  - delay 12
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-TornadoHit}
+
+Ferryman-TornadoPulse:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] TornadoPulse uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-ApproachPulse}
+  - skill{s=Ferryman-TornadoHit}
+
+Ferryman-TornadoHit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_tornado_hit} false
+  TargetConditions:
+  - distance{d=0to3.6} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] TornadoHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_tornado_hit;type=BOOLEAN;value=true} @self
+  - sound{s=entity.player.attack.sweep;p=0.7;v=1} @self
+  - particles{p=sweep_attack;a=1;y=1} @SelfLocation
+  - damage{a=8}
+
+Ferryman-KickCombo:
+  Cooldown: 5.5
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0to4} true
+  Skills:
+  - log{m="[Ferryman debug] KickCombo uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=24}
+  - skill{s=Ferryman-Brace}
+  - state{s=kick_combo;li=1;lo=2} @self
+  - delay 3
+  - skill{s=Ferryman-KickFirstMove}
+  - delay 3
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-KickComboHit}
+  - delay 5
+  - skill{s=Ferryman-KickSecondMove}
+  - delay 3
+  - skill{s=Ferryman-StopHorizontal} @self
+  - skill{s=Ferryman-KickComboHit}
+
+Ferryman-KickFirstMove:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] KickFirstMove uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=27} @self
+  - skill{s=Ferryman-KickPush;repeat=3;repeatInterval=1} @self
+
+Ferryman-KickSecondMove:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] KickSecondMove uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-FaceSafely}
+  - setrotation{relative=true;y=-31} @self
+  - skill{s=Ferryman-KickPush;repeat=3;repeatInterval=1} @self
+
+Ferryman-KickPush:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] KickPush uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-LongTrail} @self
+  - velocity{m=set;r=true;x=0;y=0;z=0.49} @self
+
+Ferryman-KickComboHit:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  TargetConditions:
+  - distance{d=0to3.35} true
+  - fieldofview{angle=120} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] KickComboHit uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - sound{s=entity.player.attack.sweep;p=1.1;v=0.7} @self
+  - damage{a=5;ii=true;pi=true}
+
+Ferryman-Leap:
+  Cooldown: 9
+  Conditions:
+  - offgcd true
+  TargetConditions:
+  - distance{d=0to3.2} true
+  Skills:
+  - log{m="[Ferryman debug] Leap uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - gcd{t=37}
+  - skill{s=Ferryman-Brace}
+  - state{s=spinning_leap;li=0;lo=2} @self
+  - delay 5
+  - skill{s=Ferryman-LeapLaunch}
+
+Ferryman-LeapLaunch:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] LeapLaunch uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_leap_target;type=STRING;value="<target.name>"}
+  - velocity{m=set;r=true;x=0;y=0.50;z=0.30} @self
+
+Ferryman-AirCheck:
+  Skills:
+  - log{m="[Ferryman debug] AirCheck uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-StartFall} @self
+  - skill{s=Ferryman-Land} @self
+
+Ferryman-StartFall:
+  Conditions:
+  - onGround false
+  - directionalvelocity{y=<-0.10} true
+  - variableisset{var=caster.ferryman_falling} false
+  - stance{s=ferryman_waiting} false
+  - variableisset{var=caster.ferryman_uppercut_hover} false
+  Skills:
+  - log{m="[Ferryman debug] StartFall uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-SpinFall} @self
+
+Ferryman-SpinFall:
+  Skills:
+  - log{m="[Ferryman debug] SpinFall uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setvariable{var=caster.ferryman_falling;type=BOOLEAN;value=true} @self
+  - state{s=spinning_leap;r=true;lo=1} @self
+  - state{s=uppercut;r=true;lo=1} @self
+  - state{s=spin_loop;li=1;lo=1} @self
+
+Ferryman-Land:
+  Conditions:
+  - onGround true
+  - variableisset{var=caster.ferryman_falling} true
+  Skills:
+  - log{m="[Ferryman debug] Land uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - state{s=spin_loop;r=true;lo=2} @self
+  - variableUnset{var=caster.ferryman_falling} @self
+  - skill{s=Ferryman-LeapImpact} @PlayerByName{name=<caster.var.ferryman_leap_target>} ?variableisset{var=caster.ferryman_leap_target}
+  - variableUnset{var=caster.ferryman_leap_target} @self
+
+Ferryman-LeapImpact:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - variableisset{var=caster.ferryman_leap_target} true
+  TargetConditions:
+  - isPlayer true
+  - distance{d=0to3.2} true
+  - lineofsight true
+  Skills:
+  - log{m="[Ferryman debug] LeapImpact uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - particles{p=cloud;a=18;hs=0.65;vs=0.08;s=0.03} @SelfLocation
+  - sound{s=entity.iron_golem.attack;p=0.65;v=0.9} @self
+  - damage{a=10}
+
+Ferryman-Backstep:
+  Skills:
+  - log{m="[Ferryman debug] Backstep uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - state{s=backstep;li=1;lo=2} @self
+  - velocity{m=set;r=true;x=0;y=0.03;z=-0.66} @self
+
+Ferryman-CheckHalf:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  - health{h=0to180} true
+  Skills:
+  - log{m="[Ferryman debug] CheckHalf uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Retreat} @self
+
+Ferryman-IgnoreDamage:
+  Conditions:
+  - stance{s=ferryman_combat} false
+  Skills:
+  - log{m="[Ferryman debug] IgnoreDamage uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - cancelevent{sync=true}
+
+Ferryman-PreventDeath:
+  Skills:
+  - log{m="[Ferryman debug] PreventDeath uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - cancelevent{sync=true}
+  - skill{s=Ferryman-Retreat;delay=1} @self
+
+Ferryman-Retreat:
+  Conditions:
+  - stance{s=ferryman_combat} true
+  Skills:
+  - log{m="[Ferryman debug] Retreat uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setstance{s=ferryman_retreat} @self
+  - skill{s=Ferryman-ClearUppercutHover} @self
+  - sethealth{a=180} @self
+  - velocity{m=set;x=0;y=0;z=0} @self
+  - setspeed{s=0} @self
+  - state{m=ferryman;s=walk;r=true;lo=0;sync=true} @self
+  - state{s=backstep;r=true;lo=0} @self
+  - state{s=stinger2;r=true;lo=0} @self
+  - state{s=attack_lunge_punch;r=true;lo=0} @self
+  - state{s=kick_combo;r=true;lo=0} @self
+  - state{s=spin_loop;r=true;lo=0} @self
+  - state{s=oar_combo_dash;r=true;lo=0} @self
+  - state{s=oar_combo_followup;r=true;lo=0} @self
+  - variableUnset{var=caster.ferryman_rolling} @self
+  - state{s=attack_down;r=true;lo=0} @self
+  - state{s=attack_down_bait;r=true;lo=0} @self
+  - state{s=tornado_swing;r=true;lo=0} @self
+  - state{s=attack_high_kick;r=true;lo=0} @self
+  - state{s=uppercut;r=true;lo=0} @self
+  - state{s=stinger;r=true;lo=0} @self
+  - state{s=dodge_roll;r=true;lo=0} @self
+  - state{s=spinning_leap;r=true;lo=0} @self
+  - variableUnset{var=caster.ferryman_leap_target} @self
+  - skill{s=Ferryman-Phase2Bar} @self
+  - sound{s=block.beacon.activate;p=1.65;v=0.75} @self
+  - skill{s=Ferryman-FaceSafely} @PIR{r=24;limit=1;sort=NEAREST;targetcreative=false;targetspectator=false}
+  - skill{s=Ferryman-Backstep} @self
+  - delay 14
+  - skill{s=Ferryman-Backstep} @self
+  - delay 14
+  - skill{s=Ferryman-Wait} @self
+
+Ferryman-Phase2Bar:
+  Skills:
+  - log{m="[Ferryman debug] Phase2Bar uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  # Vanilla BossBar has no cyan fill. Use a white fill and a cyan title.
+  - barSet{name=FerrymanBar;display="&bFerryman &3- &bFase II";value=0.5;color=WHITE;style=SEGMENTED_10} @self
+
+Ferryman-Wait:
+  Skills:
+  - log{m="[Ferryman debug] Wait uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - setstance{s=ferryman_waiting} @self
+  - velocity{m=set;x=0;y=0;z=0} @self
+  - setAI{ai=false} @self
+  - state{s=backstep;r=true;lo=2} @self
+
+Ferryman-RestoreWaiting:
+  Conditions:
+  - stance{s=ferryman_combat} false
+  Skills:
+  - log{m="[Ferryman debug] RestoreWaiting uuid=<caster.uuid> xyz=<caster.l.x>,<caster.l.y>,<caster.l.z> yaw=<caster.l.yaw> pitch=<caster.l.pitch>"} @self ?variableisset{var=global.ferryman_debug}
+  - skill{s=Ferryman-Phase2Bar} @self
+  - skill{s=Ferryman-Wait} @self

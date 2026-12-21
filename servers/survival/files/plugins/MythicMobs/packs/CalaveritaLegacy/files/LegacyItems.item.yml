@@ -1,0 +1,323 @@
+ReyDelNether-Espada:
+  Id: DIAMOND_SWORD
+  Display: '&3La gran espada del Rey del Nether'
+  Lore:
+  - '&6Espada que reluce con el ambiente'
+  - '&6del nether, puede aniquilarte facilmente.'
+  Enchantments:
+  - SHARPNESS 5
+  - KNOCKBACK 2
+  - FIRE_ASPECT 2
+  - UNBREAKING 10
+  Attributes:
+    MainHand:
+      Health: 10
+      MovementSpeed: 0.1
+
+ReyDelNether-Corona:
+  Id: GOLDEN_HELMET
+  Amount: 1
+  Display: '&dCrown of the King'
+  Lore:
+  - '&6Corona extremadamente poderoza,'
+  - '&6es digna de un rey!'
+  Enchantments:
+  - PROTECTION 2
+  - PROJECTILE_PROTECTION 2
+  - FIRE_PROTECTION 6
+  - BLAST_PROTECTION 2
+  Hide:
+  - ATTRIBUTES
+  - ENCHANTS
+  Attributes:
+    Head:
+      Health: 10
+      KnockbackResistance: 10
+
+KingsCrownCLONE:
+  Id: GOLDEN_HELMET
+  Amount: 1
+  Display: '&e&lCorona del Rey del Nether'
+  Lore:
+  - '&6Corona extremadamente poderoza,'
+  - '&6es digna de un rey!'
+  Options:
+    RepairCost: 20
+    Unbreakable: true
+  Enchantments:
+  - PROTECTION 2
+  - PROJECTILE_PROTECTION 2
+  - FIRE_PROTECTION 6
+  - BLAST_PROTECTION 2
+  - UNBREAKING 300
+  Hide:
+  - ATTRIBUTES
+  - ENCHANTS
+  Attributes:
+    Head:
+      Health: 10
+
+Armadura_Cactus:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 15,133,46
+  Enchantments:
+  - THORNS 5
+
+Armadura_Azul:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 30,64,147
+
+Armadura_Azul2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 30,64,147
+
+Armadura_Azul3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 30,64,147
+
+Armadura_Negra:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 0,0,0
+
+Armadura_Negra2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 0,0,0
+
+Armadura_Negra3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 0,0,0
+
+Armadura_Amarilla:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 255,255,0
+
+Armadura_Amarilla2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 255,255,0
+
+Armadura_Amarilla3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 255,255,0
+
+Armadura_Roja:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 255,0,0
+
+Armadura_Roja2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 255,0,0
+
+Armadura_Roja3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 255,0,0
+
+Armadura_Verde:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 0,255,0
+
+Armadura_Verde2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 0,255,0
+
+Armadura_Verde3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 0,255,0
+
+Armadura_Celeste:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 18,230,226
+
+Armadura_Celeste2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 18,230,226
+
+Armadura_Celeste3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 18,230,226
+
+Armadura_Marron:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 139,69,19
+
+Armadura_Marron2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 139,69,19
+
+Armadura_Marron3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 139,69,19
+
+Verdeleggings:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 0,255,0
+
+Verdeboots:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 0,255,0
+
+Verdecasco:
+  Id: LEATHER_HELMET
+  Options:
+    Color: 0,255,0
+
+Verdepeto:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 0,255,0
+
+Armadura_SUS:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 109,129,227
+
+Armadura_SUS2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 109,129,227
+
+Armadura_SUS3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 109,129,227
+
+Guardianterrestre1:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 44,156,168
+
+Guardianterrestre2:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 44,156,168
+
+Guardianterrestre3:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 44,156,168
+
+skeletoarmor:
+  Id: IRON_HELMET
+  Amount: 1
+  Display: '&dCasco pro xd'
+  Lore:
+  - '&6Casco pro xd'
+  Enchantments:
+  - PROTECTION 2
+  - PROJECTILE_PROTECTION 2
+  - FIRE_PROTECTION 2
+
+Armadura_Magma:
+  Id: LEATHER_CHESTPLATE
+  Display: '&4Armadura Magma'
+  Lore:
+  - ''
+  Options:
+    Color: 84,25,0
+
+Armadura_Magma2:
+  Id: LEATHER_LEGGINGS
+  Display: '&4Armadura Magma'
+  Lore:
+  - ''
+  Options:
+    Color: 84,25,0
+
+Armadura_Magma3:
+  Id: LEATHER_BOOTS
+  Display: '&4Armadura Magma'
+  Lore:
+  - ''
+  Options:
+    Color: 84,25,0
+
+SP:
+  Id: LEATHER_CHESTPLATE
+  Options:
+    Color: 255,188,228
+
+SL:
+  Id: LEATHER_LEGGINGS
+  Options:
+    Color: 255,188,228
+
+SB:
+  Id: LEATHER_BOOTS
+  Options:
+    Color: 255,188,228
+
+amuletoFuerza:
+  Id: prismarine_crystals
+  Display: "&4Amuleto de Fuerza III"
+  CustomModelData: 2
+  Enchantments:
+    - PROTECTION 1
+
+espadaPankeiks:
+  Id: NETHERITE_SWORD
+  Enchantments:
+    - MENDING 1
+    - SHARPNESS 5
+    - SWEEPING_EDGE 3
+    - UNBREAKING 3
+
+espadapoio:
+  Id: NETHERITE_PICKAXE
+  Enchantments:
+    - MENDING 1
+    - SHARPNESS 5
+    - UNBREAKING 3
+
+arcoMati:
+  Id: BOW
+  Enchantments:
+    - PUNCH 5
+    - POWER 12
+    - UNBREAKING 3
+
+pescadoMati:
+  Id: COD
+  Display: '&cFishSlap'
+  Enchantments:
+  - SHARPNESS 5
+  - KNOCKBACK 8
+
+ballestaBingus:
+  Id: CROSSBOW
+  Display: '[Meg]'
+  Enchantments:
+  - QUICK_CHARGE 4
+  - PIERCING 4
+  - UNBREAKING 3
+##  Abilities:
+##  - skill: combo-cast
+##    activator: ATTACK
+##    cooldown: "0.95*1/%attribute_player_value_ATTACK_SPEED%"
+
+pocionAzul:
+      Id: potion
+      Options:
+        Color: 56,255,248

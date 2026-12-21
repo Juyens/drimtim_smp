@@ -1,0 +1,40 @@
+# Adapt configuration - adaptation:enchanting-offer-reroll
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sneak-right-click an enchanting table to reroll offers for lapis and XP.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Lapis cost base for the enchanting-offer-reroll adaptation.
+lapisCostBase = 4.0
+# Scaling applied to the enchanting-offer-reroll adaptation.
+lapisCostFactor = 2.0
+# Cooldown between the enchanting-offer-reroll adaptation activations.
+cooldownTicksBase = 320.0
+# Cooldown between the enchanting-offer-reroll adaptation activations.
+cooldownTicksFactor = 220.0
+# XP gain tuning for the enchanting-offer-reroll adaptation.
+xpLevelCost = 1
+# XP gain tuning for the enchanting-offer-reroll adaptation.
+xpGainOnReroll = 15.0
+

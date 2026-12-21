@@ -1,0 +1,11 @@
+menu_title: "&f\uE721\uE722&c&lCASINO"
+open_command: []
+size: 27
+items:
+  entrar:
+    material: GOLD_INGOT
+    item_model: calaverita:ruleta_casino
+    slot: 13
+    display_name: '&6Entrar al casino'
+    lore:
+      - '&7Próximamente'

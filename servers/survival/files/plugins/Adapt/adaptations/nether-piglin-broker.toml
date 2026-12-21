@@ -1,0 +1,48 @@
+# Adapt configuration - adaptation:nether-piglin-broker
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Nearby piglin bartering can yield extra or improved rolls.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Distance/area limit used by the nether-piglin-broker adaptation.
+brokerRange = 18.0
+# Chance for the nether-piglin-broker adaptation to trigger.
+extraRollChanceBase = 0.1
+# Chance for the nether-piglin-broker adaptation to trigger.
+extraRollChanceFactor = 0.45
+# Chance for the nether-piglin-broker adaptation to trigger.
+maxExtraRollChance = 0.6
+# Chance for the nether-piglin-broker adaptation to trigger.
+rareBonusChanceBase = 0.03
+# Chance for the nether-piglin-broker adaptation to trigger.
+rareBonusChanceFactor = 0.2
+# Chance for the nether-piglin-broker adaptation to trigger.
+maxRareBonusChance = 0.25
+# Scaling applied to the nether-piglin-broker adaptation.
+amountMultiplierBase = 1.0
+# Scaling applied to the nether-piglin-broker adaptation.
+amountMultiplierFactor = 0.5
+# XP gain tuning for the nether-piglin-broker adaptation.
+xpOnBoostedBarter = 12.0
+

@@ -1,0 +1,44 @@
+# Adapt configuration - skill:discovery
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the discovery skill.
+skillColor = "&b"
+# Controls Show particles for the discovery skill.
+showParticles = true
+# XP gain tuning for the discovery skill.
+discoverBiomeXP = 15.0
+# XP gain tuning for the discovery skill.
+discoverPotionXP = 36.0
+# XP gain tuning for the discovery skill.
+discoverEntityTypeXP = 125.0
+# XP gain tuning for the discovery skill.
+discoverFoodTypeXP = 75.0
+# XP gain tuning for the discovery skill.
+discoverPlayerXP = 125.0
+# XP gain tuning for the discovery skill.
+discoverEnvironmentXP = 750.0
+# XP gain tuning for the discovery skill.
+discoverWorldXP = 750.0
+# XP gain tuning for the discovery skill.
+discoverEnchantMaxXP = 250.0
+# XP gain tuning for the discovery skill.
+discoverEnchantLevelXPMultiplier = 52.0
+# XP gain tuning for the discovery skill.
+discoverEnchantBaseXP = 5.0
+# XP gain tuning for the discovery skill.
+discoverItemBaseXP = 10.0
+# XP gain tuning for the discovery skill.
+discoverRecipeBaseXP = 15.0
+# XP gain tuning for the discovery skill.
+discoverItemValueXPMultiplier = 1.0
+# XP gain tuning for the discovery skill.
+discoverBlockBaseXP = 3.0
+# XP gain tuning for the discovery skill.
+discoverBlockValueXPMultiplier = 0.333
+# Maximum target-block checks per scheduler pass.
+# Effect: Higher values refresh very large servers faster but increase per-tick ray tracing.
+maxTargetChecksPerPass = 64
+

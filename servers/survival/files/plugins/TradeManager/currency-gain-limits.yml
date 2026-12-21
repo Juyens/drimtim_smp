@@ -1,0 +1,47 @@
+# Enable the gain limiter. Players without a matching tier or override are unlimited.
+Enabled: false
+# Worlds where gains are counted. All listed worlds share the same player limit.
+# Leave this list empty to track gains in every world.
+Worlds:
+- world
+# Default reset window for permission tiers and player overrides (e.g. 30m, 2h, 1d).
+# A tier or player override can set its own Window instead.
+MaxGlobalEmeraldGainTime: 4h
+# Add any number of tiers. Players need the exact permission listed in a tier.
+# The highest Max-Gain takes priority if a player has several permissions.
+# Window is optional. Omit it to use MaxGlobalEmeraldGainTime.
+# Example of another tier with a 2-hour window:
+#   - Permission: trademanager.currencygain.750
+#     Max-Gain: 750
+#     Window: 2h
+Permission-Tiers:
+- Permission: trademanager.currencygain.400
+  Max-Gain: 400
+- Permission: trademanager.currencygain.500
+  Max-Gain: 500
+- Permission: trademanager.currencygain.600
+  Max-Gain: 600
+# Optional limits for individual players, keyed by UUID or exact username.
+# These take priority over permissions. Window is optional here too.
+# Example:
+#   ExamplePlayer:
+#     Max-Gain: 250
+#     Window: 2h
+Player-Overrides: {}
+# Action bar messages. Available placeholders: {time}, {limit}, {currency},
+# {remaining} and {earned} where applicable. Use & for color codes.
+Messages:
+  Limit-Reached: '&cCurrency gain limit reached! Resets in &f{time}&c.'
+  Remaining: '&aYou may earn &f{remaining}&a more {currency} in this window. Reset
+    in &f{time}&a.'
+# Choose which currency players are limited on earning.
+Currency:
+  # Currency to count when Use-Villager-Offered-Currency is false.
+  Item: EMERALD
+  # Use each profession's Offered-Currency instead of the fixed Item above.
+  # Different currencies have separate player counters.
+  Use-Villager-Offered-Currency: false
+  # Other items that count toward the selected currency's total.
+  # For emeralds, one EMERALD_BLOCK counts as nine emeralds.
+  Equivalents:
+    EMERALD_BLOCK: 9

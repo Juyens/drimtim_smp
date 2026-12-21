@@ -1,0 +1,50 @@
+# Adapt configuration - adaptation:discovery-relic-appraiser
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sneak-right-click rare drops for Discovery XP and a random eligible skill XP payout; appraised block items retain their stamp after placement.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 2
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.3
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# XP gain tuning for the discovery-relic-appraiser adaptation.
+appraiseXpBase = 60.0
+# XP gain tuning for the discovery-relic-appraiser adaptation.
+appraiseXpFactor = 180.0
+# Minimum XP granted to one random enabled and permitted non-Discovery skill after an appraisal.
+# Effect: Values are clamped to 0-10,000; set both random skill XP bounds to zero to disable the additional payout.
+randomSkillXpMin = 20.0
+# Maximum XP granted to one random enabled and permitted non-Discovery skill after an appraisal.
+# Effect: Values are clamped to 0-10,000 and the two bounds are reordered when necessary.
+randomSkillXpMax = 60.0
+# Rarity multiplier applied to music disc appraisals.
+# Effect: Higher values pay more Discovery XP for discs.
+discRarityWeight = 1.5
+# Rarity multiplier applied to head and skull appraisals.
+# Effect: Higher values pay more Discovery XP for mob heads.
+headRarityWeight = 1.4
+# Rarity multiplier applied to armor trim template appraisals.
+# Effect: Higher values pay more Discovery XP for trims.
+trimRarityWeight = 1.25
+# Rarity multiplier applied to pottery sherd appraisals.
+# Effect: Higher values pay more Discovery XP for sherds.
+sherdRarityWeight = 1.0
+

@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:kinetics-moon-jump
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Each level raises every jump by 0.5 blocks; sneak-jump for an additional floaty, low-gravity hop.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Base jump strength bonus applied on a sneak-jump before level scaling.
+# Effect: Higher values raise the hop height at every level.
+jumpBonusBase = 0.06
+# Additional jump strength bonus granted at max level.
+# Effect: Higher values widen the hop-height gain from leveling.
+jumpBonusFactor = 0.1
+# Base fraction of gravity removed during the float window before level scaling.
+# Effect: Higher values make the jump peak floatier at every level.
+gravityReductionBase = 0.15
+# Additional gravity reduction granted at max level.
+# Effect: Higher values widen the floatiness gain from leveling.
+gravityReductionFactor = 0.3
+# Base duration in ticks of the low-gravity float window before level scaling.
+# Effect: Higher values keep the floaty peak active longer at every level.
+floatWindowTicksBase = 20.0
+# Additional float window ticks granted at max level.
+# Effect: Higher values extend the float window when leveled.
+floatWindowTicksFactor = 20.0
+

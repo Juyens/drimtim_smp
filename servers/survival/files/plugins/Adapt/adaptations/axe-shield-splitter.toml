@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:axe-shield-splitter
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Axe hits on blocking foes disable their shield longer and deal bonus damage.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base shield-disable duration in ticks before level scaling.
+# Effect: Higher values keep struck shields disabled longer.
+disableTicksBase = 60.0
+# Extra shield-disable ticks granted by leveling.
+# Effect: Higher values extend shield-disable duration with level.
+disableTicksFactor = 60.0
+# Base bonus damage fraction against a blocking target.
+# Effect: Higher values punish blocking foes harder at low levels.
+bonusDamagePctBase = 0.15
+# Extra bonus damage fraction granted by leveling.
+# Effect: Higher values reward leveling with more damage against blockers.
+bonusDamagePctFactor = 0.35
+# XP granted per shield broken open.
+# Effect: Higher values accelerate skill progression from splitting shields.
+xpPerBreak = 5.0
+

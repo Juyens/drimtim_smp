@@ -1,0 +1,42 @@
+# Adapt configuration - adaptation:tame-pack-leader-aura
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Nearby tamed companions gain speed and regeneration near their owner.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.65
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Distance/area limit used by the tame-pack-leader-aura adaptation.
+radiusBase = 8.0
+# Scaling applied to the tame-pack-leader-aura adaptation.
+radiusFactor = 14.0
+# Maximum cap applied to the tame-pack-leader-aura adaptation.
+maxAmplifier = 2.0
+# Duration or timing used by the tame-pack-leader-aura adaptation.
+effectTicks = 80
+# Maximum owners processed per scheduler tick, capped internally at 16.
+# Effect: Lower values reduce burst workload but spread updates across more ticks.
+maxOwnersPerPass = 16
+# Maximum indexed tameables examined per scheduler tick, capped internally at 48.
+# Effect: Higher values refresh very large pet populations faster but schedule more entity-owned work per tick.
+maxTameablesPerPass = 48
+

@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:agility-air-dash
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Left-click air after a sprint-jump to dash forward with pure horizontal velocity.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Base dash velocity in blocks per tick before level scaling.
+# Effect: Higher values throw the dash further; lower values keep it tame.
+dashForceBase = 0.85
+# Additional dash velocity in blocks per tick granted at max level.
+# Effect: Higher values widen the dash-force gain from leveling.
+dashForceFactor = 0.6
+# Small upward velocity added on dash to preserve airtime.
+# Effect: Higher values keep the dash airborne longer; lower values stay flatter.
+upwardLift = 0.12
+# Number of dash charges available at max level per sprint-jump.
+# Effect: Higher values allow more mid-air dashes before landing at max level.
+maxLevelCharges = 2
+# Minimum milliseconds between dash inputs to debounce double clicks.
+# Effect: Higher values ignore rapid repeat clicks; lower values react faster.
+debounceMillis = 250
+# Saturation/hunger cost paid per dash.
+# Effect: Higher values make dashing drain stamina faster.
+hungerCost = 2.0
+# Experience granted per successful dash.
+# Effect: Higher values reward dashing with more skill xp.
+xpPerDash = 3.0
+

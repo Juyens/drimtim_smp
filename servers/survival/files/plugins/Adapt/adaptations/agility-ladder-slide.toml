@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:agility-ladder-slide
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Look up to climb quickly, look down to descend quickly, look near the horizon for normal ladder control, and sneak to halt. The first and last two blocks of each climbable column always use normal control.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 1
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.12
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 1
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 1
+# Base downward speed in blocks per tick before per-level scaling.
+# Effect: Higher values make downward gaze movement faster; runtime motion is capped at one block per tick.
+descentSpeedBase = 0.3
+# Additional downward speed granted at the maximum level.
+# Effect: Higher values widen the descent-speed gain earned from leveling this adaptation.
+descentSpeedPerLevel = 0.3
+# Base upward speed in blocks per tick before per-level scaling.
+# Effect: Higher values make upward gaze movement faster.
+climbAssistBase = 0.28
+# Additional upward speed granted at the maximum level.
+# Effect: Higher values widen the climb-speed gain earned from leveling this adaptation.
+climbAssistPerLevel = 0.22
+# Camera angle above or below the horizon that activates gaze-directed ladder movement.
+# Effect: Higher values require looking farther up or down before the adaptation takes control.
+lookActivationDegrees = 30.0
+# Camera angle where an active gaze direction releases back to normal ladder control.
+# Effect: This is clamped below the activation angle to prevent rapid direction flicker.
+lookReleaseDegrees = 15.0
+# Prevents fall damage that results directly from a fast ladder descent.
+# Effect: True negates descent-attributable landing damage; false lets vanilla fall damage apply.
+safeLanding = true
+

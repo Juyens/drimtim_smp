@@ -1,0 +1,19 @@
+Gabriel:
+  Type: ZOMBIE
+  Health: 600
+  Options:
+    Silent: true
+    KnockbackResistance: 1.0
+    PreventTransformation: true
+    Persistent: true
+    MaxCombatDistance: 200
+    PreventSunburn: true
+    PreventOtherDrops: true
+    MovementSpeed: 0.40
+  Skills:
+  - barCreate{name=GabrielBSBR;display="Gabriel, Ángel de la Ira - &c<caster.hp>";value=1.0;color=BLUE;style=SEGMENTED_6} @self ~onSpawn
+  - skill{s=Gabriel-ActualizarBarra;delay=1} @self ~onDamaged
+  - model{m=gabriel} @self ~onSpawn
+  - skill{s=falsaMuerte;sync=true} @self ~onDeath
+  - skill{s=combo-cast} @self ~onAttack
+  ##- propel{v=1;delay=1} @Target ~onTimer:40

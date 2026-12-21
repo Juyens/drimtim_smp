@@ -1,0 +1,26 @@
+# Adapt configuration - skill:crafting
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the crafting skill.
+skillColor = "&e"
+# XP gain tuning for the crafting skill.
+furnaceBaseXP = 30.0
+# XP gain tuning for the crafting skill.
+furnaceValueXPMultiplier = 4.0
+# XP gain tuning for the crafting skill.
+furnaceXPRadius = 32
+# Cooldown between the crafting skill activations.
+cooldownDelay = 3000
+# XP gain tuning for the crafting skill.
+furnaceXPDuration = 10000
+# Cooldown in milliseconds between spatial XP pulses per furnace.
+# Effect: Higher values reduce AFK furnace XP farming; lower values reward smelting more often.
+furnaceXpCooldown = 10000
+# XP gain tuning for the crafting skill.
+craftingValueXPMultiplier = 2.0
+# XP gain tuning for the crafting skill.
+baseCraftingXP = 3.0
+

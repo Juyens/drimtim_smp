@@ -1,0 +1,42 @@
+# Adapt configuration - adaptation:tame-last-breath
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# On a lethal hit a pet drops to 1 HP, is briefly invulnerable, and recalls to your side.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.7
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base per-pet cooldown in milliseconds before Last Breath can save the same pet again.
+# Effect: Higher values make the safety net rarer; leveling lowers this value.
+cooldownMillisBase = 300000.0
+# Cooldown milliseconds removed at max level.
+# Effect: Higher values reduce the per-pet cooldown faster as you level.
+cooldownMillisFactor = 180000.0
+# Minimum per-pet cooldown in milliseconds after level reduction.
+# Effect: Higher values keep a longer floor on the save cooldown.
+minCooldownMillis = 60000.0
+# Ticks of invulnerability granted to a pet saved by Last Breath.
+# Effect: Higher values give the pet a longer protected window after being saved.
+invulnTicks = 60
+# Xp granted each time Last Breath saves a pet.
+xpPerSave = 40.0
+

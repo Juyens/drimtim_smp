@@ -1,0 +1,15 @@
+# Adapt configuration - skill:architect
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the architect skill.
+skillColor = "&b"
+# XP gain tuning for the architect skill.
+xpValueMultiplier = 1.5
+# Cooldown between the architect skill activations.
+cooldownDelay = 1000
+# XP gain tuning for the architect skill.
+xpBase = 3.0
+

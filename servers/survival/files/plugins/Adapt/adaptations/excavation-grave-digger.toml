@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:excavation-grave-digger
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Digging earthen ground can unearth bone loot, and rarely disturbs a hostile grave.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.68
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Chance for the excavation-grave-digger adaptation to trigger.
+lootChanceBase = 0.008
+# Chance for the excavation-grave-digger adaptation to trigger.
+lootChanceFactor = 0.035
+# Chance for the excavation-grave-digger adaptation to trigger.
+maxLootChance = 0.045
+# Chance for the excavation-grave-digger adaptation to trigger.
+graveChanceBase = 0.001
+# Chance for the excavation-grave-digger adaptation to trigger.
+graveChanceFactor = 0.004
+# Chance for the excavation-grave-digger adaptation to trigger.
+maxGraveChance = 0.005
+# Cooldown between the excavation-grave-digger adaptation activations.
+graveCooldownMillis = 45000.0
+# Weighted loot table entries formatted as MATERIAL:weight:min:max.
+# Effect: Adding entries or raising weights changes which bone loot drops and how often.
+lootTable = ["BONE:40:1:2", "BONE_MEAL:25:2:4", "ROTTEN_FLESH:20:1:2", "BONE_BLOCK:6:1:1", "SKELETON_SKULL:2:1:1"]
+# XP gain tuning for the excavation-grave-digger adaptation.
+xpPerLoot = 8.0
+# XP gain tuning for the excavation-grave-digger adaptation.
+xpPerGrave = 35.0
+

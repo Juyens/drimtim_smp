@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:unarmed-pressure-point
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Bare-hand hits apply stacking slowness, with weakness at higher levels.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base maximum slowness amplifier at level 1.
+# Effect: Higher values allow stronger slowness stacking early.
+maxSlownessAmplifierBase = 0.0
+# Additional maximum slowness amplifier granted at max level.
+# Effect: Higher values allow stronger slowness stacking as levels increase.
+maxSlownessAmplifierFactor = 2.0
+# Slowness duration in ticks per pressure strike.
+# Effect: Higher values keep targets slowed for longer.
+slownessDurationTicks = 60
+# Level percent required before weakness stacking unlocks.
+# Effect: Lower values unlock the weakness effect at earlier levels.
+weaknessUnlockPercent = 0.6
+# Maximum weakness amplifier once unlocked.
+# Effect: Higher values allow stronger weakness stacking.
+maxWeaknessAmplifier = 1
+# Weakness duration in ticks per pressure strike.
+# Effect: Higher values keep targets weakened for longer.
+weaknessDurationTicks = 50
+# XP granted per pressure strike.
+# Effect: Higher values speed up unarmed skill progression from strikes.
+xpPerStrike = 3.1
+

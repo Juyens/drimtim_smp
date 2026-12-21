@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:kinetics-rebound-anvil
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Each smash coils your legs: land springy and cushioned, ready for a second meteor.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Bounciness granted at level 0 progression after a smash.
+# Effect: Higher values spring low-level players higher when landing during the window.
+bouncinessBase = 0.5
+# Additional bounciness granted at maximum level progression.
+# Effect: Higher values spring max-level players higher when landing during the window.
+bouncinessFactor = 0.6
+# Fraction of fall damage removed at level 0 progression during the window.
+# Effect: Higher values cushion low-level landings more during the window.
+fallReliefBase = 0.4
+# Additional fraction of fall damage removed at maximum level progression.
+# Effect: Higher values cushion max-level landings more during the window.
+fallReliefFactor = 0.4
+# Duration in ticks of the rebound window at level 0 progression.
+# Effect: Higher values give low-level players longer to land the springy bounce.
+windowTicksBase = 40.0
+# Additional rebound window duration in ticks at maximum level progression.
+# Effect: Higher values give max-level players longer to land the springy bounce.
+windowTicksFactor = 30.0
+

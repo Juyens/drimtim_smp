@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/MythicDungeons/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicDungeons/maps/world2/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicDungeons/maps/world2/functions.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicDungeons/maps/world2/gamerules.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicDungeons/maps/world2/paper-world.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/MythicDungeons/**",
+      "to": "ignore",
+      "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
+    }
+  ]
+}

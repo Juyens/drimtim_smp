@@ -1,0 +1,55 @@
+# Adapt configuration - adaptation:tragoul-corpse-explosion
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Mobs you kill detonate in a blood nova that damages nearby hostile mobs.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.72
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base nova radius before level scaling.
+# Effect: Higher values damage hostile mobs further from the corpse.
+radiusBase = 3.0
+# Additional nova radius granted at max level.
+# Effect: Higher values increase the level-scaled radius growth.
+radiusFactor = 3.5
+# Flat nova damage applied to every hostile mob hit.
+# Effect: Higher values increase the guaranteed damage portion of the nova.
+baseDamage = 3.0
+# Fraction of the victim's max health added to nova damage before level scaling.
+# Effect: Higher values make tanky kills detonate harder.
+victimHealthFractionBase = 0.1
+# Additional victim max-health fraction granted at max level.
+# Effect: Higher values increase the level-scaled damage growth.
+victimHealthFractionFactor = 0.4
+# Hard cap on nova damage per mob.
+# Effect: Prevents extreme bosses from producing one-shot novas.
+maxDamage = 24.0
+# Maximum hostile mobs damaged per nova, with a hard runtime ceiling of 16.
+# Effect: Caps per-kill work to protect server performance.
+maxTargets = 12
+# Window in milliseconds during which a nova-damaged mob cannot trigger another nova.
+# Effect: Prevents chain-reaction detonations.
+chainSuppressionMillis = 5000
+# XP granted per hostile mob hit by a nova.
+# Effect: Higher values accelerate skill progression from this adaptation.
+xpPerMobHit = 6.0
+

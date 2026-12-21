@@ -1,0 +1,56 @@
+# Adapt configuration - adaptation:tragoul-blood-pact
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Losing at least 2 hearts after damage mitigation can trigger temporary beneficial effects.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.62
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Minimum threshold required for the tragoul-blood-pact adaptation.
+# Effect: Minimum final health loss in hearts required before the proc roll happens.
+minDamageTriggerHearts = 2.0
+# Chance for the tragoul-blood-pact adaptation to trigger.
+procChanceBase = 0.12
+# Chance for the tragoul-blood-pact adaptation to trigger.
+procChanceFactor = 0.38
+# Chance for the tragoul-blood-pact adaptation to trigger.
+# Effect: Caps chance at the requested maximum.
+maxProcChance = 0.5
+# Cooldown between the tragoul-blood-pact adaptation activations.
+procCooldownMillisBase = 18000.0
+# Cooldown between the tragoul-blood-pact adaptation activations.
+procCooldownMillisFactor = 12000.0
+# Duration or timing used by the tragoul-blood-pact adaptation.
+effectDurationTicksBase = 100.0
+# Scaling applied to the tragoul-blood-pact adaptation.
+effectDurationTicksFactor = 150.0
+# Controls Buff count base for the tragoul-blood-pact adaptation.
+buffCountBase = 1.0
+# Scaling applied to the tragoul-blood-pact adaptation.
+buffCountFactor = 2.0
+# Chance for the tragoul-blood-pact adaptation to trigger.
+bonusBuffChanceBase = 0.08
+# Chance for the tragoul-blood-pact adaptation to trigger.
+bonusBuffChanceFactor = 0.34
+# XP gain tuning for the tragoul-blood-pact adaptation.
+xpPerProc = 24.0
+

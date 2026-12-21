@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:kinetics-mounted-shock
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Spear charges from the saddle hit harder the faster your mount moves.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Base multiplier converting mount speed into bonus spear damage.
+# Effect: Higher values pay more damage per unit of mount speed; this stacks with Taming Mounted Tactics, so keep it modest.
+mountSpeedFactorBase = 1.0
+# Additional mount-speed multiplier granted at max level.
+# Effect: Higher values widen the speed-scaling gain from leveling; stacks with Taming Mounted Tactics mounted damage.
+mountSpeedFactorFactor = 1.5
+# Base hard cap on the mounted damage bonus.
+# Effect: Lower values keep charges tame even on fast mounts and limit stacking with Taming Mounted Tactics.
+bonusCapBase = 0.4
+# Additional damage-bonus cap granted at max level.
+# Effect: Higher values let leveled charges keep more of their speed bonus.
+bonusCapFactor = 0.6
+# Minimum milliseconds between boosted mounted charges.
+# Effect: Higher values space out boosted charges; lower values trigger them more often.
+cooldownMs = 2000
+

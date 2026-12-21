@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:tragoul-soul-siphon
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Every valid damage source attributed to you heals you for part of its final damage, capped per second.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.72
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Fraction of final attributed damage returned as healing before level scaling.
+# Effect: Higher values increase baseline lifesteal across melee, projectiles, abilities, and other attributed sources.
+healPercentBase = 0.05
+# Additional attributed-damage lifesteal fraction granted at max level.
+# Effect: Higher values increase level-scaled lifesteal growth for every supported damage source.
+healPercentFactor = 0.32
+# Maximum health restored per second before level scaling.
+# Effect: Lower values harden the anti-abuse healing cap across rapid and multi-target damage.
+healCapPerSecondBase = 2.0
+# Additional per-second healing cap granted at max level.
+# Effect: Higher values let high levels sustain more healing per second.
+healCapPerSecondFactor = 6.5
+# XP granted per successful siphon heal.
+# Effect: Higher values accelerate skill progression from this adaptation.
+xpPerHeal = 3.0
+

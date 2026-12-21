@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:chronos-borrowed-time
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Defer a portion of incoming damage, paying it back in small ticks over the following seconds.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 6
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.42
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Base fraction of incoming damage that is deferred.
+# Effect: Higher values move more damage into the payback window.
+baseDeferFraction = 0.1
+# Extra deferred fraction per adaptation level.
+# Effect: Higher values make leveling defer more damage.
+deferFractionPerLevel = 0.06
+# Hard cap on the deferred damage fraction.
+# Effect: Higher values allow more of each hit to be deferred.
+maxDeferFraction = 0.45
+# Minimum final damage required before any deferral happens.
+# Effect: Higher values skip deferring small hits entirely.
+minimumDeferDamage = 1.0
+# Number of one second pulses the deferred damage is paid back over.
+# Effect: Higher values spread payback thinner over a longer window.
+paybackPulses = 10
+

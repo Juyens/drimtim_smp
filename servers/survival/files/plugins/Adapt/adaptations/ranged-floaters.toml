@@ -1,0 +1,42 @@
+# Adapt configuration - adaptation:ranged-floaters
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Projectiles have a chance to apply levitation to targets.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.78
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 6
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Chance for the ranged-floaters adaptation to trigger.
+chanceBase = 0.12
+# Chance for the ranged-floaters adaptation to trigger.
+chanceFactor = 0.58
+# Chance for the ranged-floaters adaptation to trigger.
+maxChance = 0.8
+# Duration or timing used by the ranged-floaters adaptation.
+durationTicksBase = 26.0
+# Scaling applied to the ranged-floaters adaptation.
+durationTicksFactor = 110.0
+# Maximum cap applied to the ranged-floaters adaptation.
+maxAmplifier = 1.0
+# XP gain tuning for the ranged-floaters adaptation.
+skillXpOnProc = 8.0
+

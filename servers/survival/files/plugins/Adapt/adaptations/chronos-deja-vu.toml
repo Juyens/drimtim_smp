@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:chronos-deja-vu
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Remember the last source of pain; taking the same kind of damage again shortly after hurts less.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.35
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Window in milliseconds during which a repeated damage cause counts as familiar.
+# Effect: Higher values keep the damage memory alive longer between hits.
+memoryWindowMillis = 8000
+# Base fraction of repeated damage that is absorbed.
+# Effect: Higher values reduce familiar damage more before level scaling.
+baseReductionFraction = 0.15
+# Extra absorbed fraction per adaptation level.
+# Effect: Higher values make leveling reduce familiar damage faster.
+reductionFractionPerLevel = 0.09
+# Hard cap on the absorbed damage fraction.
+# Effect: Higher values allow more of a familiar hit to be absorbed.
+maxReductionFraction = 0.6
+# XP granted per point of absorbed damage.
+# Effect: Higher values grant more skill XP from familiar hits.
+xpPerAbsorbedDamage = 0.8
+# Minimum milliseconds between familiar-hit effect emissions.
+# Effect: Higher values replay the deja vu effects less often during rapid repeated damage.
+fxCooldownMillis = 1500
+

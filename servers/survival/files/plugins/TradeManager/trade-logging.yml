@@ -1,0 +1,16 @@
+File:
+  Enabled: true
+  Name: trade-history.csv
+  Max-Size-MB: 100
+  Backups: 5
+Discord:
+  Enabled: false
+  Webhook-URL: ''
+  Username: TradeManager
+  Group-Trades-By-Session: true
+  Session-Inactivity-Seconds: 15
+  Max-Session-Seconds: 120
+  Update-Interval-Seconds: 5
+  Max-Displayed-Trades: 15
+  Show-Player-Head: true
+  Embed-Color: 16759625

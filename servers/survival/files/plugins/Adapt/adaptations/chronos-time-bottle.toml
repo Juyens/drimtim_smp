@@ -1,0 +1,163 @@
+# Adapt configuration - adaptation:chronos-time-bottle
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Carry a temporal bottle that stores time to accelerate timed blocks and baby animals.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 6
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.35
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 6
+# Controls Play clock sounds for the chronos-time-bottle adaptation.
+playClockSounds = true
+# Maximum seconds a bottle can store before any per-level scaling.
+# Effect: Higher values raise the stored time cap at every level.
+baseMaxStoredSeconds = 900.0
+# Extra seconds added to the stored time cap per adaptation level.
+# Effect: Higher values make leveling raise the stored time cap faster.
+maxStoredSecondsPerLevel = 180.0
+# Controls Charge per second for the chronos-time-bottle adaptation.
+chargePerSecond = 0.1
+# Controls Charge per second per level for the chronos-time-bottle adaptation.
+chargePerSecondPerLevel = 0.02
+# Maximum learned players processed in one bottle charge pass.
+# Effect: Higher values refresh more inventories immediately; lower values spread owner-thread inventory work across passes.
+maxPlayersPerPass = 32
+# Duration or timing used by the chronos-time-bottle adaptation.
+baseCookTicksPerStoredSecond = 20.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+cookTicksPerSecondPerLevel = 3.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxCookTicksPerUse = 140
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxCookTicksPerUsePerLevel = 35
+# Scaling applied to the chronos-time-bottle adaptation.
+furnaceSpendMultiplier = 1.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+baseBrewingTicksPerStoredSecond = 20.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+brewingTicksPerSecondPerLevel = 3.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxBrewingTicksPerUse = 140
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxBrewingTicksPerUsePerLevel = 35
+# Scaling applied to the chronos-time-bottle adaptation.
+brewingSpendMultiplier = 1.05
+# Duration or timing used by the chronos-time-bottle adaptation.
+baseCampfireTicksPerStoredSecond = 20.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+campfireTicksPerSecondPerLevel = 3.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxCampfireTicksPerUse = 160
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxCampfireTicksPerUsePerLevel = 40
+# Scaling applied to the chronos-time-bottle adaptation.
+campfireSpendMultiplier = 0.9
+# Duration or timing used by the chronos-time-bottle adaptation.
+baseEntityAgeTicksPerStoredSecond = 20.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+entityAgeTicksPerSecondPerLevel = 4.0
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxEntityAgeTicksPerUse = 180
+# Duration or timing used by the chronos-time-bottle adaptation.
+maxEntityAgeTicksPerUsePerLevel = 55
+# Scaling applied to the chronos-time-bottle adaptation.
+entitySpendMultiplier = 1.35
+# Maximum cap applied to the chronos-time-bottle adaptation.
+maxGrowthStepsPerUse = 6
+# Maximum cap applied to the chronos-time-bottle adaptation.
+maxGrowthStepsPerUsePerLevel = 2
+# Controls Allow sapling tree generation for the chronos-time-bottle adaptation.
+allowSaplingTreeGeneration = true
+# Chance for the chronos-time-bottle adaptation to trigger.
+saplingGrowChanceBase = 0.18
+# Chance for the chronos-time-bottle adaptation to trigger.
+saplingGrowChancePerLevel = 0.04
+# Scaling applied to the chronos-time-bottle adaptation.
+growthCostMultiplier = 1.0
+# Controls Growth cost reduction per level for the chronos-time-bottle adaptation.
+growthCostReductionPerLevel = 0.05
+# Minimum threshold required for the chronos-time-bottle adaptation.
+minGrowthCostLevelScale = 0.45
+# Minimum threshold required for the chronos-time-bottle adaptation.
+minGrowthStepSeconds = 0.06
+# Controls Sapling growth steps for the chronos-time-bottle adaptation.
+saplingGrowthSteps = 2
+# Controls Stem growth steps for the chronos-time-bottle adaptation.
+stemGrowthSteps = 7
+# Controls Berry growth steps for the chronos-time-bottle adaptation.
+berryGrowthSteps = 3
+# Controls Vine growth steps for the chronos-time-bottle adaptation.
+vineGrowthSteps = 5
+# Controls Cave vine growth steps for the chronos-time-bottle adaptation.
+caveVineGrowthSteps = 5
+# Controls Kelp growth steps for the chronos-time-bottle adaptation.
+kelpGrowthSteps = 5
+# Controls Default growth steps for the chronos-time-bottle adaptation.
+defaultGrowthSteps = 4
+# Controls Crop natural seconds for the chronos-time-bottle adaptation.
+cropNaturalSeconds = 300.0
+# Controls Nether wart natural seconds for the chronos-time-bottle adaptation.
+netherWartNaturalSeconds = 420.0
+# Controls Sapling natural seconds for the chronos-time-bottle adaptation.
+saplingNaturalSeconds = 900.0
+# Controls Stem natural seconds for the chronos-time-bottle adaptation.
+stemNaturalSeconds = 660.0
+# Controls Berry bush natural seconds for the chronos-time-bottle adaptation.
+berryBushNaturalSeconds = 260.0
+# Controls Vine natural seconds for the chronos-time-bottle adaptation.
+vineNaturalSeconds = 300.0
+# Controls Cave vine natural seconds for the chronos-time-bottle adaptation.
+caveVineNaturalSeconds = 280.0
+# Controls Kelp natural seconds for the chronos-time-bottle adaptation.
+kelpNaturalSeconds = 240.0
+# Controls Default growable natural seconds for the chronos-time-bottle adaptation.
+defaultGrowableNaturalSeconds = 420.0
+# Scaling applied to the chronos-time-bottle adaptation.
+cropCostMultiplier = 1.0
+# Scaling applied to the chronos-time-bottle adaptation.
+netherWartCostMultiplier = 1.2
+# Scaling applied to the chronos-time-bottle adaptation.
+saplingCostMultiplier = 2.2
+# Scaling applied to the chronos-time-bottle adaptation.
+stemCostMultiplier = 1.4
+# Scaling applied to the chronos-time-bottle adaptation.
+berryBushCostMultiplier = 0.8
+# Scaling applied to the chronos-time-bottle adaptation.
+vineCostMultiplier = 0.85
+# Scaling applied to the chronos-time-bottle adaptation.
+caveVineCostMultiplier = 0.9
+# Scaling applied to the chronos-time-bottle adaptation.
+kelpCostMultiplier = 0.75
+# Scaling applied to the chronos-time-bottle adaptation.
+defaultGrowableCostMultiplier = 1.0
+# XP gain tuning for the chronos-time-bottle adaptation.
+xpPerCookTick = 0.08
+# XP gain tuning for the chronos-time-bottle adaptation.
+xpPerBrewTick = 0.08
+# XP gain tuning for the chronos-time-bottle adaptation.
+xpPerCampfireTick = 0.08
+# XP gain tuning for the chronos-time-bottle adaptation.
+xpPerEntityAgeTick = 0.06
+# XP gain tuning for the chronos-time-bottle adaptation.
+xpPerGrowthStep = 2.0
+# XP gain tuning for the chronos-time-bottle adaptation.
+maxXPPerUse = 55.0
+

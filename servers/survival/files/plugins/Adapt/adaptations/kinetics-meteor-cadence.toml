@@ -1,0 +1,49 @@
+# Adapt configuration - adaptation:kinetics-meteor-cadence
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Sneak while falling with a mace to accelerate sharply downward into your smash.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 2
+# Base gravity multiplier bonus while diving at level 1.
+# Effect: Higher values make dives accelerate downward faster.
+gravityBoostBase = 0.3
+# Additional gravity multiplier bonus granted at max level.
+# Effect: Higher values make max-level dives accelerate downward faster.
+gravityBoostFactor = 0.6
+# Base air drag reduction while diving at level 1.
+# Effect: Higher values let dives keep more speed through the air.
+dragCutBase = 0.2
+# Additional air drag reduction granted at max level.
+# Effect: Higher values let max-level dives keep more speed through the air.
+dragCutFactor = 0.4
+# Downward velocity added once per game tick while diving at level 1.
+# Effect: Higher values make every meteor dive gain fall speed more aggressively.
+downwardAccelerationBase = 0.2
+# Additional downward acceleration granted at max level.
+# Effect: Higher values make maximum-level meteor dives reach terminal speed sooner.
+downwardAccelerationFactor = 0.3
+# Fastest downward velocity Meteor Cadence itself can produce in blocks per tick.
+# Effect: Higher values allow the dive acceleration to reach a faster terminal fall speed.
+terminalFallSpeed = 3.5
+

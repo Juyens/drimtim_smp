@@ -1,0 +1,48 @@
+# Adapt configuration - adaptation:nether-netherrack-mason
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Mine netherrack, basalt, and blackstone faster in the Nether with occasional bonus drops.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.65
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 4
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Controls Haste tier base for the nether-netherrack-mason adaptation.
+hasteTierBase = 1.0
+# Scaling applied to the nether-netherrack-mason adaptation.
+hasteTierFactor = 1.5
+# Duration or timing used by the nether-netherrack-mason adaptation.
+hasteDurationTicks = 120
+# Duration or timing used by the nether-netherrack-mason adaptation.
+hasteRefreshMillis = 4000
+# Chance for the nether-netherrack-mason adaptation to trigger.
+bonusDropChanceBase = 0.08
+# Chance for the nether-netherrack-mason adaptation to trigger.
+bonusDropChanceFactor = 0.35
+# Chance for the nether-netherrack-mason adaptation to trigger.
+maxBonusDropChance = 0.4
+# Chance for the nether-netherrack-mason adaptation to trigger.
+premiumDropChance = 0.25
+# XP gain tuning for the nether-netherrack-mason adaptation.
+xpPerBlock = 1.5
+# XP gain tuning for the nether-netherrack-mason adaptation.
+xpOnBonusDrop = 5.0
+

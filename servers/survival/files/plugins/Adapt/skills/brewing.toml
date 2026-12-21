@@ -1,0 +1,19 @@
+# Adapt configuration - skill:brewing
+# This file is canonicalized on load; comments and new keys may update automatically.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Controls Skill color for the brewing skill.
+skillColor = "&d"
+# Controls Challenge brew1k for the brewing skill.
+challengeBrew1k = 1000.0
+# Controls Challenge brew splash1k for the brewing skill.
+challengeBrewSplash1k = 1000.0
+# XP gain tuning for the brewing skill.
+splashXP = 100.0
+# Cooldown between the brewing skill activations.
+cooldownDelay = 2500
+# Scaling applied to the brewing skill.
+splashMultiplier = 0.4
+

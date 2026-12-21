@@ -1,0 +1,155 @@
+slash-cast:
+  Skills:
+  - sound{s=gore.lightslash;pitch=0.6} @self
+  - state{s=ataqueHorizontal} @self
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=3;width=1.2;damage=15;angle=180;duration=6;roll=<random.-15to15>}
+
+slash-wide-cast:
+  Skills:
+  - sound{s=gore.lightslash;pitch=0.6} @self  
+  - state{s=ataqueIzquierdo} @self
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=4;width=1.6;damage=15;angle=270;duration=9;roll=<random.-15to15>}
+
+slash-x-cast:
+  Skills:
+  - sound{s=gore.lightslash;pitch=0.6} @self  
+  - state{s=Xlash} @self
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          branch=true;twoside=false;
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=3;width=1.2;damage=15;angle=90;duration=5;roll=45} 
+  - delay 8
+  - sound{s=gore.lightslash;pitch=0.6} @self  
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          branch=true;twoside=false;
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=3;width=1.2;damage=15;angle=90;duration=5;roll=135}
+
+slash-vert-cast:
+  Skills:
+  - sound{s=gore.lightslash;pitch=0.6} @self  
+  - state{s=vertical} @self
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=3;width=1.2;damage=15;angle=180;duration=6;roll=<random.75to105>;twoside=false}
+
+slash-multi-cast:
+  Skills:
+  - skill{s=slash-multi-exec;repeat=4;repeatinterval=5}
+
+slash-multi-exec:
+  Skills:
+  - sound{s=gore.lightslash;pitch=0.6} @self
+  - state{s=Xlash} @self
+  - skill{s=slash-exec;origin=@selfeyelocation{yo=-0.25};
+          branch=true;
+          color1=#07FFFD;color2=#6C2DC7;
+          radius=3;width=0.6;damage=15;angle=90;duration=6;roll=<random.-90to90>}  
+
+
+## Actual Slash Logic 
+## Do not modify unless you know what you're doing!
+
+slash-exec:
+  Skills:
+  - CancelEvent{sync=true} @self
+
+  - setvariable{var=skill.twoside;value="<skill.twoside|true>";type=STRING}
+  - setvariable{var=skill.roll;value="<skill.roll|0>"} 
+  - setvariable{var=skill.yaw;value="<skill.yaw|0>"}
+  - setvariable{var=skill.pitch;value="<skill.pitch|0>"}
+  - setvariable{var=skill.roll;value="<random.0to1>*180+<skill.var.roll>"} ?variableequals{var=skill.twoside;value="true"}
+  
+  
+  - setvariable{var=skill.angle;value="<skill.angle|180>"}
+  - setvariable{var=skill.radius;value="<skill.radius|3>"}
+  - setvariable{var=skill.points;value="<skill.var.angle>/6*180/<skill.var.angle>"}
+  
+  - setvariable{var=skill.currentwidth;value="0.3";type=FLOAT}
+  - setvarloc{var=skill.originloc;v=@origin}
+#   origin=@VariableLocation{var=skill.originloc}
+ 
+
+#  - message{m="twoside"} @self ?variableequals{var=skill.twoside;value="true"}
+#  - message{m="<skill.var.roll> <skill.var.yaw> <skill.var.pitch>"} @self
+  - skill{s=slash-exec-180} ?variableequals{var=skill.angle;value=180}
+  - skill{s=slash-exec-sub180} ?variableinrange{var=skill.angle;value=<180}
+  - skill{s=slash-exec-plus180} ?variableinrange{var=skill.angle;value=>180}
+
+slash-exec-180:
+  Skills:
+  - setvariable{var=skill.points;value="<skill.var.angle>/4"}
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo=0;w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-vfx-fire;
+      duration=<skill.duration>} @Origin
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo=0;w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-hit-fire;
+      duration=0} @Origin
+
+slash-exec-sub180:
+  Skills:
+  - setvariable{var=skill.points;value="<skill.var.angle>/7*180/<skill.var.angle>"}
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo=1;w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-vfx-fire;
+      duration=<skill.duration>} @Origin
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo=1;w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-hit-fire;
+      duration=0} @Origin
+
+slash-exec-plus180:
+  Skills:
+  - setvariable{var=skill.points;value="<skill.var.angle>/7*<skill.var.angle>/180"}
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo="-<skill.var.radius>+1";w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-vfx-fire;
+      duration=<skill.duration>} @Origin
+  - slash{FromOrigin=true;mpd=true;a=<skill.var.angle>;fo="-<skill.var.radius>+1";w=<skill.var.radius>;h=<skill.var.radius>;p="<skill.var.points>";yo=0;
+      roll=<skill.var.roll>;yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;
+      oP=slash-hit-fire;
+      duration=0} @Origin
+
+slash-vfx-fire:
+  Skills:
+  - projectile{fo=true;origin=@VariableLocation{var=skill.originloc};tickInterpolation=12;syo=0;sfo=0;
+    onEnd=slash-vfx-logic;
+    highAccuracyMode=true;v="<skill.var.radius>*12";MaxRange=<skill.var.radius>;i=1;g=0;hR=0.25;vR=0.25;hnp=true;se=false;sb=false}
+
+slash-hit-fire:
+  Skills: 
+  - projectile{fo=true;origin=@VariableLocation{var=skill.originloc};tickInterpolation=12;syo=0;sfo=0;
+    onHit=slash-hit-logic;
+    highAccuracyMode=true;v="<skill.var.radius>*12";MaxRange=<skill.var.radius>;i=1;g=0;hR=0.1;vR=0.1;hnp=true;se=false;sb=true}
+#    ot=[ - e:p{p=spark;a=1} ];
+
+slash-vfx-logic:
+  Skills:
+  - setvariable{var=skill.currentwidth;value="<skill.var.currentwidth>+<skill.width>/<skill.var.points>";type=FLOAT} 
+  - vskill{s=<skill.vfx|slash-vfx>}
+
+slash-hit-logic:
+  TargetConditions:
+  - hasaura{aura=slashinvun} false
+  Skills:
+  - aura{auraname=slashinvun;d=2;ma=true}
+  - vskill{s=<skill.hit|slash-hit-entity>} 
+
+# Default VFX and Hit
+
+slash-vfx:
+  Skills:
+ # - message{m="<skill.var.currentwidth>"} @self
+  - effect:particleline{fo=true;p=spark;a=1;speed=0.1;db=0.03} @ProjectileForward{f="-<skill.var.currentwidth>/2"}
+  - effect:particleline{fo=true;p=dust_color_transition;color1="<skill.color1|#FAE9DA>";color2="<skill.color2|#FAE9DA>";size=0.9;a=1;speed=0.0;db=0.08} @ProjectileForward{f="-<skill.var.currentwidth>"}
+
+slash-hit-entity:
+  Skills:
+  - damage{a=<skill.damage|8>;pi=true}
+  - sound{s=entity.player.attack.sweep;pitch=1.1}

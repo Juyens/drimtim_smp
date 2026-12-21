@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:unarmed-meditation
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Meditate while sneaking, still, and empty-handed to slowly build absorption hearts.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Base absorption cap in health points at level 1.
+# Effect: Higher values allow more stored absorption early.
+absorptionCapBase = 2.0
+# Additional absorption cap granted at max level.
+# Effect: Higher values allow more stored absorption as levels increase.
+absorptionCapFactor = 10.0
+# Absorption health points gained per meditation pulse.
+# Effect: Higher values build absorption faster.
+gainPerPulse = 0.5
+# Milliseconds after combat before meditation can resume.
+# Effect: Higher values force a longer calm period after fighting.
+combatLockoutMillis = 8000
+# Maximum squared movement distance still considered stationary.
+# Effect: Higher values tolerate more drift while meditating.
+stationaryEpsilonSquared = 0.01
+# Silent XP granted per meditation pulse.
+# Effect: Higher values speed up unarmed skill progression from meditating.
+xpPerPulse = 1.2
+

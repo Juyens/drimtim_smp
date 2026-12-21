@@ -1,0 +1,5463 @@
+# ╔═════════════════════════════════════════════════════════════════════════════════════════╗
+# ║                                                                                         ║
+# ║            ░███████╗   ██╗░░░██╗███████╗░██████╗░░█████╗░░██████╗   ░███████╗           ║
+# ║            ██╔██╔══╝   ██║░░░██║██╔════╝██╔════╝░██╔══██╗██╔════╝   ██╔██╔══╝           ║
+# ║            ╚██████╗░   ╚██╗░██╔╝█████╗░░██║░░██╗░███████║╚█████╗░   ╚██████╗░           ║
+# ║            ░╚═██╔██╗   ░╚████╔╝░██╔══╝░░██║░░╚██╗██╔══██║░╚═══██╗   ░╚═██╔██╗           ║
+# ║            ███████╔╝   ░░╚██╔╝░░███████╗╚██████╔╝██║░░██║██████╔╝   ███████╔╝           ║
+# ║            ╚══════╝░   ░░░╚═╝░░░╚══════╝░╚═════╝░╚═╝░░╚═╝╚═════╝░   ╚══════╝░           ║
+# ║                                                                                         ║
+# ║  HELLO, THIS IS A PREMIUM PLUGIN FOR MINECRAFT!                                         ║
+# ║  Author - MyShimado. For all questions in the discord.                                  ║
+# ║                                                                                         ║
+# ║                          [ PLUGIN / PLACEHOLDERS / PERMISSIONS]                         ║
+# ║                 https://polymart.org/resource/vegas-casino-plugin.3200                  ║
+# ║                   https://www.spigotmc.org/members/myshimado.1240004/                   ║
+# ║                                                                                         ║
+# ║                                       [ DISCORD ]                                       ║
+# ║                          https://discord.com/invite/ahDTQRX6Fb                          ║
+# ║                                                                                         ║
+# ║                 !!! TITLE SHOULD BE UNIQUE FOR EACH GUI, AND NOT ' ' !!!                ║
+# ╚═════════════════════════════════════════════════════════════════════════════════════════╝
+
+# ➥ DO NOT CHANGE! THIS IS UPDATE CONTROL
+Version: Gargantua v.31
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                        BASIC GENERAL SETTINGS                          ║
+# ║  Languages: en, ru, de, fr, it, es, pl, ua, ch, cz, pt, ko, nl         ║
+# ║  It will install new language file after reload!                       ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Language: en
+Send message to op (discord support): true
+
+# ➥ Disables click and message sounds. Doesn't disable background music if the BoomBox plugin is installed.
+Sounds enabled: true
+
+# ➥ Saves all information about defeats, victories, game mode for each player and mode separately.
+Use statistics: true
+
+# ➥ For example: from 1307500.55 to 1,307,500.55
+Currency format enabled: true
+
+# ➥ This is the name for the main command. You can specify several of them. It will be /vegas help or /games help
+# ➥ You need to restart the server or enter "/reload confirm" to implement it!
+Command aliases:
+- vegas
+- games
+
+# ➥  Records information on how much a player won/lost, in what game mode, when, and so on.
+#     After reaching 1000 values, old data is overwritten by new ones.
+Use game logs: true
+Maximum number of log entries: 1000
+Developers decoration resource pack enabled: false
+Casino center the custom model: true
+
+# ➥ Removes and adds table textures after restart. Needed if textures were accidentally removed.
+#   Disable this function if it is not needed, or tables are duplicated!
+Update textures after restart (custom model data): false
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                            MYSQL DATABASE                              ║
+# ║  By default, the plugin saves all information in .yml and SQLite.      ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+MySQL enabled: false
+MySQL database:
+  host: localhost
+  port: 3306
+  database: db
+  user: username
+  password: password
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                          CROSS-SERVER (REDIS)                          ║
+# ║  Allows players from different servers to play in the same match.      ║
+# ║  Every server must have a unique "unique-server-id".                   ║
+# ║  All servers must use the same chip type.                              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Redis:
+  enabled: false
+  unique-server-id: server-1
+  host: YOUR_REDIS_HOST
+  port: 19811
+  password: YOUR_REDIS_PASSWORD # leave blank if auth is not configured
+  database: 0 # logical Redis database number (0-15 by default)
+  timeout: 20000 # connection timeout in ms
+  pool:
+    max-total: 16 # max. Number of connections in the pool
+    max-idle: 8
+    min-idle: 2
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                               ECONOMY                                  ║
+# ║  You can set as chips: MONEY, ITEMS (for example: diamonds), CHIPS.    ║
+# ║  1) If you set money, then the bet will be taken in digital currency,  ║
+# ║     for example from the Vault wallet, or if Vault is not installed,   ║
+# ║     then from the Vegas plugin balance. It can be seen in Vegas shop.  ║
+# ║     Or with the command: /vegas balance                                ║
+# ║  2) If you set the items, you will be able to bet any items.           ║
+# ║     However, you will need to change the coefficients so that they     ║
+# ║     are not fractional, but whole. And the business system does not    ║
+# ║     work with items. You can bet any items: SAND, STICK, DIAMOND or    ║
+# ║     set item for the bet by taking it in the main hand and entering    ║
+# ║     the command /vegas set chip                                        ║
+# ║     In this case, players will be able to place only this item.        ║
+# ║     And jackpot works only with the installed item.                    ║
+# ║  3) The chip is standard. They have different price categories and     ║
+# ║     you can keep them, buy more or sell them.                          ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+# ➥ CHIPS, ITEMS, MONEY
+What will be used as chips: CHIPS
+
+# ➥ If you have CoinsEngine with Vault, you can specify the currency.
+CoinsEngine currency id: money
+
+# ➥ If you want the Vault/CoinsEngine economy not to interfere with this plugin, or you
+#   don't have Vault/CoinsEngine installed on your server, you can enable this option.
+#   And then the money from sales in the internal shop will go to a virtual account,
+#   from where you can buy chips, and then sell them and exchange them for items in the shop again.
+Use vegas economy: true
+
+# ➥ In seconds. With a period. This delay is needed to prevent the user from deliberately loading the database.
+Delay to change the bet price: 0.5
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              FREE SPINS                                ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+# ➥ This option allows players to spin without placing a bet. This is the number of spins given to a new player.
+#   It can then be given out using the command /vegas freespins give <player> <number> or /vegas freespins set <player> <number>
+#   The player simply needs to click on the slot to place the bet!
+Number of free spins for a new player: 0
+
+# ➥ This is the price this 1 free spin will cost. If you have the "ITEMS" chip type, it's indicated in numbers, for example, 6.
+#    Roughly speaking, it is the same as if the player had placed a 1000$ chip.
+#    A player can bet only 1 free spin at a time.
+Cost of one free spin: 1000.0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                                 CHIPS                                  ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+# ➥ [Material, Price with dot, Glowing, Custom model data(or item model)]
+#    You can add more chips, but 1 chip SHOULD HAVE PRICE = 0.0
+Chips materials:
+- - DIAMOND
+  - 0.0
+  - false
+  - 5680101
+- - DIAMOND
+  - 10.0
+  - false
+  - 5680102
+- - DIAMOND
+  - 50.0
+  - false
+  - 5680103
+- - DIAMOND
+  - 100.0
+  - false
+  - 5680104
+- - DIAMOND
+  - 500.0
+  - false
+  - 5680105
+- - DIAMOND
+  - 1000.0
+  - false
+  - 5680106
+- - DIAMOND
+  - 5000.0
+  - false
+  - 5680107
+- - DIAMOND
+  - 10000.0
+  - false
+  - 5680108
+- - DIAMOND
+  - 50000.0
+  - false
+  - 5680109
+- - DIAMOND
+  - 100000.0
+  - false
+  - 5680110
+Sell chips by right click in the main GUI: true
+Disable copy chips in creative: true
+Can put chips in chests: true
+
+# ➥ The minimum price of a chip that can be
+Min chip price: 0.01
+
+# ➥ If you win, the entire winnings will be credited to your balance, not in chips.
+Transfer all winning money to your balance (not to chips): false
+
+# ➥ It is indicated as a percentage.
+#   If a chip costs 100$ and the tax is 15.0, in percent, then the player will buy it for 115$
+#   If a chip costs 100$ and the tax is 10.0, in percent, then the player will sell it for 90$
+Tax on the purchase of chips: 0.0
+Tax on the sale of chips: 0.0
+
+# ➥ If you don't want chips with a crooked price (For example: 113.25$, 115$, 12.43$), activate this option.
+#   Remaining balances that do not fall within the denomination value will be removed. For example: 0.43$, 0.11$ 0.98$
+#   In this case 153.43$ will be: 100$ + 50$ + 1$ + 1$ + 1$
+Chip denominations enabled: true
+Chip denominations:
+- 100000.0
+- 50000.0
+- 10000.0
+- 5000.0
+- 1000.0
+- 500.0
+- 100.0
+- 50.0
+- 10.0
+- 1.0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                            BUSINESS PARAMS                             ║
+# ║  Works only with chip types: CHIPS, MONEY                              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+# ➥ When the player places the table, all the money for the loss of the
+#   players goes to his account. If the player wins, balance is reduced.
+#   If the owner does not have money to pay out, then the prize will be paid out as much as he has on his balance.
+#   Or, if the forced withdrawal option is enabled, then the balance will go into minus.
+Business tables enabled: false
+Minimal balance of owner to start play: 100000.0
+Forced withdrawal enabled: false
+
+# ➥ You need to enter player UUID or player nickname. This player must have been on the server before.
+#   When a player buys chips, the money goes to that player's account. And when he sells them, the money is taken out of that account.
+#   If you have the chip type set to MONEY, then the payouts for winning will also be withdrawn from this account.
+#   And it will work as a business option.
+Town bank account: ''
+Minimal balance of town to start play: 100000.0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                               JACKPOT                                  ║
+# ║  Works only in single player modes (you can change). When a player     ║
+# ║  loses, part of the bet goes towards the overall jackpot balance.      ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Jackpot enabled: true
+
+# ➥ By default, money going into the jackpot balance is not taken into account from the main loss.
+#   If the option is active and the business system is active, then the owner will receive, for example,
+#   instead of $1000, $800, and $200 will go towards the jackpot.
+The percentage of the jackpot is deducted from the loss: false
+# ➥ This is how many games must be played before the jackpot and its percentage of hits are triggered
+Jackpot number of games played before activation: 20
+# ➥ Items that will gush out when a player hits the jackpot. Purely a visual effect.
+#   - ['Material', Custom model data(or item model)]
+Jackpot drop animation items: []
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                            DISCORD SETTINGS                            ║
+# ║  You can set up discord messages to be send when a player win or lose  ║
+# ║  For this you need a plugin - DiscordSRV                               ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Use DiscordSRV: false
+# ➥ Open DiscordSRV config and find "Channels".
+#   Add your channel integer id there with the name "vegas" in the DiscordSRV config.
+#   It should be looks like that: Channels: {"global": "7231843381385#####", "vegas": "your channel id"}
+DiscordSRV channel: vegas
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                                 TABLES                                 ║
+# ║  You can edit material of game tables. If players cant open game       ║
+# ║  even with permissions, change to a non-interactive block.             ║
+# ║  You can move the stands along the Y axis and disable some parts.      ║
+# ║  To kill stands enter (If for some reason it stayed):                  ║
+# ║  /minecraft:kill @e[type=armor_stand,distance=0..2] AND STAY CLOSE!    ║
+# ║                                                                        ║
+# ║        !!! WorldEdit copy/delete/move does not work on this !!!        ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+# ➥ All possible games: ALL, Roulette, Darts, Drums, Races, Pyramid, Stairs, Lottery, Crash, Classic, Blackjack, RockPaperScissors, TicTacToe, DeadMansChest, Poker, Dice, Minesweeper, DoubleRoulette
+#   If you have custom games, not from this plugin, but from addon, you can set game mode name too.
+#   YOU SHOULD ALSO EDIT VALUES IN MESSAGES CONFIG!
+#   All possible animations: VOLCANIC, LEPRECHAUN, THUNDER, ETHEREUM, MYSTICAL, TRENT
+#   To disable glass, animation, concrete, carpet - remove line.
+#   Example, the shortest variant with all required fields:
+#   Tables:
+#     VOLCANIC:
+#       material-to-place: 'ENDER_CHEST'
+#       material: 'ENDER_CHEST'
+#       game: 'ALL'
+
+Tables:
+  Crash:
+    material-to-place: BARRIER
+    game: Crash
+    material: PRISMARINE
+    custom-model-data: 66608
+  Poker:
+    material-to-place: BARRIER
+    game: Poker
+    material: PRISMARINE
+    custom-model-data: 66614
+  RockPaperScissors:
+    material-to-place: BARRIER
+    game: RockPaperScissors
+    material: PRISMARINE
+    custom-model-data: 66611
+  Minesweeper:
+    material-to-place: BARRIER
+    game: Minesweeper
+    material: PRISMARINE
+    custom-model-data: 66616
+  Dice:
+    material-to-place: BARRIER
+    game: Dice
+    material: PRISMARINE
+    custom-model-data: 66615
+  Roulette:
+    material-to-place: BARRIER
+    game: Roulette
+    material: PRISMARINE
+    custom-model-data: 66601
+  Classic:
+    material-to-place: BARRIER
+    game: Classic
+    material: PRISMARINE
+    custom-model-data: 66609
+  DeadMansChest:
+    material-to-place: BARRIER
+    game: DeadMansChest
+    material: PRISMARINE
+    custom-model-data: 66613
+  DoubleRoulette:
+    material-to-place: BARRIER
+    game: DoubleRoulette
+    material: PRISMARINE
+    custom-model-data: 66617
+  Pyramid:
+    material-to-place: BARRIER
+    game: Pyramid
+    material: PRISMARINE
+    custom-model-data: 66605
+  Races:
+    material-to-place: BARRIER
+    game: Races
+    material: PRISMARINE
+    custom-model-data: 66604
+  Lottery:
+    material-to-place: BARRIER
+    game: Lottery
+    material: PRISMARINE
+    custom-model-data: 66607
+  TicTacToe:
+    material-to-place: BARRIER
+    game: TicTacToe
+    material: PRISMARINE
+    custom-model-data: 66612
+  Darts:
+    material-to-place: BARRIER
+    game: Darts
+    material: PRISMARINE
+    custom-model-data: 66602
+  Stairs:
+    material-to-place: BARRIER
+    game: Stairs
+    material: PRISMARINE
+    custom-model-data: 66606
+  Blackjack:
+    material-to-place: BARRIER
+    game: Blackjack
+    material: PRISMARINE
+    custom-model-data: 66610
+  Drums:
+    material-to-place: BARRIER
+    game: Drums
+    material: PRISMARINE
+    custom-model-data: 66603
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                      BACKGROUND MUSIC (OPTIONAL)                       ║
+# ║  While playing in different modes, or while in the main menu, you can  ║
+# ║  listen to custom melodies. These can be .nbs files, or, if you have   ║
+# ║  a resource pack, even ogg songs. This means that any music can be     ║
+# ║  listened to right in the game! You need the BoomBox plugin to work:   ║
+# ║  https://builtbybit.com/resources/boombox-music-plugin.44003/          ║
+# ║  Write to my discord channel and I will gift it to you!                ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Music GUI size: 6
+# ➥ Slot: ['Material or head URL', Custom model data(or item model)]
+Music GUI empty materials: {}
+Music GUI previous page button slots: 48
+Music GUI previous page button material:
+- "37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645"
+- 0
+Music GUI next page button slots: 50
+Music GUI next page button material:
+- "682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e"
+- 0
+Music GUI page button slots: 49
+# ➥ Page: ['Material', Custom model data(or item model)]
+#   The text of the buttons also MUST BE configured in the message config.
+Music GUI page button materials:
+  1:
+  - "d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575"
+  - 0
+  2:
+  - "96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38"
+  - 0
+  3:
+  - "cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749"
+  - 0
+  4:
+  - "d198d56216156114265973c258f57fc79d246bb65e3c77bbe8312ee35db6"
+  - 0
+  5:
+  - "7fb91bb97749d6a6eed4449d23aea284dc4de6c3818eea5c7e149ddda6f7c9"
+  - 0
+  6:
+  - "9c613f80a554918c7ab2cd4a278752f151412a44a73d7a286d61d45be4eaae1"
+  - 0
+  7:
+  - "9e198fd831cb61f3927f21cf8a7463af5ea3c7e43bd3e8ec7d2948631cce879"
+  - 0
+  8:
+  - "84ad12c2f21a1972f3d2f381ed05a6cc088489fcfdf68a713b387482fe91e2"
+  - 0
+  9:
+  - "9f7aa0d97983cd67dfb67b7d9d9c641bc9aa34d96632f372d26fee19f71f8b7"
+  - 0
+  10:
+  - "b0cf9794fbc089dab037141f67875ab37fadd12f3b92dba7dd2288f1e98836"
+  - 0
+  11:
+  - "3997e7c194c4702cd214428e1f5e64615726a52f7c6e3a337893091e786722a"
+  - 0
+  12:
+  - "7e14f14f1e12ea72575f68134bb4f2b9ec6ce6205525bfc4c62654c55dae547"
+  - 0
+  13:
+  - "ed3d5a31819af5665e1ce396bbf8f1e4d98ffd18222da46fadb61cf79562f8"
+  - 0
+  14:
+  - "edc3c228dc17254124b6be51f5cb26d08f89727ad27463ff9c4bc29918e1ab"
+  - 0
+  15:
+  - "f6bec38d26c02f43dcbf9b1d48b34f1bc4737a6938f2664d4e764272a9b39b61"
+  - 0
+  16:
+  - "42d9786a312cb0b5167312f43d747150e7eb528c3d6e9dd27438507dd979a7f3"
+  - 0
+  17:
+  - "7be20edf7c2ee65251f771d8673d5ba72adf8945d3eb27d79b9ba97407f76"
+  - 0
+  18:
+  - "1beb64cf826831eca246f12c3d397f6881decf98ade887e6bc01ab54263128"
+  - 0
+  19:
+  - "1f4de1282fbe384975d91c7ec4e2df2ff17c9da4642bb4ae36af4541a4987b16"
+  - 0
+  20:
+  - PAPER
+  - 0
+
+# ➥ READ CAREFULLY! Works only with BoomBox plugin!
+#   You can use the IDs of these songs to set the playback sound for example: background, victory, defeat, etc.
+#
+#   You can specify 2 types of songs: .nbs and .ogg format!
+#
+#   1)For .NBS songs:
+#   To do this, you need to specify the name of the file in the "Music" folder.
+#   The file name must be without spaces, .nbs in the end and not too long!
+#   Set -> filename: main_gui
+#
+#   2)For .OGG songs (YOU NEED TO HAVE A RESOURCE PACK):
+#   The full name of the song that you will need to specify can be found by entering the /playsound <song name> command
+#   in the game, and you will be given a list of where you need to find this song!
+#   And enter the song duration in seconds!
+#   Set -> sound: 'minecraft:music_disc.song1'
+#   Set -> duration: 112
+#
+#   Sounds that have a full list of settings (such as "background_1") will be displayed in the music menu, where the player can select them.
+#   If you want it only for sounds of winning, losing, etc., then it is enough to specify the "filename" for the .nbs songs.
+#   Or "sound" and "duration" for .ogg songs. Check examples below!
+Music GUI songs:
+  defeat:
+    filename: defeat
+  background_4:
+    filename: background_4
+    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    lore: []
+    material: "MUSIC_DISC_MALL"
+    custom-model-data: 0
+    permission: ''
+    custom-model-data-activated: 0
+    slot: 13
+    page: 1
+    title: '&eAhxello - Frisbee'
+  background_3:
+    filename: background_3
+    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    lore: []
+    material: "MUSIC_DISC_BLOCKS"
+    custom-model-data: 0
+    permission: ''
+    custom-model-data-activated: 0
+    slot: 12
+    page: 1
+    title: '&eAhrix - Nova'
+  bonus:
+    filename: bonus
+  jackpot:
+    filename: jackpot
+  background_2:
+    filename: background_2
+    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    lore: []
+    material: "MUSIC_DISC_11"
+    custom-model-data: 0
+    permission: ''
+    custom-model-data-activated: 0
+    slot: 11
+    page: 1
+    title: '&eA Little Piece if Heaven'
+  victory:
+    filename: victory
+  background_1:
+    filename: background_1
+    material-activated: "a79a5c95ee17abfef45c8dc224189964944d560f19a44f19f8a46aef3fee4756"
+    lore: []
+    material: "MUSIC_DISC_CAT"
+    custom-model-data: 0
+    permission: ''
+    custom-model-data-activated: 0
+    slot: 10
+    page: 1
+    title: '&eSmash Mouth - All Star'
+  draw:
+    filename: draw
+#  song1:  # Custom ogg song
+#    slot: 5
+#    page: 1
+#    sound: 'minecraft:music_disc.song1'
+#    duration: 112
+#    title: '&c&lWONDERFUL SONG'
+#    lore: []
+#    permission: ''
+#    material: 'STICK'
+#    custom-model-data: 5659113
+#    material-activated: 'STICK'
+#    custom-model-data-activated: 5659114
+
+# ➥ You can also specify the ID of a song that will be turned on automatically if the player has not yet set his own song.
+#   Works for Main GUI, Shop and Statistics GUI.
+#   Or you can set empty line ''
+Main GUI default music: background_1
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                         DECORATIONS (OPTIONAL)                         ║
+# ║  Adds a variety of lounge-style decor items: tables, chairs, etc.      ║
+# ║  Works only with activated option if you have a resource pack.         ║
+# ║  You can attach your textures from any other resource pack or use      ║
+# ║  a ready-made pack with many items:                                    ║
+# ║  https://builtbybit.com/resources/lounge-decoration-pack.92031/        ║
+# ║  And activated option "Developers decoration resource pack enabled"    ║
+# ║  You can edit items in the "decorations.yml" file.                     ║
+# ║                                                                        ║
+# ║        !!! WorldEdit copy/delete/move does not work on this !!!        ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Decorations GUI size: 6
+# ➥ Slot: ['Material or head URL', Custom model data(or item model)]
+Decorations GUI empty materials: {}
+Decorations GUI previous page button slots:
+- 8
+- 17
+Decorations GUI previous page button material:
+- "37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645"
+- 0
+Decorations GUI next page button slots:
+- 35
+- 44
+Decorations GUI next page button material:
+- "682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e"
+- 0
+Decorations GUI page button slots: 49
+# ➥ Page: ['Material', Custom model data(or item model)]
+#   The text of the buttons also MUST BE configured in the message config.
+Decorations GUI page button materials:
+  1:
+  - "d2a6f0e84daefc8b21aa99415b16ed5fdaa6d8dc0c3cd591f49ca832b575"
+  - 0
+  2:
+  - "96fab991d083993cb83e4bcf44a0b6cefac647d4189ee9cb823e9cc1571e38"
+  - 0
+  3:
+  - "cd319b9343f17a35636bcbc26b819625a9333de3736111f2e932827c8e749"
+  - 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                       MAIN GUI (FOR ALL GAMES)                         ║
+# ║  If you want to disable slot set: -1 (for array: [])                   ║
+# ║  You also can set button to many slots. Example:                       ║
+# ║  Statistics slots: 53    =>    Statistics slots: [52, 53]              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Main GUI size: 6
+Hide game icon in the GUI if no permissions available: false
+Statistics button slots: 53
+Statistics button material:
+- STICK
+- 5600000
+Shop button slots: 45
+Shop button material:
+- STICK
+- 5600000
+
+# ➥ Works only with BoomBox plugin.
+Music buttons slots: 52
+Music button material (inactive):
+- STICK
+- 5600000
+Music button material (active):
+- STICK
+- 5600000
+
+# ➥ Slot: [Material, Custom model data(or item model)]
+Main GUI empty slots: {}
+
+# ➥ Slot: [Material, Price with dot, Glowing, Custom model data(or item model)]
+#   Works only with "CHIPS" type
+Chips slots:
+  48:
+  - STICK
+  - 100.0
+  - false
+  - 5658122
+  49:
+  - STICK
+  - 1000.0
+  - false
+  - 5658123
+  50:
+  - STICK
+  - 10000.0
+  - false
+  - 5658124
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                        MAIN GUI (FOR ONE GAME)                         ║
+# ║  If you want to disable slot set: -1 (for array: [])                   ║
+# ║  You also can set button to many slots. Example:                       ║
+# ║  Statistics slots: 53    =>    Statistics slots: [52, 53]              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Main GUI size (one game): 6
+
+# ➥ If you want to open the game immediately without opening main GUI
+#   When you click on the table, it will open instantly.
+Open game immediately: false
+Statistics button slots (one game): 53
+Statistics button material (one game):
+- STICK
+- 5600000
+Shop button slots (one game): 45
+Shop button material (one game):
+- STICK
+- 5600000
+
+# ➥ Works only with BoomBox plugin.
+Music buttons slots (one game): 52
+Music button material (one game, inactive):
+- STICK
+- 5600000
+Music button material (one game, active):
+- STICK
+- 5600000
+
+# ➥ Slot: [Material, Custom model data(or item model)]
+Main GUI empty slots (one game): {}
+
+# ➥ Slot: [Material, Price with dot, Enchanted, Custom model data(or item model)]
+#   Works only with "CHIPS" type
+Chips slots (one game):
+  48:
+  - STICK
+  - 100.0
+  - false
+  - 5658122
+  49:
+  - STICK
+  - 1000.0
+  - false
+  - 5658123
+  50:
+  - STICK
+  - 10000.0
+  - false
+  - 5658124
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                            STATISTICS GUI                              ║
+# ║  If you want to disable slot set: -1 (for array: [])                   ║
+# ║  You also can set button to many slots. Example:                       ║
+# ║  Statistics slots: 53    =>    Statistics slots: [52, 53]              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Statistics GUI size: 6
+Games played button slots: 13
+Games played button material:
+- STICK
+- 5600000
+Victories button slots: 11
+Victories button material:
+- STICK
+- 5600000
+Bonuses button slots: -1
+Bonuses button material:
+- STICK
+- 5600000
+Jackpots button slots: -1
+Jackpots button material:
+- STICK
+- 5600000
+Defeats button slots: 15
+Defeats button material:
+- STICK
+- 5600000
+Won money button slots: 21
+Won money button material:
+- STICK
+- 5600000
+Lost money button slots: 23
+Lost money button material:
+- STICK
+- 5600000
+
+# ➥ Slot: [Material, Custom model data(or item model)]
+Statistics GUI empty slots: {}
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              SHOP GUI                                  ║
+# ║  If you want to disable slot set: -1 (for array: [])                   ║
+# ║  You also can set button to many slots. Example:                       ║
+# ║  Statistics slots: 53    =>    Statistics slots: [52, 53]              ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Shop GUI size: 6
+Balance button slots: 26
+Balance button material:
+- STICK
+- 5600000
+
+# ➥ Slot: [Material, Custom model data(or item model)]
+Shop GUI empty slots: {}
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                               CARD DECK                                ║
+# ║  Don't delete or rename the key. You can only change the values        ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Closed card:
+- PAPER
+- 5606101
+Card deck:
+  diamonds:
+    ace:
+    - PAPER
+    - 5606114
+    queen:
+    - PAPER
+    - 5606112
+    king:
+    - PAPER
+    - 5606113
+    jack:
+    - PAPER
+    - 5606111
+    '2':
+    - PAPER
+    - 5606102
+    '3':
+    - PAPER
+    - 5606103
+    '4':
+    - PAPER
+    - 5606104
+    '5':
+    - PAPER
+    - 5606105
+    '6':
+    - PAPER
+    - 5606106
+    '7':
+    - PAPER
+    - 5606107
+    '8':
+    - PAPER
+    - 5606108
+    '9':
+    - PAPER
+    - 5606109
+    '10':
+    - PAPER
+    - 5606110
+  hearts:
+    ace:
+    - PAPER
+    - 5607114
+    queen:
+    - PAPER
+    - 5607112
+    king:
+    - PAPER
+    - 5607113
+    jack:
+    - PAPER
+    - 5607111
+    '2':
+    - PAPER
+    - 5607102
+    '3':
+    - PAPER
+    - 5607103
+    '4':
+    - PAPER
+    - 5607104
+    '5':
+    - PAPER
+    - 5607105
+    '6':
+    - PAPER
+    - 5607106
+    '7':
+    - PAPER
+    - 5607107
+    '8':
+    - PAPER
+    - 5607108
+    '9':
+    - PAPER
+    - 5607109
+    '10':
+    - PAPER
+    - 5607110
+  clubs:
+    ace:
+    - PAPER
+    - 5609114
+    queen:
+    - PAPER
+    - 5609112
+    king:
+    - PAPER
+    - 5609113
+    jack:
+    - PAPER
+    - 5609111
+    '2':
+    - PAPER
+    - 5609102
+    '3':
+    - PAPER
+    - 5609103
+    '4':
+    - PAPER
+    - 5609104
+    '5':
+    - PAPER
+    - 5609105
+    '6':
+    - PAPER
+    - 5609106
+    '7':
+    - PAPER
+    - 5609107
+    '8':
+    - PAPER
+    - 5609108
+    '9':
+    - PAPER
+    - 5609109
+    '10':
+    - PAPER
+    - 5609110
+  spades:
+    ace:
+    - PAPER
+    - 5608114
+    queen:
+    - PAPER
+    - 5608112
+    king:
+    - PAPER
+    - 5608113
+    jack:
+    - PAPER
+    - 5608111
+    '2':
+    - PAPER
+    - 5608102
+    '3':
+    - PAPER
+    - 5608103
+    '4':
+    - PAPER
+    - 5608104
+    '5':
+    - PAPER
+    - 5608105
+    '6':
+    - PAPER
+    - 5608106
+    '7':
+    - PAPER
+    - 5608107
+    '8':
+    - PAPER
+    - 5608108
+    '9':
+    - PAPER
+    - 5608109
+    '10':
+    - PAPER
+    - 5608110
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                             ROULETTE GUI                               ║
+# ║  If you want to disable slot set: -1 (for array: [], for map: {})      ║
+# ║  You also can set button to many slots. Example:                       ║
+# ║  Statistics slots: 53    =>    Statistics slots: [52, 53]              ║
+# ║  Chances and coefficients should be with dot!                          ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Roulette-settings:
+  mode-name: Roulette
+  permission: vegas.roulette
+  gui-size: 5
+  icon:
+    material: "STICK"
+    custom-model-data: 5658101
+    slots:
+      all-games: 10
+      one-game: 22
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    chances: # Required
+      easy: 20.0 # Required. By default
+      medium: 10.0 # Optional
+      hard: 6.0 # Optional
+    multipliers: # Required
+      easy: 3.0 # Required. By default
+      medium: 6.0 # Optional
+      hard: 10.0 # Optional
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    multipliers: # Optional
+      left: 1.0 # Optional
+      bottom: 1.5 # Optional
+      right: 0.6 # Optional
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 14
+      material: "ANVIL"
+      custom-model-data: 0
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 11
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots: 20
+    inactive:
+      material: STICK
+      custom-model-data: 5600000
+    active:
+      material: STICK
+      custom-model-data: 5600000
+    rolling:
+      material: STICK
+      custom-model-data: 5600000
+    end:
+      material: STICK
+      custom-model-data: 5600000
+  background:
+    music: background_2
+    music-button:
+      slots: 32
+      inactive:
+        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        custom-model-data: 0
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 23
+      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      custom-model-data: 0
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    cells: # Required. Responsible for moving cells. Should be "1" and "2"
+      '1':
+        material: STICK
+        custom-model-data: 5610107
+      '2':
+        material: STICK
+        custom-model-data: 5610108
+    buttons: # Optional
+      easy:
+        slots: 16
+        inactive:
+          material: STICK
+          custom-model-data: 5610101
+        active:
+          material: STICK
+          custom-model-data: 5610102
+      medium:
+        slots: 25
+        inactive:
+          material: STICK
+          custom-model-data: 5610103
+        active:
+          material: STICK
+          custom-model-data: 5610104
+      hard:
+        slots: 34
+        inactive:
+          material: STICK
+          custom-model-data: 5610105
+        active:
+          material: STICK
+          custom-model-data: 5610106
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              DARTS GUI                                 ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Darts-settings:
+  mode-name: Darts
+  permission: vegas.darts
+  gui-size: 5
+  icon:
+    material: "STICK"
+    custom-model-data: 5658102
+    slots:
+      all-games: 11
+      one-game: 22
+  game-speed-in-ticks: 9 # Required. After this many ticks the target on the field will be replaced!
+  game-duration-in-ticks: 300 # Required. That's how long the game will last before it ends.
+  items-to-hit-win: 5 # Required. This is the number of targets you need to knock out to finish the game with a victory when the time runs out.
+  victory-items: # Required. Winning items, when clicked, the player sums up the coefficients.
+    - chance: 17.0
+      material: STICK
+      multiplier: 0.6
+      custom-model-data: 5611105
+    - chance: 1.0
+      material: STICK
+      multiplier: 5.0
+      custom-model-data: 5611106
+  defeat-items: # Required. If you click on this item, you will lose instantly.
+    - custom-model-data: 5611107
+      material: STICK
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 35
+      material: STICK
+      custom-model-data: 5611102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 25
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots: 34
+    inactive:
+      material: STICK
+      custom-model-data: 5611111
+    active:
+      material: STICK
+      custom-model-data: 5611112
+    rolling:
+      material: STICK
+      custom-model-data: 5611113
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 44
+      inactive:
+        material: STICK
+        custom-model-data: 5611103
+      active:
+        material: STICK
+        custom-model-data: 5611104
+    statistics:
+      slots: 26
+      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      custom-model-data: 0
+    empty-slots: {}
+    cells: # Required. Cells where the target can appear. There must be more than 5
+      32:
+      - STICK
+      - 5600000
+      2:
+      - STICK
+      - 5600000
+      3:
+      - STICK
+      - 5600000
+      4:
+      - STICK
+      - 5600000
+      38:
+      - STICK
+      - 5600000
+      39:
+      - STICK
+      - 5600000
+      40:
+      - STICK
+      - 5600000
+      10:
+      - STICK
+      - 5600000
+      11:
+      - STICK
+      - 5600000
+      12:
+      - STICK
+      - 5600000
+      13:
+      - STICK
+      - 5600000
+      14:
+      - STICK
+      - 5600000
+      19:
+      - STICK
+      - 5600000
+      20:
+      - STICK
+      - 5600000
+      21:
+      - STICK
+      - 5600000
+      22:
+      - STICK
+      - 5600000
+      23:
+      - STICK
+      - 5600000
+      28:
+      - STICK
+      - 5600000
+      29:
+      - STICK
+      - 5600000
+      30:
+      - STICK
+      - 5600000
+      31:
+      - STICK
+      - 5600000
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              DRUMS GUI                                 ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Drums-settings:
+  mode-name: Drums
+  permission: vegas.drums
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658103
+    slots:
+      all-games: 12
+      one-game: 22
+  figures-amount-max: 2 # Required. How many figures can there be on the field at one time. Can be 1, 2, 3
+  combinations: # Required and not empty.
+    little_cross: # Any name without spaces and special chars.
+      # Required and not empty. It consists of a list of lists, each of which contains 5 lines with 5 characters each.
+      # Each line is a horizontal line on the scrollbar. 1 is the point where the combination element will appear, and 0 is where it won't.
+      # Example for the first line ['10100','01000','10100','00000','00000']:
+      # 10100    █░█░░
+      # 01000    ░█░░░
+      # 10100 => █░█░░
+      # 00000    ░░░░░
+      # 00000    ░░░░░
+      # You can create your own combinations!
+      types:
+      - - '10100'
+        - '01000'
+        - '10100'
+        - '00000'
+        - '00000'
+      - - '01010'
+        - '00100'
+        - '01010'
+        - '00000'
+        - '00000'
+      - - '00101'
+        - '00010'
+        - '00101'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '10100'
+        - '01000'
+        - '10100'
+        - '00000'
+      - - '00000'
+        - '01010'
+        - '00100'
+        - '01010'
+        - '00000'
+      - - '00000'
+        - '00101'
+        - '00010'
+        - '00101'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '10100'
+        - '01000'
+        - '10100'
+      - - '00000'
+        - '00000'
+        - '01010'
+        - '00100'
+        - '01010'
+      - - '00000'
+        - '00000'
+        - '00101'
+        - '00010'
+        - '00101'
+      chance: 11.45 # Required
+      multiplier: 0.8 # Required
+    2x2:
+      types:
+      - - '11000'
+        - '11000'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '01100'
+        - '01100'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '00110'
+        - '00110'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '00011'
+        - '00011'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '11000'
+        - '11000'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '01100'
+        - '01100'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '00110'
+        - '00110'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '00011'
+        - '00011'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '11000'
+        - '11000'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '01100'
+        - '01100'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '00110'
+        - '00110'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '00011'
+        - '00011'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '11000'
+        - '11000'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '01100'
+        - '01100'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '00110'
+        - '00110'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '00011'
+        - '00011'
+      chance: 23.3
+      multiplier: 0.5
+    3x3:
+      types:
+      - - '11100'
+        - '11100'
+        - '11100'
+        - '00000'
+        - '00000'
+      - - '01110'
+        - '01110'
+        - '01110'
+        - '00000'
+        - '00000'
+      - - '00111'
+        - '00111'
+        - '00111'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '11100'
+        - '11100'
+        - '11100'
+        - '00000'
+      - - '00000'
+        - '01110'
+        - '01110'
+        - '01110'
+        - '00000'
+      - - '00000'
+        - '00111'
+        - '00111'
+        - '00111'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '11100'
+        - '11100'
+        - '11100'
+      - - '00000'
+        - '00000'
+        - '01110'
+        - '01110'
+        - '01110'
+      - - '00000'
+        - '00000'
+        - '00111'
+        - '00111'
+        - '00111'
+      chance: 1.13
+      multiplier: 10.0
+    4x4:
+      types:
+      - - '11110'
+        - '11110'
+        - '11110'
+        - '11110'
+        - '00000'
+      - - '01111'
+        - '01111'
+        - '01111'
+        - '01111'
+        - '00000'
+      - - '00000'
+        - '11110'
+        - '11110'
+        - '11110'
+        - '11110'
+      - - '00000'
+        - '01111'
+        - '01111'
+        - '01111'
+        - '01111'
+      chance: 0.21
+      multiplier: 30.0
+    5x5:
+      types:
+      - - '11111'
+        - '11111'
+        - '11111'
+        - '11111'
+        - '11111'
+      chance: 0.023
+      multiplier: 100.0
+    horizontal-line:
+      types:
+      - - '11111'
+        - '00000'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '11111'
+        - '00000'
+        - '00000'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '11111'
+        - '00000'
+      - - '00000'
+        - '00000'
+        - '00000'
+        - '00000'
+        - '11111'
+      chance: 1.15
+      multiplier: 10.0
+    horizontal-line-center:
+      types:
+      - - '00000'
+        - '00000'
+        - '11111'
+        - '00000'
+        - '00000'
+      chance: 0.45
+      multiplier: 20.0
+    vertical-line:
+      types:
+      - - '10000'
+        - '10000'
+        - '10000'
+        - '10000'
+        - '10000'
+      - - '01000'
+        - '01000'
+        - '01000'
+        - '01000'
+        - '01000'
+      - - '00100'
+        - '00100'
+        - '00100'
+        - '00100'
+        - '00100'
+      - - '00010'
+        - '00010'
+        - '00010'
+        - '00010'
+        - '00010'
+      - - '00001'
+        - '00001'
+        - '00001'
+        - '00001'
+        - '00001'
+      chance: 1.15
+      multiplier: 8.0
+    diagonal-line:
+      types:
+      - - '10000'
+        - '01000'
+        - '00100'
+        - '00010'
+        - '00001'
+      - - '00001'
+        - '00010'
+        - '00100'
+        - '01000'
+        - '10000'
+      chance: 0.65
+      multiplier: 10.0
+    cross-line:
+      types:
+      - - '10001'
+        - '01010'
+        - '00100'
+        - '01010'
+        - '10001'
+      chance: 0.11
+      multiplier: 30.0
+  rolling-items: # Required and not empty. There must be more than 6
+    - chance: 2.0
+      material: STICK
+      multiplier: 5.0
+      custom-model-data: 5612105
+    - chance: 10.0
+      material: STICK
+      multiplier: 1.0
+      custom-model-data: 5612106
+    - chance: 10.0
+      material: STICK
+      multiplier: 1.0
+      custom-model-data: 5612107
+    - chance: 10.0
+      material: STICK
+      multiplier: 1.0
+      custom-model-data: 5612108
+    - chance: 10.0
+      material: "GOLD_NUGGET"
+      multiplier: 1.0
+      custom-model-data: 0
+    - chance: 10.0
+      material: "BLAZE_POWDER"
+      multiplier: 1.0
+      custom-model-data: 0
+    - chance: 10.0
+      material: "CHEST"
+      multiplier: 1.0
+      custom-model-data: 0
+    - chance: 10.0
+      material: "DIAMOND"
+      multiplier: 1.0
+      custom-model-data: 0
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    combinations: # Required. The names of the combinations indicated above are indicated here.
+      - 3x3
+      - 4x4
+      - 5x5
+      - horizontal-line
+      - horizontal-line-center
+      - vertical-line
+      - diagonal-line
+      - cross-line
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    combinations: # Optional. The names of the combinations indicated above are indicated here.
+      - 2x2
+      - little_cross
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 17
+      material: STICK
+      custom-model-data: 5612102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 49
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots:
+    - 48
+    - 50
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 35
+      inactive:
+        material: STICK
+        custom-model-data: 5612103
+      active:
+        material: STICK
+        custom-model-data: 5612104
+    statistics:
+      slots: 26
+      material: STICK
+      custom-model-data: 5612101
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    victory-placeholder: # Optional. At the end of the game, if you win, all items that do not make up the combination will be replaced with this item temporarily.
+      material: STICK
+      custom-model-data: 5600000
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              RACES GUI                                 ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Races-settings:
+  mode-name: Races
+  permission: vegas.races
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658104
+    slots:
+      all-games: 13
+      one-game: 22
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    chance: 23.0 # Required
+    multiplier: 3.0 # Required
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 45
+      material: STICK
+      custom-model-data: 5613102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 49
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots:
+    - 48
+    - 50
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    choose: # Required
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 52
+      inactive:
+        material: STICK
+        custom-model-data: 5613103
+      active:
+        material: STICK
+        custom-model-data: 5613104
+    statistics:
+      slots: 53
+      material: STICK
+      custom-model-data: 5613101
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    horses: # Required. There can be a minimum of 2 horses, a maximum of 4. The numbers must be in order
+      '1':
+        inactive:
+          material: STICK
+          custom-model-data: 5613121
+        choose:
+          material: STICK
+          custom-model-data: 5613122
+        selected:
+          material: STICK
+          custom-model-data: 5613123
+        rolling:
+          material: STICK
+          custom-model-data: 5613124
+      '2':
+        inactive:
+          material: STICK
+          custom-model-data: 5613131
+        choose:
+          material: STICK
+          custom-model-data: 5613132
+        selected:
+          material: STICK
+          custom-model-data: 5613133
+        rolling:
+          material: STICK
+          custom-model-data: 5613134
+      '3':
+        inactive:
+          material: STICK
+          custom-model-data: 5613141
+        choose:
+          material: STICK
+          custom-model-data: 5613142
+        selected:
+          material: STICK
+          custom-model-data: 5613143
+        rolling:
+          material: STICK
+          custom-model-data: 5613144
+      '4':
+        inactive:
+          material: STICK
+          custom-model-data: 5613151
+        choose:
+          material: STICK
+          custom-model-data: 5613152
+        selected:
+          material: STICK
+          custom-model-data: 5613153
+        rolling:
+          material: STICK
+          custom-model-data: 5613154
+    start: # Required. Required to display the start line. Numbers 1 and 2 are required.
+      '1':
+        material: STICK
+        custom-model-data: 5613105
+      '2':
+        material: STICK
+        custom-model-data: 5613106
+    finish: # Required. Required to display the finish line. Numbers 1 and 2 are required.
+      '1':
+        material: STICK
+        custom-model-data: 5613105
+      '2':
+        material: STICK
+        custom-model-data: 5613106
+    timer: # Required. All values are required. Numbers 1, 2, 3 are required.
+      '1':
+        material: STICK
+        custom-model-data: 5613107
+      '2':
+        material: STICK
+        custom-model-data: 5613108
+      '3':
+        material: STICK
+        custom-model-data: 5613109
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                             PYRAMID GUI                                ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Pyramid-settings:
+  mode-name: Pyramid
+  permission: vegas.pyramid
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658105
+    slots:
+      all-games: 14
+      one-game: 22
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    chances: # Required
+      '1': 30.0 # Required. Number from left to right of the hoppers
+      '2': 12.27 # Required
+      '3': 15.46 # Required
+      '4': 12.27 # Required
+      '5': 30.0 # Required
+    multipliers: # Required
+      '1': 0.4 # Required. Number from left to right of the hoppers
+      '2': 0.8 # Required
+      '3': 3.0 # Required
+      '4': 0.8 # Required
+      '5': 0.4 # Required
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 0
+      material: "ANVIL"
+      custom-model-data: 0
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 4 # Don't edit
+      material: STICK
+      custom-model-data: 5614102
+  background:
+    music: background_2
+    music-button:
+      slots: 17
+      inactive:
+        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        custom-model-data: 0
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 8
+      material: STICK
+      custom-model-data: 5614103
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    hopper: # Required
+      material: STICK
+      custom-model-data: 5600000
+    ball: # Required. An object that will descend diagonally
+      material: STICK
+      custom-model-data: 5614101
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              STAIRS GUI                                ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Stairs-settings:
+  mode-name: Stairs
+  permission: vegas.stairs
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658106
+    slots:
+      all-games: 15
+      one-game: 22
+  line-width: 6 # Required. This is how many buttons will there be to choose from
+  lines: # Required. Same as gui-size. If gui-size: 6 = 6 lines
+    4:
+      chance: 40.0
+      tnt-number: 2
+      multiplier: 1.6
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+    5:
+      chance: 20.0
+      tnt-number: 2
+      multiplier: 3.5
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+    6:
+      chance: 10.0
+      tnt-number: 3
+      multiplier: 6.5
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+    1:
+      chance: 70.0
+      tnt-number: 1
+      multiplier: 0.45
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+    2:
+      chance: 60.0
+      tnt-number: 1
+      multiplier: 0.55
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+    3:
+      chance: 50.0
+      tnt-number: 1
+      multiplier: 1.0
+      cells:
+        clicked:
+          custom-model-data: 5615103
+          material: STICK
+        current:
+          custom-model-data: 5615102
+          material: STICK
+        closed:
+          custom-model-data: 5600000
+          material: STICK
+        background:
+          custom-model-data: 0
+          material: "LIME_STAINED_GLASS_PANE"
+        tnt:
+          custom-model-data: 5615104
+          material: STICK
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 25
+      material: STICK
+      custom-model-data: 5615106
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 43
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots: 52
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 16
+      inactive:
+        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        custom-model-data: 0
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 34
+      material: STICK
+      custom-model-data: 5615105
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      18:
+      - STICK
+      - '&5&lBOOSTER ✕1.6'
+      - []
+      - false
+      - 5600000
+      45:
+      - STICK
+      - '&2&lBOOSTER ✕0.45'
+      - []
+      - false
+      - 5600000
+      9:
+      - STICK
+      - '&c&lBOOSTER ✕3.5'
+      - []
+      - false
+      - 5600000
+      36:
+      - STICK
+      - '&b&lBOOSTER ✕0.55'
+      - []
+      - false
+      - 5600000
+      0:
+      - STICK
+      - '&6&lBOOSTER ✕6.5'
+      - []
+      - false
+      - 5600000
+      27:
+      - STICK
+      - '&9&lBOOSTER ✕1.0'
+      - []
+      - false
+      - 5600000
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                             LOTTERY GUI                                ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Lottery-settings:
+  mode-name: Lottery
+  permission: vegas.lottery
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658107
+    slots:
+      all-games: 16
+      one-game: 22
+  openings-number: 5 # Required. How many fields can be opened
+  multipliers: # Required and should be more than 4 in the list
+    - lore: []
+      custom-model-data: 5616105
+      material: STICK
+      title: '&b✕0.01'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.01
+    - lore: []
+      custom-model-data: 5616106
+      material: STICK
+      title: '&b✕0.02'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.02
+    - lore: []
+      custom-model-data: 5616107
+      material: STICK
+      title: '&b✕0.03'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.03
+    - lore: []
+      custom-model-data: 5616108
+      material: STICK
+      title: '&b✕0.04'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.04
+    - lore: []
+      custom-model-data: 5616109
+      material: STICK
+      title: '&b✕0.05'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.05
+    - lore: []
+      custom-model-data: 5616110
+      material: STICK
+      title: '&b✕0.06'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.06
+    - lore: []
+      custom-model-data: 5616111
+      material: STICK
+      title: '&b✕0.07'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.07
+    - lore: []
+      custom-model-data: 5616112
+      material: STICK
+      title: '&b✕0.08'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.08
+    - lore: []
+      custom-model-data: 5616113
+      material: STICK
+      title: '&b✕0.09'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.09
+    - lore: []
+      custom-model-data: 5616114
+      material: STICK
+      title: '&b✕0.1'
+      glowing: false
+      chance: 3.0
+      multiplier: 0.1
+    - lore: []
+      custom-model-data: 5616115
+      material: STICK
+      title: '&b✕0.11'
+      glowing: false
+      chance: 2.8
+      multiplier: 0.11
+    - lore: []
+      custom-model-data: 5616116
+      material: STICK
+      title: '&b✕0.12'
+      glowing: false
+      chance: 2.8
+      multiplier: 0.12
+    - lore: []
+      custom-model-data: 5616117
+      material: STICK
+      title: '&b✕0.13'
+      glowing: false
+      chance: 2.5
+      multiplier: 0.13
+    - lore: []
+      custom-model-data: 5616118
+      material: STICK
+      title: '&b✕0.14'
+      glowing: false
+      chance: 2.5
+      multiplier: 0.14
+    - lore: []
+      custom-model-data: 5616119
+      material: STICK
+      title: '&b✕0.15'
+      glowing: false
+      chance: 2.2
+      multiplier: 0.15
+    - lore: []
+      custom-model-data: 5616120
+      material: STICK
+      title: '&b✕0.16'
+      glowing: false
+      chance: 2.2
+      multiplier: 0.16
+    - lore: []
+      custom-model-data: 5616121
+      material: STICK
+      title: '&b✕0.17'
+      glowing: false
+      chance: 2.0
+      multiplier: 0.17
+    - lore: []
+      custom-model-data: 5616122
+      material: STICK
+      title: '&b✕0.18'
+      glowing: false
+      chance: 2.0
+      multiplier: 0.18
+    - lore: []
+      custom-model-data: 5616123
+      material: STICK
+      title: '&b✕0.19'
+      glowing: false
+      chance: 1.8
+      multiplier: 0.19
+    - lore: []
+      custom-model-data: 5616124
+      material: STICK
+      title: '&a✕0.2'
+      glowing: false
+      chance: 1.8
+      multiplier: 0.2
+    - lore: []
+      custom-model-data: 5616125
+      material: STICK
+      title: '&a✕0.3'
+      glowing: false
+      chance: 1.5
+      multiplier: 0.3
+    - lore: []
+      custom-model-data: 5616126
+      material: STICK
+      title: '&a✕0.4'
+      glowing: false
+      chance: 1.2
+      multiplier: 0.4
+    - lore: []
+      custom-model-data: 5616127
+      material: STICK
+      title: '&a✕0.5'
+      glowing: false
+      chance: 1.0
+      multiplier: 0.5
+    - lore: []
+      custom-model-data: 5616128
+      material: STICK
+      title: '&a✕0.6'
+      glowing: false
+      chance: 0.7
+      multiplier: 0.6
+    - lore: []
+      custom-model-data: 5616129
+      material: STICK
+      title: '&a✕0.7'
+      glowing: false
+      chance: 0.7
+      multiplier: 0.7
+    - lore: []
+      custom-model-data: 5616130
+      material: STICK
+      title: '&a✕0.8'
+      glowing: false
+      chance: 0.5
+      multiplier: 0.8
+    - lore: []
+      custom-model-data: 5616131
+      material: STICK
+      title: '&a✕0.9'
+      glowing: false
+      chance: 0.5
+      multiplier: 0.9
+    - lore: []
+      custom-model-data: 5616132
+      material: STICK
+      title: '&a✕1'
+      glowing: false
+      chance: 0.3
+      multiplier: 1.0
+    - lore: []
+      custom-model-data: 5616133
+      material: STICK
+      title: '&a✕1.1'
+      glowing: false
+      chance: 0.25
+      multiplier: 1.1
+    - lore: []
+      custom-model-data: 5616134
+      material: STICK
+      title: '&a✕1.2'
+      glowing: false
+      chance: 0.25
+      multiplier: 1.2
+    - lore: []
+      custom-model-data: 5616135
+      material: STICK
+      title: '&a✕1.3'
+      glowing: false
+      chance: 0.2
+      multiplier: 1.3
+    - lore: []
+      custom-model-data: 5616136
+      material: STICK
+      title: '&a✕1.4'
+      glowing: false
+      chance: 0.15
+      multiplier: 1.4
+    - lore: []
+      custom-model-data: 5616137
+      material: STICK
+      title: '&a✕1.5'
+      glowing: false
+      chance: 0.12
+      multiplier: 1.5
+    - lore: []
+      custom-model-data: 5616138
+      material: STICK
+      title: '&a✕1.6'
+      glowing: false
+      chance: 0.1
+      multiplier: 1.6
+    - lore: []
+      custom-model-data: 5616139
+      material: STICK
+      title: '&a✕1.7'
+      glowing: false
+      chance: 0.08
+      multiplier: 1.7
+    - lore: []
+      custom-model-data: 5616140
+      material: STICK
+      title: '&a✕1.8'
+      glowing: false
+      chance: 0.08
+      multiplier: 1.8
+    - lore: []
+      custom-model-data: 5616141
+      material: STICK
+      title: '&a✕1.9'
+      glowing: false
+      chance: 0.07
+      multiplier: 1.9
+    - lore: []
+      custom-model-data: 5616142
+      material: STICK
+      title: '&a✕2'
+      glowing: false
+      chance: 0.06
+      multiplier: 2.0
+    - lore: []
+      custom-model-data: 5616143
+      material: STICK
+      title: '&a✕3'
+      glowing: false
+      chance: 0.05
+      multiplier: 3.0
+    - lore: []
+      custom-model-data: 5616144
+      material: STICK
+      title: '&a✕4'
+      glowing: false
+      chance: 0.04
+      multiplier: 4.0
+    - lore: []
+      custom-model-data: 0
+      material: "bc1415973b42f8286f948e2140992b9a29d80965593b14553d644f4feafb7"
+      title: '&a✕5'
+      glowing: false
+      chance: 0.03
+      multiplier: 5.0
+    - lore: []
+      custom-model-data: 0
+      material: "16f5fbfbc8944a50777113798e9fe3aeac2e39648947b70cc103deb6c9e8661"
+      title: '&a✕6'
+      glowing: false
+      chance: 0.02
+      multiplier: 6.0
+    - lore: []
+      custom-model-data: 0
+      material: "df3acd6dfd5bcbfa9fc84df3d704bbd9d1487ea87cf564427bb8ec95c65227"
+      title: '&a✕7'
+      glowing: false
+      chance: 0.01
+      multiplier: 7.0
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 16
+      material: STICK
+      custom-model-data: 5616102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 34
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots: 43
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 7
+      inactive:
+        material: STICK
+        custom-model-data: 5616103
+      active:
+        material: STICK
+        custom-model-data: 5616104
+    statistics:
+      slots: 25
+      material: STICK
+      custom-model-data: 5616101
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    cells: # Required. Places where the player can click to open a cell. Should be more than 4 in the list
+      0:
+      - STICK
+      - 5600000
+      1:
+      - STICK
+      - 5600000
+      2:
+      - STICK
+      - 5600000
+      3:
+      - STICK
+      - 5600000
+      4:
+      - STICK
+      - 5600000
+      36:
+      - STICK
+      - 5600000
+      37:
+      - STICK
+      - 5600000
+      38:
+      - STICK
+      - 5600000
+      39:
+      - STICK
+      - 5600000
+      40:
+      - STICK
+      - 5600000
+      9:
+      - STICK
+      - 5600000
+      10:
+      - STICK
+      - 5600000
+      11:
+      - STICK
+      - 5600000
+      12:
+      - STICK
+      - 5600000
+      13:
+      - STICK
+      - 5600000
+      18:
+      - STICK
+      - 5600000
+      19:
+      - STICK
+      - 5600000
+      21:
+      - STICK
+      - 5600000
+      22:
+      - STICK
+      - 5600000
+      27:
+      - STICK
+      - 5600000
+      28:
+      - STICK
+      - 5600000
+      29:
+      - STICK
+      - 5600000
+      30:
+      - STICK
+      - 5600000
+      31:
+      - STICK
+      - 5600000
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                              CRASH GUI                                 ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Crash-settings:
+  mode-name: Crash
+  permission: vegas.crash
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658108
+    slots:
+      all-games: 19
+      one-game: 22
+  game-speed-in-ticks: 2 # Required. The speed of the cycle. The value below will increase with each time.
+  game-movement: 0.01 # Required. For every tick this value will be added to the total coefficient.
+  rolling-items: # Required. Game moves from 1 array to the last. It means, that the game will end with 50% chance with coefficient 0 - 1.0. [chance: 50.0 => min-range: 0.0, max-range: 1.0]
+    - min-range: 0.0
+      custom-model-data: 5617105
+      color-tag: '&a'
+      material: STICK
+      max-range: 1.0
+      chance: 55.0
+    - min-range: 1.0
+      custom-model-data: 5617106
+      color-tag: '&b'
+      material: STICK
+      max-range: 1.5
+      chance: 24.0
+    - min-range: 1.5
+      custom-model-data: 5617107
+      color-tag: '&e'
+      material: STICK
+      max-range: 2.5
+      chance: 13.0
+    - min-range: 2.5
+      custom-model-data: 0
+      color-tag: '&6'
+      material: "ORANGE_CONCRETE"
+      max-range: 10.0
+      chance: 6.0
+    - min-range: 10.0
+      custom-model-data: 0
+      color-tag: '&c'
+      material: "RED_CONCRETE"
+      max-range: 100.0
+      chance: 2.0
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 31
+      material: STICK
+      custom-model-data: 5617102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots: 4
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 46
+      inactive:
+        material: STICK
+        custom-model-data: 5617103
+      active:
+        material: STICK
+        custom-model-data: 5617104
+    statistics:
+      slots: 52
+      material: STICK
+      custom-model-data: 5617101
+    empty-slots: {}
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                             CLASSIC GUI                                ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Classic-settings:
+  mode-name: Classic
+  permission: vegas.classic
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658109
+    slots:
+      all-games: 20
+      one-game: 22
+  min-players-to-start: 2 # Required. How many players must place bets for the game to start.
+  show-heads: false # Required. Will players heads be shown instead of colored blocks when rolling.
+  victory:
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 49
+      material: "ANVIL"
+      custom-model-data: 0
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      material: STICK
+      custom-model-data: 5600000
+  slots: # Required. All slots from "slots: [37, 38, 39, 40, 41, 42, 43]" should be here
+    37:
+      color-tag: '&a&l[LIME]&r&a'
+      material: "LIME_CONCRETE"
+      custom-model-data: 0
+    38:
+      color-tag: '&b&l[BLUE]&r&b'
+      material: "LIGHT_BLUE_CONCRETE"
+      custom-model-data: 0
+    39:
+      color-tag: '&e&l[YELLOW]&r&e'
+      material: "YELLOW_CONCRETE"
+      custom-model-data: 0
+    40:
+      color-tag: '&6&l[ORANGE]&r&6'
+      material: "ORANGE_CONCRETE"
+      custom-model-data: 0
+    41:
+      color-tag: '&d&l[PINK]&r&d'
+      material: "PINK_CONCRETE"
+      custom-model-data: 0
+    42:
+      color-tag: '&5&l[PURPLE]&r&5'
+      material: "PURPLE_CONCRETE"
+      custom-model-data: 0
+    43:
+      color-tag: '&c&l[RED]&r&c'
+      material: "RED_CONCRETE"
+      custom-model-data: 0
+  lever:
+    slots: 22
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 19
+      inactive:
+        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        custom-model-data: 0
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 25
+      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      custom-model-data: 0
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      32:
+      - STICK
+      - '&d&l[PINK]'
+      - []
+      - false
+      - 5600000
+      33:
+      - STICK
+      - '&5&l[PURPLE]'
+      - []
+      - false
+      - 5600000
+      34:
+      - STICK
+      - '&c&l[RED]'
+      - []
+      - false
+      - 5600000
+      28:
+      - STICK
+      - '&a&l[LIME]'
+      - []
+      - false
+      - 5600000
+      29:
+      - STICK
+      - '&b&l[BLUE]'
+      - []
+      - false
+      - 5600000
+      30:
+      - STICK
+      - '&e&l[YELLOW]'
+      - []
+      - false
+      - 5600000
+      31:
+      - STICK
+      - '&6&l[ORANGE]'
+      - []
+      - false
+      - 5600000
+#    player: # Required. All fields are required. What will be displayed as the players head
+#      material: 'PLAYER_HEAD'
+#      custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                            BLACKJACK GUI                               ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Blackjack-settings:
+  mode-name: Blackjack
+  permission: vegas.blackjack
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658110
+    slots:
+      all-games: 21
+      one-game: 22
+  chance-to-hit-19-21-points: 20.0 # Required. The chance that the dealer will hit 19-21 on the first try.
+  dealer-stops-on: 17 # Required. After reaching what number the dealer will stop taking cards.
+  victory:
+    multipliers: # Required
+      player-has-blackjack: 2.5 # Required. 3 to 2
+      player-has-more-than-dealer: 2.0 # Required. 2 to 1
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  draw:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: BLUE
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 45
+      material: "ANVIL"
+      custom-model-data: 0
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 0
+      - 9
+      - 18
+      material: "BARRIER"
+      custom-model-data: 0
+  lever:
+    slots: 49
+    inactive:
+      material: STICK
+      custom-model-data: 5600000
+    active:
+      material: STICK
+      custom-model-data: 5600000
+    rolling:
+      material: STICK
+      custom-model-data: 5600000
+    choose:
+      material: STICK
+      custom-model-data: 5600000
+    dealer:
+      material: STICK
+      custom-model-data: 5600000
+    end:
+      material: STICK
+      custom-model-data: 5600000
+  background:
+    music: background_2
+    music-button:
+      slots: 36
+      inactive:
+        material: "1a906358c730c1ec753f34ccae7c39070b41917a5e235624f47fced715c4b98d"
+        custom-model-data: 0
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 53
+      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      custom-model-data: 0
+    empty-slots: {}
+    player: # Required. All fields are required. What will be displayed as the players head
+      you:
+        material: "PLAYER_HEAD"
+        custom-model-data: 0
+      rivals: # Player heads. Will be selected randomly.
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+    dealer: # Required. What will be displayed as the dealers head
+      slot: 27
+      material: "f6fdae3ec042fd22a1cfed4b41326a6fed64869b67778a517fc36ccdbe2bf095"
+      custom-model-data: 0
+    game-statuses: # Required
+      victory:
+        material: "a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6"
+        custom-model-data: 0
+      defeat:
+        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        custom-model-data: 0
+      draw:
+        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        custom-model-data: 0
+      left:
+        material: "DARK_OAK_DOOR"
+        custom-model-data: 0
+    buttons: # Required
+      hit: # Required
+        slots: 47
+        material: STICK
+        custom-model-data: 5600000
+      stay: # Required
+        slots: 48
+        material: STICK
+        custom-model-data: 5600000
+      double: # Optional
+        slots: 50
+        material: STICK
+        custom-model-data: 5600000
+      surrender: # Optional
+        slots: 51
+        material: STICK
+        custom-model-data: 5600000
+        surrender-multiplier: 0.5 # Required
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                         ROCK PAPER SCISSORS GUI                        ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+RockPaperScissors-settings:
+  mode-name: RockPaperScissors
+  permission: vegas.rockpaperscissors
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658111
+    slots:
+      all-games: 22
+      one-game: 22
+  victory:
+    games-to-win: 2 # Required. The first one to get that many points wins.
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    max-bet-difference: 50.0
+    money-bet:
+      slots: 49
+      material: STICK
+      custom-model-data: 5620102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 28
+      - 34
+      material: STICK
+      custom-model-data: 5600000
+  slots: # Required
+    28:
+      figure: 21
+      head: 19
+      score: 39
+    34:
+      figure: 23
+      head: 25
+      score: 41
+    comparison: 22
+  lever:
+    slots: 40
+    inactive:
+      material: STICK
+      custom-model-data: 5600000
+    active:
+      material: STICK
+      custom-model-data: 5600000
+    rolling:
+      material: STICK
+      custom-model-data: 5600000
+    choose:
+      material: STICK
+      custom-model-data: 5600000
+    draw:
+      material: STICK
+      custom-model-data: 5600000
+    end:
+      material: STICK
+      custom-model-data: 5600000
+    left:
+      material: STICK
+      custom-model-data: 5600000
+  background:
+    music: background_2
+    music-button:
+      slots: 0
+      inactive:
+        material: STICK
+        custom-model-data: 5620103
+      active:
+        material: STICK
+        custom-model-data: 5620104
+    statistics:
+      slots: 8
+      material: STICK
+      custom-model-data: 5620101
+    empty-slots: {}
+    player: # Required. All fields are required. What will be displayed as the players head
+      you:
+        material: "PLAYER_HEAD"
+        custom-model-data: 0
+      rivals: # Player heads. Will be selected randomly.
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+    figures: # Required. Choice of figures. Rock, paper, scissors is mandatory.
+      rock: # Required
+        slots: 45
+        material: "STONE"
+        custom-model-data: 0
+      paper: # Required
+        slots: 46
+        material: "PAPER"
+        custom-model-data: 0
+      scissors: # Required
+        slots: 47
+        material: "SHEARS"
+        custom-model-data: 0
+      well: # Optional
+        slots: 51
+        material: "WATER_BUCKET"
+        custom-model-data: 0
+      fire: # Optional
+        slots: 52
+        material: "BLAZE_POWDER"
+        custom-model-data: 0
+      tree: # Optional
+        slots: 53
+        material: "OAK_SAPLING"
+        custom-model-data: 0
+    score: # Required. Displays the number of points. If your 'games-to-win' is 2, then the values below should be 0, 1, 2. If your 'games-to-win' is 4, then 0, 1, 2, 3, 4
+      '0': # Required
+        material: STICK
+        custom-model-data: 5620120
+      '1':
+        material: STICK
+        custom-model-data: 5620121
+      '2':
+        material: STICK
+        custom-model-data: 5620122
+      '3':
+        material: STICK
+        custom-model-data: 5620123
+      '4':
+        material: STICK
+        custom-model-data: 5620124
+      '5':
+        material: STICK
+        custom-model-data: 5620125
+    game-statuses: # Required. All fields are required
+      victory:
+        material: STICK
+        custom-model-data: 5620105
+      defeat:
+        material: STICK
+        custom-model-data: 5620106
+      left:
+        material: "DARK_OAK_DOOR"
+        custom-model-data: 0
+      round-victory-left:
+        material: "49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec"
+        custom-model-data: 0
+      round-victory-right:
+        material: "141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca"
+        custom-model-data: 0
+      round-draw:
+        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                           TIC TAC TOE GUI                              ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+TicTacToe-settings:
+  mode-name: TicTacToe
+  permission: vegas.tictactoe
+  gui-size: 5
+  icon:
+    material: "STICK"
+    custom-model-data: 5658112
+    slots:
+      all-games: 23
+      one-game: 22
+  victory:
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  draw:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: BLUE
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: draw
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    max-bet-difference: 50.0
+    money-bet:
+      slots: 41
+      material: STICK
+      custom-model-data: 5621102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 19
+      - 25
+      material: "BARRIER"
+      custom-model-data: 0
+  slots: # Required. All slots from "slots: [19, 25]" should be here
+    19:
+      head: 10
+    25:
+      head: 16
+  background:
+    music: background_2
+    music-button:
+      slots: 39
+      inactive:
+        material: STICK
+        custom-model-data: 5621103
+      active:
+        material: STICK
+        custom-model-data: 5621104
+    statistics:
+      slots: 40
+      material: STICK
+      custom-model-data: 5621101
+    empty-slots: {}
+    player: # Required. All fields are required. What will be displayed as the players head
+      you:
+        material: "PLAYER_HEAD"
+        custom-model-data: 0
+      rivals: # Player heads. Will be selected randomly.
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+    cells: # Required. Fields "1" and "2" are required
+      '1':
+        material: STICK
+        custom-model-data: 5600000
+      '2':
+        material: STICK
+        custom-model-data: 5600000
+    figures: # Required. All fields are required
+      cross:
+        material: "1d1a3c96562348527d5798f291609281f72e16d611f1a76c0fa7abe043665"
+        custom-model-data: 0
+      circle:
+        material: "3f09018f46f349e553446946a38649fcfcf9fdfd62916aec33ebca96bb21b5"
+        custom-model-data: 0
+      final-cross:
+        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        custom-model-data: 0
+      final-circle:
+        material: "85bd1e613ff32b523ccf9e574cc311b798c2b3a6828f0f71a254c995e6db8e5"
+        custom-model-data: 0
+      draw:
+        material: "TNT"
+        custom-model-data: 0
+    game-statuses: # Required. All fields are required
+      victory:
+        material: "a92e31ffb59c90ab08fc9dc1fe26802035a3a47c42fee63423bcdb4262ecb9b6"
+        custom-model-data: 0
+      defeat:
+        material: "beb588b21a6f98ad1ff4e085c552dcb050efc9cab427f46048f18fc803475f7"
+        custom-model-data: 0
+      draw:
+        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        custom-model-data: 0
+      left:
+        material: "DARK_OAK_DOOR"
+        custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                         DEAD MANS CHEST GUI                            ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+DeadMansChest-settings:
+  mode-name: DeadMansChest
+  permission: vegas.deadmanschest
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658113
+    slots:
+      all-games: 24
+      one-game: 22
+  chests:
+    openings: 3
+    slots:
+      press:
+      - 20
+      - 22
+      - 24
+      result:
+      - 39
+      - 40
+      - 41
+    types:
+      easy:
+        opened:
+          material: STICK
+          custom-model-data: 5622105
+        closed:
+          material: STICK
+          custom-model-data: 5622106
+        chances:
+          winnings:
+            chance: 30.0
+            min-multiplier-from-bet-price: 0.2
+            max-multiplier-from-bet-price: 1.2
+          multiplier:
+            chance: 30.0
+            min-multiplier: 0.2
+            max-multiplier: 1.3
+          items:
+            chance: 30.0
+            items:
+              DIAMOND: # Material
+                amount: 3
+                chance: 15.0
+              EMERALD:
+                amount: 3
+                chance: 20.0
+              COAL:
+                amount: 32
+                chance: 40.0
+              DIAMOND_PICKAXE:
+                amount: 1
+                chance: 5.0
+              DIRT:
+                amount: 64
+                chance: 20.0
+          losing: 10.0
+      medium:
+        opened:
+          material: STICK
+          custom-model-data: 5622105
+        closed:
+          material: STICK
+          custom-model-data: 5622106
+        chances:
+          winnings:
+            chance: 25.0
+            min-multiplier-from-bet-price: 0.3
+            max-multiplier-from-bet-price: 1.4
+          multiplier:
+            chance: 25.0
+            min-multiplier: 0.2
+            max-multiplier: 1.7
+          items:
+            chance: 25.0
+            items:
+              DIAMOND: # Material
+                amount: 10
+                chance: 20.0
+              EMERALD:
+                amount: 8
+                chance: 20.0
+              COAL:
+                amount: 64
+                chance: 25.0
+              BEACON:
+                amount: 1
+                chance: 10.0
+              APPLE:
+                amount: 64
+                chance: 25.0
+          losing: 25.0
+      hard:
+        opened:
+          material: STICK
+          custom-model-data: 5622105
+        closed:
+          material: STICK
+          custom-model-data: 5622106
+        chances:
+          winnings:
+            chance: 15.0
+            min-multiplier-from-bet-price: 0.2
+            max-multiplier-from-bet-price: 1.2
+          multiplier:
+            chance: 15.0
+            min-multiplier: 0.2
+            max-multiplier: 2.8
+          items:
+            chance: 15.0
+            items:
+              DIAMOND: # Material
+                amount: 24
+                chance: 15.0
+              EMERALD:
+                amount: 20
+                chance: 15.0
+              IRON_INGOT:
+                amount: 64
+                chance: 30.0
+              DIAMOND_PICKAXE:
+                amount: 3
+                chance: 25.0
+              BEACON:
+                amount: 2
+                chance: 15.0
+          losing: 55.0
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 31
+      material: STICK
+      custom-model-data: 5622102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 49
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots:
+    - 48
+    - 50
+    inactive:
+      material: STICK
+      custom-model-data: 5600000
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 27
+      inactive:
+        material: STICK
+        custom-model-data: 5622103
+      active:
+        material: STICK
+        custom-model-data: 5622104
+    statistics:
+      slots: 35
+      material: STICK
+      custom-model-data: 5622101
+    empty-slots: # Slot: ['Material', 'Title', ['Lore Line1', 'Lore Line2'], Glowing(true/false), Custom model data(or item model)]
+      {}
+    game-items:
+      winnings:
+        material: STICK
+        custom-model-data: 5622107
+      multiplier:
+        material: STICK
+        custom-model-data: 5622108
+    buttons: # Optional
+      easy:
+        slots: 3
+        inactive:
+          material: STICK
+          custom-model-data: 5622111
+        active:
+          material: STICK
+          custom-model-data: 5622112
+      medium:
+        slots: 4
+        inactive:
+          material: STICK
+          custom-model-data: 5622113
+        active:
+          material: "eef425b4db7d62b200e89c013e421a9e110bfb27f2d8b9f5884d10104d00f4f4"
+          custom-model-data: 0
+      hard:
+        slots: 5
+        inactive:
+          material: "RED_CONCRETE"
+          custom-model-data: 0
+        active:
+          material: "ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7"
+          custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                               POKER GUI                                ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Poker-settings:
+  mode-name: Poker
+  permission: vegas.poker
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658114
+    slots:
+      all-games: 25
+      one-game: 22
+  blind-bet: 100.0
+  victory:
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  draw:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: BLUE
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: draw
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    max-bet-difference: 50.0
+    money-bet:
+      slots: 40
+      material: STICK
+      custom-model-data: 5623102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 9
+      - 17
+      - 44
+      - 36
+      material: STICK
+      custom-model-data: 5623105
+  slots: # Required. There are should be all values from "slots: [9, 17, 36, 44]"
+    44:
+      cards:
+      - 52
+      - 53
+      bet: 43
+    36:
+      cards:
+      - 45
+      - 46
+      bet: 37
+    9:
+      cards:
+      - 18
+      - 19
+      bet: 10
+    17:
+      cards:
+      - 25
+      - 26
+      bet: 16
+  lever:
+    slots: 22
+    inactive:
+      material: "CLOCK"
+      custom-model-data: 0
+    active:
+      material: "CLOCK"
+      custom-model-data: 0
+    dealer:
+      material: "SUNFLOWER"
+      custom-model-data: 0
+    rolling:
+      material: "SUNFLOWER"
+      custom-model-data: 0
+    end:
+      material: "SUNFLOWER"
+      custom-model-data: 0
+  bossbar:
+    color: GREEN
+    style: SOLID
+  background:
+    music: background_2
+    music-button:
+      slots: 0
+      inactive:
+        material: STICK
+        custom-model-data: 5623103
+      active:
+        material: STICK
+        custom-model-data: 5623104
+    statistics:
+      slots: 8
+      material: "16439d2e306b225516aa9a6d007a7e75edd2d5015d113b42f44be62a517e574f"
+      custom-model-data: 0
+    empty-slots: {}
+    player: # Required. All fields are required. What will be displayed as the players head
+      you:
+        material: "PLAYER_HEAD"
+        custom-model-data: 0
+      rivals: # Player heads. Will be selected randomly.
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+    game-statuses: # Required. All fields are required
+      victory:
+        material: STICK
+        custom-model-data: 5623106
+      defeat:
+        material: STICK
+        custom-model-data: 5623107
+      draw:
+        material: STICK
+        custom-model-data: 5623108
+      fold:
+        material: "DARK_OAK_DOOR"
+        custom-model-data: 0
+    game-items: # Required. All fields are required
+      raise-balance:
+        slots: 40
+        material: "SUNFLOWER"
+        custom-model-data: 0
+      player-bet:
+        material: "SUNFLOWER"
+        custom-model-data: 0
+      timer:
+        slots: 22
+        items: # Required. All fields are required. From 1 to 5
+          '1':
+            material: STICK
+            custom-model-data: 5623121
+          '2':
+            material: STICK
+            custom-model-data: 5623122
+          '3':
+            material: STICK
+            custom-model-data: 5623123
+          '4':
+            material: STICK
+            custom-model-data: 5623124
+          '5':
+            material: STICK
+            custom-model-data: 5623125
+          '6':
+            material: STICK
+            custom-model-data: 5623126
+          '7':
+            material: STICK
+            custom-model-data: 5623127
+          '8':
+            material: STICK
+            custom-model-data: 5623128
+          '9':
+            material: STICK
+            custom-model-data: 5623129
+    buttons: # Required. All fields are required
+      raise:
+        bets:
+          add-min: 100.0
+          add-max: 1000.0
+          subtract: 100.0
+        slots: 48
+        material: STICK
+        custom-model-data: 5600000
+      call:
+        slots: 49
+        material: STICK
+        custom-model-data: 5600000
+      fold:
+        slots: 50
+        material: STICK
+        custom-model-data: 5600000
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                               DICE GUI                                 ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Dice-settings:
+  mode-name: Dice
+  permission: vegas.dice
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658115
+    slots:
+      all-games: 28
+      one-game: 22
+  victory:
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  draw:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: BLUE
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: draw
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 32
+      material: STICK
+      custom-model-data: 5624102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 19
+      - 25
+      material: STICK
+      custom-model-data: 5600000
+  slots: # Required. All slots from "slots: [19, 25]" should be here
+    25:
+      dice:
+      - 34
+      - 43
+      head: 16
+      score: 23
+    comparison: 22
+    19:
+      dice:
+      - 28
+      - 37
+      head: 10
+      score: 21
+  lever:
+    slots: 13
+    inactive:
+      material: "CLOCK"
+      custom-model-data: 0
+    active:
+      material: "CLOCK"
+      custom-model-data: 0
+    rolling:
+      material: "CLOCK"
+      custom-model-data: 0
+    draw:
+      material: "CLOCK"
+      custom-model-data: 0
+    end:
+      material: "CLOCK"
+      custom-model-data: 0
+    left:
+      material: "CLOCK"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 30
+      inactive:
+        material: STICK
+        custom-model-data: 5624103
+      active:
+        material: STICK
+        custom-model-data: 5624104
+    statistics:
+      slots: 31
+      material: STICK
+      custom-model-data: 5624101
+    empty-slots: {}
+    player: # Required. All fields are required. What will be displayed as the players head
+      you:
+        material: "PLAYER_HEAD"
+        custom-model-data: 0
+      rivals: # Player heads. Will be selected randomly.
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+        - custom-model-data: 0
+          material: "PLAYER_HEAD"
+    dice: # Required. All fields from 2 to 6
+      4:
+        custom-model-data: 0
+        material: "f2a3d53898141c58d5acbcfc87469a87d48c5c1fc82fb4e72f7015a3648058"
+      5:
+        custom-model-data: 0
+        material: "d1fe36c4104247c87ebfd358ae6ca7809b61affd6245fa984069275d1cba763"
+      6:
+        custom-model-data: 0
+        material: "3ab4da2358b7b0e8980d03bdb64399efb4418763aaf89afb0434535637f0a1"
+      1:
+        custom-model-data: 0
+        material: "ca516fbae16058f251aef9a68d3078549f48f6d5b683f19cf5a1745217d72cc"
+      2:
+        custom-model-data: 0
+        material: "4698add39cf9e4ea92d42fadefdec3be8a7dafa11fb359de752e9f54aecedc9a"
+      3:
+        custom-model-data: 0
+        material: "fd9e4cd5e1b9f3c8d6ca5a1bf45d86edd1d51e535dbf855fe9d2f5d4cffcd2"
+    score: # Required. All fields from 2 to 12
+      2:
+        custom-model-data: 0
+        material: "b13b778c6e5128024214f859b4fadc7738c7be367ee4b9b8dbad7954cff3a"
+      3:
+        custom-model-data: 0
+        material: "031f66be0950588598feeea7e6c6779355e57cc6de8b91a44391b2e9fd72"
+      4:
+        custom-model-data: 0
+        material: "95bc42c69846c3da9531ac7dba2b55363f8f9472576e17d423b7a9b81c9151"
+      5:
+        custom-model-data: 0
+        material: "df3f565a88928ee5a9d6843d982d78eae6b41d9077f2a1e526af867d78fb"
+      6:
+        custom-model-data: 0
+        material: "c5da1cb6c4c23710224b4f4e8d6ffcf8b4b55f7fe891c1204af7485cf252a1d8"
+      7:
+        custom-model-data: 0
+        material: "af4e7a5cf5b5a4d2ff4fb0433b1a68751aa12e9a021d3918e92e219a953b"
+      8:
+        custom-model-data: 0
+        material: "1683440c6447c195aaf764e27a1259219e91c6d8ab6bd89a11ca8d2cc799fa8"
+      9:
+        custom-model-data: 0
+        material: "f8977adedfa6c81a67f825ea37c4d5aa90dfe3c2a72dd98791f4521e1da36"
+      10:
+        custom-model-data: 0
+        material: "f5987f43ff57d4dabaa2d2ceb9f01fc6ee46db162a5e12dfdbb57fd468132b8"
+      11:
+        custom-model-data: 0
+        material: "d92536c753d7308c9afe371ed8a853b5f988b84c943dfe9b6aa60fac7aa4dbb"
+      12:
+        custom-model-data: 0
+        material: "8bedfe349bc32cfd961abe40a856197b59e5d45e69ce9715589dc8e820be29f"
+    game-statuses: # Required. All fields are required
+      victory:
+        material: STICK
+        custom-model-data: 5624105
+      defeat:
+        material: STICK
+        custom-model-data: 5624106
+      draw:
+        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        custom-model-data: 0
+      left:
+        material: "DARK_OAK_DOOR"
+        custom-model-data: 0
+      round-victory-left:
+        material: "49b2bee39b6ef47e182d6f1dca9dea842fcd68bda9bacc6a6d66a8dcdf3ec"
+        custom-model-data: 0
+      round-victory-right:
+        material: "141ff6bc67a481232d2e669e43c4f087f9d2306665b4f829fb86892d13b70ca"
+        custom-model-data: 0
+      round-draw:
+        material: "36633ae5eb7121f8bde5acdf87a09f67800d7cedf4190f129e78efee9e63"
+        custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                           MINESWEEPER GUI                              ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+Minesweeper-settings:
+  mode-name: Minesweeper
+  permission: vegas.minesweeper
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658116
+    slots:
+      all-games: 29
+      one-game: 22
+  jackpot:
+    chance: 0.05
+    boost: 1.0
+    charged-percentage: 10.0
+    bossbar:
+      player: true
+      all: true
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: true
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: true
+      discord: true
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: jackpot
+  victory:
+    count-as-bonus-if-multiplier-less-than-1: true
+    chances: # Required
+      easy: # Required
+        mines-amount: 5
+        chance-to-open: 85.0
+        multiplier-per-click: 0.13
+        item:
+          material: "LIME_CONCRETE"
+          custom-model-data: 0
+      medium: # Optional
+        mines-amount: 9
+        chance-to-open: 75.0
+        multiplier-per-click: 0.23
+        item:
+          material: "YELLOW_CONCRETE"
+          custom-model-data: 0
+      hard: # Optional
+        mines-amount: 14
+        chance-to-open: 65.0
+        multiplier-per-click: 0.35
+        item:
+          material: "RED_CONCRETE"
+          custom-model-data: 0
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 46
+      material: STICK
+      custom-model-data: 5625102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots: 49
+      material: STICK
+      custom-model-data: 5600000
+  lever:
+    slots:
+    - 48
+    - 50
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf"
+      custom-model-data: 0
+    end:
+      material: "7437346d8bda78d525d19f540a95e4e79daeda795cbc5a13256236312cf"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 47
+      inactive:
+        material: STICK
+        custom-model-data: 5625103
+      active:
+        material: STICK
+        custom-model-data: 5625104
+    statistics:
+      slots: 52
+      material: STICK
+      custom-model-data: 5625101
+    empty-slots: {}
+    cells: # Required
+      10:
+      - STICK
+      - 5600000
+      11:
+      - STICK
+      - 5600000
+      12:
+      - STICK
+      - 5600000
+      13:
+      - STICK
+      - 5600000
+      14:
+      - STICK
+      - 5600000
+      15:
+      - STICK
+      - 5600000
+      16:
+      - STICK
+      - 5600000
+      19:
+      - STICK
+      - 5600000
+      20:
+      - STICK
+      - 5600000
+      21:
+      - STICK
+      - 5600000
+      22:
+      - STICK
+      - 5600000
+      23:
+      - STICK
+      - 5600000
+      24:
+      - STICK
+      - 5600000
+      25:
+      - STICK
+      - 5600000
+      28:
+      - STICK
+      - 5600000
+      29:
+      - STICK
+      - 5600000
+      30:
+      - STICK
+      - 5600000
+      31:
+      - STICK
+      - 5600000
+      32:
+      - STICK
+      - 5600000
+      33:
+      - STICK
+      - 5600000
+      34:
+      - STICK
+      - 5600000
+      37:
+      - STICK
+      - 5600000
+      38:
+      - STICK
+      - 5600000
+      39:
+      - STICK
+      - 5600000
+      40:
+      - STICK
+      - 5600000
+      41:
+      - STICK
+      - 5600000
+      42:
+      - STICK
+      - 5600000
+      43:
+      - STICK
+      - 5600000
+    mine: # Required
+      material: STICK
+      custom-model-data: 5625105
+    buttons: # Optional
+      easy: # Optional
+        slots: 3
+        inactive:
+          material: STICK
+          custom-model-data: 5625106
+        active:
+          material: STICK
+          custom-model-data: 5625107
+      medium: # Optional
+        slots: 4
+        inactive:
+          material: STICK
+          custom-model-data: 5625108
+        active:
+          material: STICK
+          custom-model-data: 5625109
+      hard: # Optional
+        slots: 5
+        inactive:
+          material: STICK
+          custom-model-data: 5625110
+        active:
+          material: "ff9d9de62ecae9b798555fd23e8ca35e2605291939c1862fe79066698c9508a7"
+          custom-model-data: 0
+
+
+# ╔════════════════════════════════════════════════════════════════════════╗
+# ║                          DOUBLE ROULETTE GUI                           ║
+# ║  If setup is incorrect, a message will be displayed in the console!    ║
+# ╚════════════════════════════════════════════════════════════════════════╝
+
+DoubleRoulette-settings:
+  mode-name: DoubleRoulette
+  permission: vegas.doubleroulette
+  gui-size: 6
+  icon:
+    material: "STICK"
+    custom-model-data: 5658117
+    slots:
+      all-games: 30
+      one-game: 22
+  victory:
+    chances: # Required. All 3 fields with names: black, red, green
+      black: 49.5
+      red: 49.5
+      green: 1.0
+    multipliers: # Required. All 3 fields with names: black, red, green
+      black: 2.0
+      red: 2.0
+      green: 15.0
+    fireworks: true
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: YELLOW
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: victory
+  bonus:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: GREEN
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: bonus
+  defeat:
+    bossbar:
+      player: true
+      all: false
+      settings:
+        color: RED
+        style: SOLID
+        duration: 40
+    title:
+      player: true
+      all: false
+      timings:
+        fade-in: 5
+        stay: 60
+        fade-out: 5
+    message-to:
+      player: true
+      all: false
+      discord: false
+    commands:
+      execute-only-commands: false
+      # ➥ Placeholders: %player_name%, %player_uuid%, %mode%, %bet_price%, %prize%, %bet_price_rounded%, %prize_rounded%
+      commands: []
+    music: defeat
+  bet:
+    min-price: 100.0
+    min-items-amount: 1
+    max-price: 9.99999999E8
+    max-items-amount: 64
+    money-bet:
+      slots: 31
+      material: STICK
+      custom-model-data: 5626102
+      default-bet: 1000.0
+      change-per-click: 100.0
+      change-per-click-big: 5000.0
+    spot:
+      slots:
+      - 46
+      - 49
+      - 52
+      material: STICK
+      custom-model-data: 5600000
+  slots: # Required. All 3 fields with names: black, red, green
+    black:
+      spot-slot: 46 # Required. Spot slot from "slots: [46, 49, 52]" connected to this color
+      rolling-item: # Required. The element that will scroll
+        material: "GRAY_CONCRETE"
+        custom-model-data: 0
+      info-item: # Required. The element that will display all the information
+        slots: 37
+        material: STICK
+        custom-model-data: 5600000
+    red:
+      spot-slot: 52
+      rolling-item:
+        material: "RED_CONCRETE"
+        custom-model-data: 0
+      info-item:
+        slots: 43
+        material: STICK
+        custom-model-data: 5600000
+    green:
+      spot-slot: 49
+      rolling-item:
+        material: "LIME_CONCRETE"
+        custom-model-data: 0
+      info-item:
+        slots: 40
+        material: STICK
+        custom-model-data: 5600000
+  lever:
+    slots: 13
+    inactive:
+      material: "LEVER"
+      custom-model-data: 0
+    active:
+      material: "LEVER"
+      custom-model-data: 0
+    rolling:
+      material: "LEVER"
+      custom-model-data: 0
+    end:
+      material: "LEVER"
+      custom-model-data: 0
+  background:
+    music: background_2
+    music-button:
+      slots: 18
+      inactive:
+        material: STICK
+        custom-model-data: 5626103
+      active:
+        material: "86b1b9de36d25778fbbe6f5b8164c351be35c3711585c4081cc8398b003aa7c2"
+        custom-model-data: 0
+    statistics:
+      slots: 26
+      material: STICK
+      custom-model-data: 5626101
+    empty-slots: {}

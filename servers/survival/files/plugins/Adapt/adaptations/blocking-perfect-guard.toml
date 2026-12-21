@@ -1,0 +1,52 @@
+# Adapt configuration - adaptation:blocking-perfect-guard
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Raise your shield in the instant before a hit lands to negate it and stagger the attacker.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.78
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 5
+# Duration or timing used by the blocking-perfect-guard adaptation.
+# Effect: Higher values widen the perfect-guard timing window at every level.
+windowMillisBase = 120.0
+# Scaling applied to the blocking-perfect-guard adaptation.
+# Effect: Higher values widen the perfect-guard timing window as you level up.
+windowMillisFactor = 240.0
+# Duration or timing used by the blocking-perfect-guard adaptation.
+staggerTicksBase = 20.0
+# Scaling applied to the blocking-perfect-guard adaptation.
+staggerTicksFactor = 40.0
+# Controls Stagger amplifier base for the blocking-perfect-guard adaptation.
+staggerAmplifierBase = 1.0
+# Scaling applied to the blocking-perfect-guard adaptation.
+staggerAmplifierFactor = 2.0
+# Controls Stagger knockback for the blocking-perfect-guard adaptation.
+staggerKnockback = 0.55
+# Minimum threshold required for the blocking-perfect-guard adaptation.
+# Effect: Higher values require the attacker to be more directly in front to be parried.
+minFacingAlignment = 0.15
+# Cooldown between the blocking-perfect-guard adaptation activations.
+# Effect: Higher values space out how often a perfect guard can fire and bound abuse.
+cooldownMillis = 1500
+# XP gain tuning for the blocking-perfect-guard adaptation.
+xpOnNegate = 14.0
+

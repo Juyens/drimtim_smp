@@ -1,0 +1,102 @@
+name: '&#e7c54d&lL&#e9cb59&lu&#ecd165&lc&#eed771&lk&#f1dd7d&ly &#f3e28a&lS&#f6e896&lw&#f8eea2&lo&#fbf4ae&lr&#fdfaba&ld'
+lore:
+- '&7Daño base: &f6'
+- '&6Golpe de fortuna'
+- '&7Crítico PvE: &fx3.5'
+- '&7Probabilidad: &f1% + 24 puntos por nivel de Suerte.'
+- '&7Máximo: &f73% &7(Suerte III).'
+- '&8PvP: max. 25%, daño crítico x2.'
+material: DIAMOND_SWORD
+itemModel: ei:winterthorn
+glow: false
+disableEnchantGlide: false
+disableStack: true
+keepItemOnDeath: false
+canBeUsedOnlyByTheOwner: false
+cancelEventIfNotOwner: false
+onlyOwnerBlackListedActivators: []
+storeItemInfo: false
+unbreakable: false
+isDurabilityBasedOnUsage: false
+cancelEventIfNoPermission: false
+whitelistedWorlds: []
+glider: false
+keepDefaultAttributes: false
+ignoreKeepDefaultAttributesFeature: false
+config_5: true
+config_update: true
+usageFeatures:
+  usage: 1
+  isRefreshableClean: true
+  usageLimit: -1
+dropFeatures:
+  glowDrop: false
+  glowDropColor: WHITE
+  displayNameDrop: false
+enchantments: {}
+hiders:
+  hideEnchantments: false
+  hideUnbreakable: false
+  hideAttributes: true
+  hideUsage: true
+  hideDestroys: false
+  hidePlacedOn: false
+  hideDye: false
+  hideArmorTrim: false
+  hideAdditionalTooltip: false
+  hideToolTip: false
+giveFirstJoinFeatures:
+  giveFirstJoin: false
+  giveFirstJoinAmount: 1
+  giveFirstJoinSlot: 0
+restrictions:
+  locked-in-inventory: false
+variables: {}
+activators: {}
+displayConditions:
+  playerConditions: {}
+  worldConditions: {}
+  itemConditions: {}
+  placeholdersConditions: {}
+  enableFeature: false
+foodFeatures:
+  isMeat: false
+  nutrition: 1
+  saturation: 1
+  canAlwaysEat: false
+consumableFeatures:
+  enable: false
+  animation: EAT
+  hasConsumeParticles: false
+  consumeSeconds: 3
+itemRarity:
+  enableRarity: false
+  rarity: COMMON
+repairableFeatures:
+  enable: false
+  repairCost: 2
+equippableFeatures:
+  enable: false
+  slot: BODY
+  enableSound: false
+  sound: ITEM.ARMOR.EQUIP_DIAMOND
+  damageableOnHurt: false
+  dispensable: true
+  swappable: true
+  allowedEntities:
+  - PLAYER
+attributes:
+  attack_damage:
+    attribute: ATTACK_DAMAGE
+    operation: ADD_NUMBER
+    amount: 5.0
+    slot: HAND
+    name: '&euh'
+    uuid: 8d6b9b6a-c84d-4c76-9b4d-81a1f44a04a0
+  attack_speed:
+    attribute: ATTACK_SPEED
+    operation: ADD_NUMBER
+    amount: -2.0
+    slot: HAND
+    name: '&euh'
+    uuid: b5fcea6f-478e-48f0-a9bb-2d480a4cf146

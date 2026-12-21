@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:unarmed-iron-fists
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Bare fists hit harder and punch through soft blocks faster.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 3
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.45
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base flat bare-hand damage bonus at level 1.
+# Effect: Higher values make every bare-hand hit stronger.
+damageBase = 0.5
+# Additional flat damage bonus granted at max level.
+# Effect: Higher values make bare-hand hits stronger as levels increase.
+damageFactor = 2.5
+# Maximum block hardness still considered a soft block.
+# Effect: Higher values let the punch-haste apply to tougher blocks.
+softBlockMaxHardness = 0.8
+# Haste duration in ticks while punching soft blocks.
+# Effect: Higher values keep the dig-speed buff active longer.
+hasteDurationTicks = 25
+# Haste amplifier granted at max level while punching soft blocks.
+# Effect: Higher values speed up bare-hand block breaking.
+hasteAmplifierFactor = 2.0
+# XP granted per bare-hand hit.
+# Effect: Higher values speed up unarmed skill progression from hits.
+xpPerHit = 2.4
+

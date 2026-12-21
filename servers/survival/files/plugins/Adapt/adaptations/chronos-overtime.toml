@@ -1,0 +1,57 @@
+# Adapt configuration - adaptation:chronos-overtime
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Beneficial potion effects applied to you last longer, scaled by adaptation level. At max level, harmful effects applied to you last half as long.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 5
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.38
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Base duration extension as a fraction of the original duration.
+# Effect: Higher values extend beneficial effects more.
+baseExtensionPercent = 0.05
+# Extra extension fraction per adaptation level.
+# Effect: Higher values make leveling extend effects faster.
+extensionPercentPerLevel = 0.07
+# Hard cap on the duration extension fraction.
+# Effect: Higher values allow larger total extensions.
+maxExtensionPercent = 0.4
+# Maximum bonus ticks added to any single effect application.
+# Effect: Higher values let long potions gain bigger absolute extensions.
+maxBonusTicks = 2400
+# Minimum original duration in ticks for an effect to be extended.
+# Effect: Higher values ignore short pulsing effects entirely.
+minimumDurationTicks = 60
+# Maximum original duration in ticks eligible for extension.
+# Effect: Lower values stop near permanent effects from being extended.
+maximumBaseDurationTicks = 72000
+# XP granted per bonus second of effect duration.
+# Effect: Higher values grant more skill XP per extension.
+xpPerBonusSecond = 0.2
+# Maximum XP granted by a single extension.
+# Effect: Higher values allow bigger XP payouts per potion.
+maxXpPerExtension = 8.0
+# Shorten harmful potion effects applied to you once this adaptation is at max level.
+halveHarmfulEffectsAtMaxLevel = true
+# Fraction of the original duration kept by harmful effects at max level.
+# Effect: Lower values shorten harmful effects more; 1 leaves them untouched.
+maxLevelHarmfulDurationMultiplier = 0.5
+

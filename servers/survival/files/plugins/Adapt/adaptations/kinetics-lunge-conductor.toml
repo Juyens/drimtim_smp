@@ -1,0 +1,43 @@
+# Adapt configuration - adaptation:kinetics-lunge-conductor
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Your spear lunges strike harder and carry you farther.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.5
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 3
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Base lunge power added to every boosted lunge.
+# Effect: Higher values make even low-level lunges noticeably stronger.
+powerBonusBase = 1.0
+# Additional lunge power granted as the adaptation levels up.
+# Effect: Higher values widen the lunge-power gain from leveling.
+powerBonusFactor = 2.0
+# Base forward velocity assist applied when a lunge fires.
+# Effect: Higher values carry the lunge farther forward.
+dashBoostBase = 0.2
+# Additional forward velocity assist granted at max level.
+# Effect: Higher values make leveled lunges travel much farther.
+dashBoostFactor = 0.3
+# Minimum milliseconds between boosted lunges.
+# Effect: Higher values space out boosted lunges; lower values allow faster chaining.
+cooldownMs = 2500
+

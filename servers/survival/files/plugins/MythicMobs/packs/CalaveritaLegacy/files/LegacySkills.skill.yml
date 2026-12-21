@@ -1,0 +1,1387 @@
+SkeletonExtraDamage:
+  Skills:
+  - cancelevent @self
+  - damage{a=26}
+  - potion{type=WEAKNESS;duration=210;level=1} <50%
+  - potion{type=SLOW;duration=210;level=3} >50%
+  #- e:p
+
+esoarquin:
+  Skills:
+  - cancelevent @self
+  - damage{a=26}
+
+timeToFlee:
+  Skills:
+  - runaigoalselector{goal=clear} @self
+  - delay 10
+  - runaigoalselector{goal=fleeplayer}
+  - runaigoalselector{goal=fleeplayer} @self
+  - runaigoalselector{goal=randomstroll} @self
+
+TimeToAttack:
+  Skills:
+  - runaigoalselector{goal=clear} @self
+  - delay 5
+  - runaigoalselector{goal=bowattack} @self
+
+TimeToAttack2:
+  Skills:
+  - runaigoalselector{goal=clear} @self
+  - delay 5
+  - runaigoalselector{goal=crossbowAttack} @self
+
+ComerManzana:
+  Cooldown: 5
+  Skills:
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=golden_apple;amount=25;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:sound{s=entity.player.burp} 
+  - delay 10
+  - effect:particles{particle=heart;amount=3;hs=0.2;vs=0.5} 
+  - heal{amount=10} 
+  - potion{type=REGENERATION;duration=190;level=1}
+
+ComerManzanaNOTCH:
+  Cooldown: 20
+  Skills:
+  - equip{item=ENCHANTED_GOLDEN_APPLE OFFHAND}
+  - delay 10
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:particles{particle=item;m=ENCHANTED_GOLDEN_APPLE;amount=25;hs=0.4;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 4
+  - effect:sound{s=entity.player.burp} 
+  - delay 10
+  - effect:particles{particle=heart;amount=3;hs=0.6;vs=0.5} 
+  - heal{amount=25} 
+  - potion{type=REGENERATION;duration=190;level=5}
+  - potion{type=DAMAGE_RESISTANCE;duration=625;level=3}
+  - delay 25
+  - equip{item=GOLDEN_APPLE OFFHAND}
+
+DodgeSkillPlayer:
+  #Cooldown: 5
+  Conditions:
+  - onground true
+  Skills:
+  - equip{item=FIREWORK_ROCKET HAND}
+  - delay 10
+  - particlesphere{particle=firework;amount=100;radius=4} @self
+  - effect:sound{s=entity.firework_rocket.launch;volume=1.5}
+  - lunge{velocity=1;velocityY=1} @Forward
+  - onDamaged{auraName=true_invuln;d=20;cancelEvent=true} @self
+  - setgliding{g=true} @self
+  - delay 15
+  - lunge{velocity=2;velocityY=0} @target
+  - onDamaged{auraName=true_invuln;d=20;cancelEvent=true} @self
+  - effect:particles{particle=angry_villager;amount=10;hS=0;vS=0;speed=0;y=0.1;size=1;repeat=5;repeatI=1} @self
+  - particlesphere{particle=firework;amount=100;radius=4} @self
+  - effect:sound{s=entity.firework_rocket.blast;volume=1.5}
+  - equip{item=espadapoio HAND}
+
+ReyDelNether-Golpe:
+  Cooldown: 8
+  Conditions:
+  - targetwithin{d=25}
+  Skills:
+  - message{cooldown=30;m="<mob.name><&co> Hahahah! Te destruiré muy facilmente"} @PlayersInRadius{r=40}
+  - teleport @target
+  - effect:sound{s=entity.enderman.teleport;volume=1.5;pitch=0.5}
+  - delay 10
+  - damage{amount=5;ignorearmor=true} @PlayersInRadius{r=6}
+  - throw{velocity=10;velocityY=5} @PlayersInRadius{r=6}
+  - effect:explosion @Self
+
+Ceguera:
+  Skills:
+  - potion{type=BLINDNESS;duration=90;level=2}
+
+TPSmoke:
+  Skills:
+  - teleport{spreadh=4;spreadv=0} @target
+
+LanzarHielo:
+  Skills:
+  - projectile{bulletType=MOB;ham=true;v=12;mob=HieloPr;hnp=false;ot=[- effect:particles{p=Item_Snowball;a=10;hS=0.15;vS=0.15} @origin 0.41];oe=[- damage{a=5} @ENO{r=5}];oh=HieloGolpea}
+
+HieloGolpea:
+  Skills:
+  - damage{a=7}
+  - potion{type=SLOW;duration=110;level=1}
+  - ignite{d=110}
+
+CuracionPiglin:
+  TriggerConditions:
+  - entitytype{t=PIGLIN} true
+  Skills:
+  - heal{amount=10} 
+  - effect:particles{particle=heart;amount=4;hS=.25;vS=.35}
+  - setTarget @EntitiesInRadius{t=PIGLIN;r=10;limit=1;ignore=players;sort=lowest_health}
+  - effect:sound{s=entity.generic.eat}
+
+TargetearPiglin:
+  Skills:
+  - setTarget @EntitiesInRadius{t=PIGLIN;r=10;limit=1;ignore=players;sort=lowest_health}
+  - runaigoalselector{goal=clear}
+  - runaigoalselector{goal=meleeattack}
+  - runaigoalselector{goal=randomstroll}
+  - delay 35
+  - setTarget @EntitiesInRadius{t=PIGLIN;r=10;limit=1;ignore=players;sort=lowest_health}
+  - runaigoalselector{goal=clear}
+  - runaigoalselector{goal=randomstroll}
+  #- runaigoalselector{goal=runfromplayers}
+
+CancelarAtaque:
+  Skills:
+  - CancelEvent
+
+Retargetar:
+  Skills:
+  - setTarget @EntitiesInRadius{t=PIGLIN;r=10;limit=1;ignore=players;sort=lowest_health}
+  - runaitargetselector{target=specificfactionmonsters Piglins}
+
+ComerHongo:
+  Skills:
+  - effect:particles{particle=block;m=warped_fungus;amount=10;hs=0;vs=0.8} 
+  - effect:sound{s=entity.generic.eat} 
+  - delay 60
+  - effect:particles{particle=heart;amount=4;hs=0.2;vs=0.5} 
+  - heal{amount=4}
+
+SetearEyeling:
+  Skills:
+  - setvariable{var=caster.skill.poderEyeling;val="<random.1to2>"} @self
+  
+  
+
+  
+  
+  
+  
+  
+
+
+####
+
+TNT:
+  Skills:
+  - summon{type=TNTa}
+
+Inv:
+  Skills:
+  - potion{type=INVISIBILITY;duration=90000;level=1}
+
+Guardian:
+  Skills:
+  - damage{amount=5}
+
+Cubomagma:
+  Skills:
+  - summon{type=MagmaCube;amount=2}
+
+Spawneospiderjockey:
+  Skills:
+  - summon{type=SkeletonSpider;amount=4;radius=8} @PIR{r=5}
+ 
+ ####################
+
+Rsalto:
+  Skills:
+  - potion{type=JUMP;duration=90000;level=2;hasParticles=false}
+  
+  ################################
+
+Lentitud2:
+  Skills:
+  - potion{type=SLOW;duration=100;level=3}
+
+Rayolento:
+  Skills:
+  - projectile{onTick=IceBolt-Tick;onHit=Lalentitud;i=1;v=8;mr=20;hnp=false}
+
+IceBolt-Tick:
+  Skills:
+  - effect:particles{p=reddust;color=#ffff00;amount=10;speed=0;hs=0.1;vS=0.1} @origin
+
+Lalentitud:
+  Skills:
+  - damage{a=3}
+  - potion{type=SLOW;duration=120;lvl=2}
+  - pull{velocity=4} @target
+
+GolpeFaraon:
+  Skills:
+  - ignite{ticks=100}
+  - potion{type=HUNGER;duration=200;level=2}
+
+Nieve:
+  Skills:
+  - shoot{type=snowball;onhitskill=Lalentitud;velocity=1}
+
+Huevos:
+  Skills:
+  - shoot{type=snowball;velocity=1;damage=1}
+  - delay 10
+  - shoot{type=snowball;velocity=1;damage=1}
+  - delay 10
+  - shoot{type=snowball;velocity=1;damage=1}
+  - delay 10
+  - shoot{type=snowball;velocity=1;damage=1}
+  - delay 10
+  - shoot{type=snowball;velocity=1;damage=1}
+  - delay 10
+  - shoot{type=snowball;velocity=1;damage=1}
+
+PoisonBosque:
+  Skills:
+  - potion{type=POISON;duration=140;level=0}
+
+Ajoloted:
+  Skills:
+  - undisguise ~onDamaged
+
+Areaelectrica:
+  Skills:
+  - orbital{i=1;radius=5;points=32;onTick=GEtick;onHit=GEhit}
+
+GEtick:
+  Skills:
+  - effect:particles{p=reddust;color=#80FFFF;a=10;hs=0.2;vs=0.2;s=0.1} @origin
+
+GEhit:
+  Skills:
+  - lightning{d=6} @PIR
+
+Areaelectrica2:
+  Skills:
+  - orbital{i=1;radius=3;points=32;onTick=GEtick;onHit=GEhit}
+
+TestingShootShulkerBullet:
+  Skills:
+  - ShootShulkerBullet{oT=TSSB_oT;oH=TSSB_oH;oE=TSSB_oE;i=1;hnp=false;HitSelf=false} @target
+
+TSSB_oT:
+  Skills:
+  - particles{particle=reddust;color=#ffffff;size=0.66;a=2;hs=0;vs=0;s=0;y=0} @origin
+
+TSSB_oH:
+  Skills:
+  - damage{a=5}
+  - potion{type=LEVITATION;duration=180;level=1}
+  - potion{type=CONFUSION;duration=180;level=0}
+
+TSSB_oE:
+  Skills:
+  - particlesphere{particle=reddust;color=#ffffff;size=0.66;a=20;r=1;hs=0;vs=0;s=0;y=0} @origin
+
+Levitar:
+  Skills:
+  - projectile{onTick=Levitar-Tick;onHit=Levitacion;i=1;v=10;mr=30;hnp=false}
+
+Levitar-Tick:
+  Skills:
+  - effect:particles{p=end_rod;amount=10;speed=0;hs=0.1;vS=0.1} @origin
+
+Levitacion:
+  Skills:
+  - damage{a=18}
+  - potion{type=LEVITATION;duration=70;level=3}
+  - potion{type=CONFUSION;duration=165;level=9}
+  - potion{type=BLINDNESS;duration=68;level=2}
+
+Rayomorado:
+  Skills:
+  - projectile{onTick=Rayomorado-Tick;onHit=Rayomorado-Hit;i=1;v=8;mr=25;hnp=false}
+
+Rayomorado-Tick:
+  Skills:
+  - effect:particles{particle=reddust;color=#F50CED;amount=5;speed=0;hs=0.1;vS=0.1} @origin
+
+Rayomorado-Hit:
+  Skills:
+  - damage{a=3; ia=true}
+  - potion{type=CONFUSION;duration=170;level=2}
+  - potion{type=WEAKNESS;duration=70;level=20}
+
+Morado:
+  Skills:
+  - skill{s=Rayomorado} @target
+  - delay 10
+  - skill{s=Rayomorado} @target
+  - delay 10
+  - skill{s=Rayomorado} @target
+  - delay 10
+  - skill{s=Rayomorado} @target
+  - delay 10
+  - skill{s=Rayomorado} @target
+
+LevitacionP:
+  Skills:
+  - potion{type:LEVITATION;duration=100;level=1}
+
+Pollos:
+  Skills:
+  - summon{type=ZombiePollo;amount=4;radius=2}
+
+EyelingSpawn:
+  Skills:
+  - setvariable{var=caster.new_skill_damage;value="2";type=INTEGER} @self
+
+
+
+####
+
+EnchantBoost:
+  Skills:
+  - projectile{onTick=Booster-Tick;onHit=Booster-Hit;v=15;i=1;hR=0.1;vR=0.1;mr=20;sB=false;hp=false;hnp=true}
+
+Booster-Tick:
+  Skills:
+  - effect:particles{particle=ENTITY_EFFECT;color=#8a36d2;amount=7;speed=0;hS=0.1;vS=0.1} @origin
+
+Booster-Hit:
+  Skills:
+  - damage{a=2}
+  - potion{type=BLINDNESS;duration=90;level=2} @trigger
+
+BuscarAliado:
+  Skills:
+  - skill{s=DispararRayo} @EIR{r=5;types=ZOMBIE}
+  TargetConditions:
+  - entitytype{t=PLAYER} false
+  Conditions:
+  - playerwithin{d=10} true
+
+DispararEsferaFuego:
+  Skills:
+  - projectile{onTick=EfectoEsfera;onHit=ImpactoFuego;v=6.8;h=1.8;gravity=0;sE=true;sB=false;hp=true;hnp=false}
+  - sound{s=entity.blaze.shoot} @self
+
+EfectoEsfera:
+  Skills:
+  - effect:particles{particle=flame;amount=20;hS=0.3;vS=0.3}
+  - effect:particles{particle=smoke;amount=10;hS=0.3;vS=0.3}
+
+ImpactoFuego:
+  Skills:
+  - damage{amount=8}
+  - ignite{d=110} @target
+  - particlesphere{particle=flame;amount=200;radius=0.9;y=0.5}
+  - effect:sound{s=entity.blaze.hurt}
+
+DispararEsferaHielo:
+  Skills:
+  - projectile{onTick=EfectoEsferaHielo;onHit=ImpactoHielo;v=6.8;h=1.8;gravity=0;sE=true;sB=false;hp=true;hnp=false}
+  - sound{s=entity.blaze.shoot} @self
+
+EfectoEsferaHielo:
+  Skills:
+  - effect:particles{p=reddust;color=#5af2e6;amount=20;hS=0.3;vS=0.3}
+  - effect:particles{p=reddust;color=#b2ffff;amount=10;hS=0.3;vS=0.3}
+
+ImpactoHielo:
+  Skills:
+  - damage{amount=4}
+  - particlesphere{p=reddust;color=#5af2e6;amount=200;radius=0.9;y=0.5}
+  - effect:sound{s=entity.blaze.hurt}
+  - potion{type=SLOW;duration=160;level=1}
+
+SylvathorBlast:
+  Skills:
+    - particleorbital{r=5;points=16;t=4;i=1;vy=20;particle=cloud} @self
+    - explosion{yield=6;blockdamage=false;fire=false} @PIR{r=5}
+    - potion{type=SLOW;duration=7;level=4} @PIR{r=5}
+    - potion{type=BLINDNESS;duration=4;level=1} @PIR{r=5}
+
+FireCircularArea:
+  Skills:
+  - particleorbital{r=15;points=400;t=400;i=1;particle=flame} @SelfLocation
+  - particleorbital{r=15;points=400;t=400;i=1;particle=flame} @SelfLocation{rotx=90}
+  - particleorbital{r=15;points=400;t=400;i=1;particle=flame} @SelfLocation{rotx=180}
+  - particleorbital{r=15;points=400;t=400;i=1;particle=flame} @SelfLocation{rotx=270}
+
+#Test1:
+
+Test: # The main skill
+  Skills:      
+  - orbital{i=1;d=60;ry=12;r=5;points=72;rz=0;
+      oT=[
+        - particles{p=reddust;color=#00fff7;size=1;a=1;hs=0;vs=0;zs=0;y=0.05;s=0.03} @origin
+        - modifyprojectile{trait=RADIUS;action=MULTIPLY;value=0.96}
+      ]} @self ~onTimer:2
+      
+  - orbital{i=1;d=60;ry=16;r=5;points=72;rz=0;
+      oT=[
+        - particles{p=reddust;color=#00fff7;size=1;a=1;hs=0;vs=0;zs=0;y=0.05;s=0.03} @origin
+        - modifyprojectile{trait=RADIUS;action=MULTIPLY;value=0.96}
+      ]} @self ~onTimer:2
+      
+  - orbital{i=1;d=60;ry=20;r=5;points=72;rz=0;
+      oT=[
+        - particles{p=reddust;color=#00fff7;size=1;a=1;hs=0;vs=0;zs=0;y=0.05;s=0.03} @origin
+        - modifyprojectile{trait=RADIUS;action=MULTIPLY;value=0.96}
+      ]} @self ~onTimer:2
+
+Magnetizar: 
+  Skills:
+  - projectile{onTick=Magnetizar-Tick;onHit=ImpactoMagnetizar;v=13;i=1;hR=1;vR=3;hnp=false;mr=10}
+
+Magnetizar-Tick:
+  Skills:      
+  - particlering{i=1;d=60;r=1.5;points=12;rz=0;s=0.9} @self
+  - delay 10
+  - particlering{i=1;d=60;r=3;points=12;rz=0;s=0.9} @self 
+  - delay 10
+  - particlering{i=1;d=60;r=4.5;points=12;rz=0;s=0.9} @self 
+  - delay 10
+  - particlering{i=1;d=60;r=6;points=12;rz=0;s=0.9} @self
+  - delay 10
+  - particlering{i=1;d=60;r=7.5;points=12;rz=0;s=0.9} @self
+  - delay 10
+  - particlering{i=1;d=60;r=9;points=12;rz=0;s=0.9} @self
+  - delay 10
+  - particlering{i=1;d=60;r=11;points=12;rz=0;s=0.9} @self
+
+ImpactoMagnetizar:
+  Skills:
+  - particlesphere{particle=block;m=iron_block;amount=100;radius=0.8;y=0.7}
+  - effect:sound{s=block.anvil.land;p=0.5}
+  - potion{type=JUMP;duration=400;level=250;hasParticles=false;hasIcon=false} ## a veces te impulsa pa arriba
+
+kusarigama: #on attack
+  Cooldown: 0.5
+  Skills:
+  - slash{y=1.8;w=6;h=4;mpd=true;a=45;radius=2;fo=-1.5;roll=-20to20;duration=5;
+      oP=[ - particles{p=FLAME} ];
+      oH=[ - skill{s=kusarigamaHit}]
+      }
+
+kusarigamaHit:
+  Skills:
+  #- sound{s=entity.warden.attack_impact;p=0.75}
+  - percentdamage{p=0.05;ia=true;pk=true;pi=true;ii=true;is=true;ir=true}
+  - aura{b=Reap;ot=reapTick;ms=5;t=300;i=30}
+
+reapTick:
+  Skills:
+  - particle{particle=block;m=redstone_block;a=30;spread=0.5;hspread=0.8}
+  - damage{a=5;pk=true;pi=true;ignoreArmor=true}
+  - skill{s=reapHarvest}
+  #- BloodyScreen{d=30}
+
+reapHarvest:
+  TargetConditions:
+  - hasaurastacks{n=Reap;s>=5}
+  Skills:
+  - BloodyScreen{d=30}
+  - particle{p=falling_lava;a=10;spread=0.5;hspread=0.5}
+  - particle{p=lava;repeat=3;repeatInterval=10}
+  #- glow{color=red}
+
+Empowered: #on attack
+  Skills:
+  - gcd{ticks=80}
+  - stun{d=50} @Self
+  - sound{s=entity.ender_dragon.flap;p=0.2;v=1} @SelfLocation
+#  - skill{s=RingOfScrape} @target
+  - delay 20
+  - effect:particles{p=campfire_cosy_smoke;a=2;s=0.01;hS=0.15;vS=0.15;repeat=8;repeatInterval=1;vd=28} 
+  #- effect:particles{p=GLOW;a=2;s=0.01;hS=0.15;vS=0.15;repeat=8;repeatInterval=1;vd=28} 
+  #- effect:particles{p=GLOW;a=3;s=0.005;hS=0.07;vS=0.07;repeat=8;repeatInterval=1;vd=28}
+  - sound{s=entity.iron_golem.attack;p=0.2;v=1} @SelfLocation
+  - sound{s=entity.player.attack.sweep;p=0.2;v=1} @SelfLocation
+  - basedamage{m=2;delay=3} @Target
+  - effect:particles{p=crit;a=24;s=1;hS=0.3;vS=0.3;delay=3} @Target
+  - throw{velocity=14;velocityY=8;delay=3} @Target #that launched player velocity=14 Ã¢â€ â€™ and velocityY=8 Ã¢â€ â€˜
+  - sound{s=entity.zombie.attack_iron_door;p=0.2;v=1;delay=3;delay=3} @Target
+
+FlameSpinSkill:                                                                                  
+    Skills:                                                                                      
+    - projectile{ot=Particle-Tick;oh=Damage-onHit;v=8;i=1;hR=1;vR=1;in=0.75;hO=0;mr=30} @PIR{r=40}                    
+    - projectile{ot=Particle-Tick;oh=Damage-onHit;v=8;i=1;hR=1;vR=1;in=0.75;hO=90;mr=30} @PIR{r=40}      
+    - projectile{ot=Particle-Tick;oh=Damage-onHit;v=8;i=1;hR=1;vR=1;in=0.75;hO=180;mr=30} @PIR{r=40} #     use this command   - skill{s=FlameSpinSkill} @self
+    - projectile{ot=Particle-Tick;oh=Damage-onHit;v=8;i=1;hR=1;vR=1;in=0.75;hO=270;mr=30} @PIR{r=40}
+
+Damage-onHit:                                                                                        
+    Skills:                                                                                      
+    - potion{type=WITHER;duration=80;level=1} @PlayersNearOrigin{r=2}                                                  
+    - damage{a=8} @Target
+
+SlimeR:
+  Skills:
+  - projectile{onTick=Meteoro-tick;onHit=Meteoro-Hit;v=8;i=1;hR=1;vR=1;hnp=false} @targetLocation
+
+Meteoro-tick:
+  Skills:
+  - particlesphere{particle=slime;amount=100;radius=2}
+
+Meteoro-Hit:
+  Skills:
+  - damage{a=2}
+  - potion{type=POISON;duration=110;level=2}
+
+MyFirstTotem:
+  Skills:
+  - totem{ch=17;i=1;md=200;onTick=FBHEffect;onHit=FireBlackHoleDamage} @self ~onTimer:100
+
+FBHEffect:
+  Cooldown: 0.01
+  Skills:
+  - effect:particleorbital{r=1.5;points=16;t=30;i=1;vy=20;particle=portal;oy=2;cd=1}
+  - effect:particleorbital{r=1.5;points=16;t=30;i=1;vz=20;particle=squid_ink;oy=2;cd=1}
+  - effect:particleorbital{r=2;points=16;t=60;i=1;vy=20;particle=portal;oy=2;cd=1}
+  - effect:particleorbital{r=2;points=16;t=60;i=1;vz=20;particle=squid_ink;oy=2;cd=1}
+  - e:p{particle=squid_ink;amount=10;radius=1;y=1.0}
+  - e:p{p=portal;a=3;hs=0.01;vs=0.01;s=1.5;y=1.8}
+  - e:p{p=portal;a=20;hs=0.2;vs=0.2;s=0;y=2.0}
+  - e:p{p=portal;a=2;hs=0.4;vs=0.4;s=0;y=2.0}
+  - pull{velocity=1} @PIR{r=25}
+  - pull{velocity=2} @PIR{r=12}
+  - pull{velocity=3} @PIR{r=9}
+  - pull{velocity=3} @PIR{r=6}
+
+FireBlackHoleDamage:
+  Cooldown: 0
+  Skills:
+  - damage{amount=1;ignoreArmor=true} @PIR{r=2}
+
+ActivarVacio:
+  Skills:
+  - summon{mob=Vacio;amount=1} @TargetBlock
+
+CrushingLeap:
+  Cooldown: 9
+  Skills:
+  - leap{velocity=200} @target
+  - delay 20
+  - jump{velocity=-100}
+  - effect:explosion @self
+  - damage{amount=5; ia=true} @PIR{r=5}
+  #- damage{amount=10; ia=true} @PIR{r=5}
+
+Saltito2:
+  - jump{velocity=-1} @self #~onTimer:56
+  - delay 5
+  - propel{v=1;delay=1} @target #~onTimer:60 #?~distance{d=>3}
+  - effect:sound{s=entity.enderman.teleport;volume=1.0;pitch=0.5} @target
+
+dropearRunaComun:
+  - command{c="ei give <target.name> runaComun 1";asCaster=true;asOp=true}
+
+amuletoFuerzaEspada:
+  Cooldown: 3
+  Skills:
+  - delay 5
+  - delay 7 0.3
+  - delay 3 0.3
+  - equip{item=amuletoFuerza HAND}
+  - lightning{d=0} @self
+  - potion{type=INCREASE_DAMAGE;duration=120;lvl=3} @self
+  - delay 12
+  - equip{item=espadaPankeiks HAND}
+
+equipartotem:
+  Cooldown: 30
+  Skills:
+  - delay 150
+  - delay 17 0.3
+  - potion{type=SLOW;duration=40;level=19;particles=false} @self
+  - delay 20
+  - heal{amount=10} @self
+  - equip{item=TOTEM_OF_UNDYING OFFHAND}
+
+Saltito3:
+  - jump{velocity=2} @self #~onTimer:56
+  - delay 4
+  - propel{v=2;delay=1} @target #~onTimer:60 #?~distance{d=>3}
+
+pescadoGatos:
+  Cooldown: 17
+  Skills:
+  - equip{item=pescadoMati HAND}
+  - effect:sound{s=entity.cat.stray_ambient;volume=1.4;pitch=0.8} @self
+  - delay 10
+  - effect:sound{s=entity.cat.stray_ambient;volume=1.4;pitch=0.8} @self
+  - delay 10
+  - effect:sound{s=entity.cat.stray_ambient;volume=1.4;pitch=0.8} @self
+  - delay 10
+  - summon{mob=gatoAtaque;amount=2;noise=1} @Self
+  - summon{mob=gatoAtaque;amount=1;noise=1} @Self 0.25
+  - summon{mob=gatoAtaque;amount=1;noise=1} @Self 0.25
+  - summon{mob=gatoAtaque;amount=1;noise=1} @Self 0.4
+  - delay 60
+  - summon{mob=gatoExplosion;amount=2;noise=5} @Self
+  - effect:sound{s=entity.cat.stray_ambient;volume=1.6;pitch=0.7} @self
+  - equip{item=arcoMati HAND}
+
+speedCat:
+  Skills:
+  - potion{type=SPEED;duration=100;level=2} @self
+
+ReyDelNether-Invocacion:
+  Cooldown: 15
+  Skills:
+  - state{s=animation} @self
+  - setAI{ai=false} @self
+  - delay 20
+  - setAI{ai=true} @self
+  - message{m="<caster.name><&co> Ataquen, mis subordinados!"} @PlayersInRadius{r=40}
+  - summon{mob=BabyWither2;amount=3;noise=5} @Self
+  - delay 20
+  - summon{mob=ArqueroMagico2;amount=3;noise=7} @Self
+  - delay 20
+  - summon{mob=AlmaRevelde2;amount=6;noise=1} @Self
+  - delay 20
+  - summon{mob=AlmaRevelde2;amount=2;noise=1} @Self
+  #- delay 20
+  #- summon{mob=Magnetizador;amount=1;noise=15} @Self
+
+tepeoFuego:
+  Cooldown: 8
+  Skills:
+  - state{s=block} @self
+  - setAI{ai=false} @self
+  - delay 20
+  - setAI{ai=true} @self
+  - particlesphere{particle=flame;amount=200;radius=4} @self
+  - ignite{ticks=400} @PlayersInRadius{r=5}
+  - message{cooldown=30;m="<mob.name><&co> No intentes alejarte de mi"} @PlayersInRadius{r=40}
+  - teleport @NearestPlayer{r=40}
+  - delay 50
+  - effect:sound{s=entity.enderman.teleport;volume=2.0;pitch=0.9}
+  - particlesphere{particle=flame;amount=200;radius=4} @self
+  - ignite{ticks=500} @PlayersInRadius{r=5}
+  - effect:explosion @Self
+
+WatchlingTP:
+  Cooldown: 8
+  Skills:
+  - state{s=teleport} @self
+  - delay 7
+  - particles{particle=portal;a=40;hs=1;vs=1;y=1;s=0.1125}
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+  - potion{t=SLOW;d=70;l=6;hasParticles=false} @self
+  - potion{t=DAMAGE_RESISTANCE;d=70;l=6;hasParticles=false} @self
+  - potion{t=INVISIBILITY;d=70;l=1;hasParticles=false} @self
+  - setAI{ai=false} @self
+  - setNoDamageTicks{ticks=50;delay=0} @self ~onDamaged
+  - delay 70
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=0.7} @PIR{r=12}
+  - setAI{ai=true} @self
+  - teleport @PIR{r=12}
+  - particles{particle=portal;a=40;hs=1;vs=1;y=1;s=0.1125}
+
+summonWatchling:
+  Skills:
+  - summon{mob=Watchling;amount=2;noise=2} @Self
+
+InvocarWatchilingsTP:
+  Cooldown: 70
+  Skills:
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @self
+  - teleportto{location=@selflocation{y=90}} @self
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+  - delay 74
+  - teleportto{location=74,75,-79} @self
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @self
+  - skill{s=summonWatchling} @self
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+  - delay 24
+  - teleportto{location=90,75,-62} @self
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @self
+  - skill{s=summonWatchling} @self
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+  - delay 24
+  - teleportto{location=60,75,-61} @self
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @self
+  - skill{s=summonWatchling} @self
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+  - delay 24
+  - teleportto{location=73,75,-49} @self
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @self
+  - skill{s=summonWatchling} @self
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.2} @PIR{r=12}
+
+GolpecriticoE:
+  Cooldown: 8
+  Skills:
+  - potion{type=DARKNESS;duration=40;level=27} @target
+  - teleportto{location=75,126,-61} @target
+  - setvariable{var=caster.targetedplayer;type=STRING;val=<trigger.name>} @self ?~isPlayer
+  - particles{particle=portal;a=80;hs=1;vs=1;y=1;s=0.1125} @target
+  - effect:sound{s=block.portal.travel;volume=6;p=1.4} @target
+  - delay 80
+  - potion{type=BLINDNESS;duration=15;level=2} @PlayerByName{name=<caster.var.targetedplayer>}
+  - teleportto{location=@selflocation} @PlayerByName{name=<caster.var.targetedplayer>} ?variableisset{var=caster.targetedplayer}
+
+falsaMuerte:
+  Conditions:
+  - variableisset{var=caster.gabriel_phase} false
+  Skills:
+  - cancelevent{sync=true}
+  - setvariable{var=caster.gabriel_phase;type=STRING;value=second} @self
+  - message{m="&cNO PUEDO MORIR"} @trigger
+  - potion{t=RESISTANCE;d=70;l=20;hasParticles=false} @self
+  - state{s=sword_up} @self
+  - setAI{ai=false} @self
+  - delay 45
+  - model{m=gabriel;r=true;ko=false} @self
+  - model{m=gabriel2} @self
+  - setAI{ai=true} @self
+  - healpercent{m=0.7} @self
+  - skill{s=Gabriel-ActualizarBarra} @self
+
+Gabriel-ActualizarBarra:
+  Skills:
+  - barSet{name=GabrielBSBR;display="Gabriel, Ángel de la Ira - &c<caster.hp>";value=1.0;color=BLUE;style=SEGMENTED_6} @self ?!variableisset{var=caster.gabriel_phase}
+  - barSet{name=GabrielBSBR;display="Gabriel, Ángel de la Ira - &4<caster.hp>";value=1.0;color=RED;style=SEGMENTED_6} @self ?variableisset{var=caster.gabriel_phase}
+
+intercambio:
+  Conditions:
+  - distance{d=<70} true
+  Cooldown: 600
+  Skills:
+  - command{c="summon minecraft:firework_rocket ~ ~1 ~ {LifeTime:15,FireworksItem:{id:'minecraft:firework_rocket',count:1,components:{'minecraft:fireworks':{flight_duration:2,explosions:[{shape:'large_ball',colors:[I;14188952]}]}}}}";asCaster=true;asOp=true} @self
+  - delay 100
+  - potion{type=CONFUSION;duration=280;level=1} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2} @self
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1} @self
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2.5} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1.5} @NearestPlayer{r=50}
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2} @self
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1} @self
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2.5} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1.5} @NearestPlayer{r=50}
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2} @self
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1} @self
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2.5} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1.5} @NearestPlayer{r=50}
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2} @self
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1} @self
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2.5} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1.5} @NearestPlayer{r=50}
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2} @self
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1} @self
+  - delay 25
+  - particlesphere{particle=reddust;color=#e042f5;amount=200;radius=2.5} @NearestPlayer{r=50}
+  - particlesphere{particle=reddust;color=#8a11ed;amount=200;radius=1.5} @NearestPlayer{r=50}
+  - delay 25
+  - command{c="mm m s EndermitePLUS";asTarget=true;asOp=true} @NearestPlayer{r=40}
+  - delay 1
+  - potion{type=INVISIBILITY;duration=100;level=2} @self
+  - teleportin{vector=0,0.7,0} @NearestPlayer{r=70}
+  - potionclear{type=INVISIBILITY} @NearestPlayer{r=20}
+  - message{cooldown=30;m="&5Intercambiamos de posiciones :D"} @PlayersInRadius{r=50}
+  - effect:sound{s=entity.enderman.teleport;volume=2;pitch=1.7} @NearestPlayer{r=50}
+  - delay 5
+  - effect:sound{s=entity.enderman.teleport;volume=1.6;pitch=1.3} @NearestPlayer{r=50}
+  - delay 7
+  - effect:sound{s=entity.enderman.teleport;volume=1.4;pitch=0.9} @NearestPlayer{r=50}
+  - delay 7
+  - effect:sound{s=entity.enderman.teleport;volume=0.9;pitch=0.5} @NearestPlayer{r=50}
+  - delay 5
+  - effect:sound{s=entity.enderman.teleport;volume=0.4;pitch=0.3} @NearestPlayer{r=50}
+  - delay 5
+  - effect:sound{s=entity.enderman.teleport;volume=0.4;pitch=0.3} @NearestPlayer{r=50}
+  - delay 5
+  - effect:sound{s=entity.enderman.teleport;volume=0.4;pitch=0.3} @NearestPlayer{r=50}
+  - suicide @self
+
+summonEndermite:
+  Skills:
+  - summon{mob=EndermitePLUS;amount=3;noise=3} @Self
+
+DispararRayo:
+  Conditions:
+  - mythicmobtype{t=ElEncantador} true
+  - livinginradius{a=>1;r=15;ignore=players,animals} true
+  Skills:
+  - state{s=encantar} @self
+  - delay 60
+  - projectile{onTick=RayoVisual;onHit=AplicarBuffs;v=11.5;h=1.5;gravity=0;sE=true;sB=false;hp=false;hnp=true}
+  - sound{s=entity.evoker.prepare_wololo}
+
+RayoVisual:
+  Skills:
+  - effect:particles{particle=ENTITY_EFFECT;color=#8a36d2;amount=7;speed=0;hS=0.05;vS=0.04} @origin
+
+AplicarBuffs:
+  Skills:
+  - potion{type=SPEED;duration=255;level=3}
+  - potion{type=DAMAGE_RESISTANCE;duration=255;level=5}
+  - potion{type=INCREASE_DAMAGE;duration=255;level=3}
+  - potion{type=JUMP;duration=255;level=4}
+  - potion{type=DOLPHINS_GRACE;duration=255;level=5}
+  - sound{s=entity.generic.drink} 
+  #tengo antes que definir /team add Purple       #/team modify Purple color dark_purple
+  - command{c="team join Purple";asTarget=true;asOp=true}
+  - potion{type=GLOWING;duration=255;level=3}
+
+SummonAmonb:
+  Cooldown: 95
+  Skills:
+  - summon{mob=VexHacha;amount=1;noise=1} @Self
+  - delay 8
+  - summon{mob=PillagerHacha;amount=1;noise=1} @Self
+
+Delfin:
+  Skills:
+  - potion{type=DOLPHINS_GRACE;duration=90000;level=0;hasParticles=false}
+
+Fuerza:
+  Skills:
+  - potion{type=INCREASE_DAMAGE;duration=2000;level=2}
+
+Lentitud:
+  Skills:
+  - potion{type=SLOW;duration=260;level=2}
+
+Warp:
+  Skills:
+  - teleport{spreadh=0;spreadv=0} @target
+  - particles{particle=portal;a=15;hs=0.3;vs=0.3;y=1;s=0.1125} @self
+
+Rfuego:
+  Skills:
+  - potion{type=FIRE_RESISTANCE;duration=90000;level=0;hasParticles=false}
+
+debilidad:
+  Skills:
+  - potion{type=SLOW;duration=120;level=1}
+
+Wither:
+  Skills:
+  - potion{type=WITHER;duration=220;level=3}
+
+DisparoMagico:
+  Skills:
+  - projectile{onTick=DisparoMagico-Tick;onHit=DisparoMagico-Hit;v=26;i=1;hR=0.2;vR=0.2;mr=20;sB=false;hnp=false}
+  - effect:sound{s=entity.arrow.shoot} @self
+
+DisparoMagico-Tick:
+  Skills:
+  - effect:particles{particle=reddust;color=#33ccff;amount=6;speed=0;hS=0.1;vS=0.1;sB=false} @origin
+
+DisparoMagico-Hit:
+  Skills:
+  - damage{a=8}
+  - sound{s=entity.arrow.hit} @Target
+  - shieldbreak{duration=100} @target
+
+xplosion:
+  Cooldown: 8
+  TargetConditions:
+  - distance{d=1to3} true
+  Skills:
+  - setAI{ai=false} @self
+  - state{s=explotion} @self
+  - delay 18
+  - explosion{yield=3;bd=true} @self
+  - suicide @self
+
+
+
+############################## skills (remplazas)
+
+spawneaEspiritusCERCA:
+  #Conditions:
+  #- playersinradius{a=>1;r=9}
+  Skills:
+  - state{s=generar} @self
+  - effect:sound{s=block.fire.ambient;v=1;p=0.8} @Self
+  - effect:particles{p=flame;amount=40;speed=0.2;y=1} @Self
+  - summon{type=espirituFuego;amount=1;radius=1} @Self
+
+lanzaParticula:
+  Skills:
+  - projectile{onTick=lanzaParticula-Tick;onHit=lanzaParticula-Hit;v=26;i=1;hR=0.2;vR=0.2;mr=20;sB=false;hnp=false}
+  - effect:sound{s=block.fire.ambient;v=1;p=1.7} @self
+  - summon{type=espirituFuego;amount=1;radius=1} @Self
+
+lanzaParticula-Tick:
+  Skills:
+  - effect:particles{particle=reddust;color=#f2670a;amount=8;speed=0;hS=0.1;vS=0.1;sB=false} @origin
+
+lanzaParticula-Hit:
+  Skills:
+  - damage{a=8}
+  - sound{s=block.anvil.hit;v=0.1;p=0.7} @target
+  - ignite{ticks=140}
+  - shieldbreak{duration=100} @target
+
+saltoFuego:
+  TargetConditions:
+  - distance{d=1to4} true
+  Skills:
+  - setAI{ai=false} @self
+  - delay 1
+  - setAI{ai=true} @self
+  - state{s=salto} @self
+  - jump{v=1.66} @Self
+  - delay 2
+  - propel{v=1.6;y=0.8} @Target
+  - delay 10
+  - particlesphere{particle=flame;amount=200;radius=3} @self
+  - particlesphere{particle=flame;amount=200;radius=2} @self
+  - explosion{power=3;fire=true} @Self
+  - damage{amount=10;ignoreArmor=false} @PlayersInRadius{r=4}
+  - ignite{ticks=180} @PlayersInRadius{r=4}
+  - suicide @self
+
+GolpeFantasma:
+  Conditions:
+  - haspotioneffect{t=INVISIBILITY;l=2;d=0-99999} true
+  Skills:
+  - state{s=atack} @self
+  - potionclear{type=INVISIBILITY} @self
+  - damage{a=18;type=ATTACK} @PIR{r=2.1;a=180;conditions=[ - isPlayer{} true ]}
+  - summon{type=FantasmaFake;amount=2;radius=1.1} @PIR{r=20}
+  - potionclear{type=INVISIBILITY} @self
+  - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+  - damage{a=1} @self
+
+InvisibleCheck:
+  Cooldown: 0
+  Conditions:
+  - variableInRange{var=caster.fantasmaC;value=>7} true
+  Skills:
+  - potion{t=INVISIBILITY;d=5570;l=2;hasParticles=true} @self
+  - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+  - teleport{spreadh=7} @self
+
+InvisibleCheck2:
+  Cooldown: 0
+  Conditions:
+  - variableInRange{var=caster.fantasmaC;value=>13} true
+  Skills:
+  - potion{t=INVISIBILITY;d=5570;l=2;hasParticles=true} @self
+  - setvariable{var=caster.fantasmaC;type=INTEGER;val=0} @self
+
+particulaCaer:
+  Skills:
+  - delay 7
+  - particle{p=campfire_cosy_smoke;amount=7;hs=0.6} @self
+
+aparicionEndergus:
+  Cooldown: 8999999
+  Skills:
+  - setAI{ai=true} @self
+  - state{s=summon;r=true} @self
+  - state{s=aparecer} @self
+  - delay 20
+  - potionclear{type=SLOW} @self
+
+HammerOfSol:
+  Skills:
+  - projectile{onTick=HammerOfSol-Tick;onHit=HammerOfSol-Hit;v=16;i=1;hR=2;vR=2;vO=0.839;hp=true;hnp=true;sB=1;sE=1;mr=80;d=345;g=0.69}
+
+HammerOfSol-Tick:
+  Skills:
+  - effect:particles{p=flame;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+
+HammerOfSol-Hit:
+  Skills:
+  - damage{a=20} @LivingEntitiesInRadius{r=6}
+
+Mortero:
+  Skills:
+  #Calcular distancia horizontal
+  - setvariable{var=target.distance;type=FLOAT;val=sqrt((<caster.l.x.double> - <target.l.x.double>)^2 + (<caster.l.y.double> - <target.l.y.double>)^2 + (<caster.l.z.double> - <target.l.z.double>)^2)} @target
+  - delay 5
+  ##### debug
+  - message{m=<target.var.distance{r=1}>} @PIR{r=20}
+
+EquisDe:
+  Skills:
+  #horizontal distnace
+  - setvariable{var=target.distance1;type=FLOAT;val=sqrt((<caster.l.x.double> - <target.l.x.double>)^2 + (<caster.l.y.double> - <target.l.y.double>)^2 + (<caster.l.z.double> - <target.l.z.double>)^2)} @PIR{r=20}
+  - delay 5
+  ##### debug
+  - message{m=<target.var.distance1>} @PIR{r=20}
+
+  # Argument for arcosin
+  - setvariable{var=caster.mathterm;type=FLOAT;val="(1 - (<target.var.distance1> / 20))"} @PIR{r=20}
+  - message{m=<caster.var.mathterm>} @PIR{r=20}
+
+  #angle
+  - setvariable{var=skill.finalvO;type=FLOAT;val="tan(asin(min(<caster.var.mathterm>*0.66+<caster.var.mathterm>, 2)) / 2)"} @self
+  - message{m=<skill.var.finalvO{round=1}>} @PIR{r=20}
+
+
+  # 4. Lanzamos el proyectil usando la variable calculada
+  - projectile{
+      onTick=EquisDe-Tick;
+      onHit=EquisDe-Hit;
+      v=20;
+      i=1;
+      hR=2;
+      vR=2;
+      vO=0.823;
+      hp=true;
+      hnp=true;
+      sB=1;
+      sE=1;
+      mr=80;
+      d=345;
+      g=0.79
+    } @PIR{r=40}
+
+EquisDe-Tick:
+  Skills:
+  - effect:particles{p=reddust;color=#b1b833;amount=15;speed=0;hS=0.3;vS=0.3} @origin
+  - effect:particles{p=reddust;color=#f3ff1c;amount=15;speed=0;hS=0.3;vS=0.3} @origin
+
+EquisDe-Hit:
+  Skills:
+  - damage{a=20} @PIR{r=40}
+  - command{c="screeneffect fullscreen_transparent YELLOW 20 20 30 freeze <target.name>";asTarget=true;asOp=true} @NearestPlayer{r=2} 
+  - sound{s=block.anvil.hit;v=0.1;p=0.7} @target
+  - potion{t=SLOW;d=140;l=2;hasParticles=false} @target
+  ##aca hacer un signal q haga puedehuir=false y luego de un delay vuelve a true
+  - setvariable{var=global.targeteado;type=STRING;val=<target.name>} @target
+  #- message{m=<global.var.targeteado>} @PIR{r=40}
+  - signal{s=ATTACK} @MobsInRadius{r=40;t=Snareling}
+  - signal{s=ATTACK} @self
+
+rangedCase:
+  Conditions:
+  - varinrange{var=target.var.distance1:val=0to5} castInstead range5
+  - varinrange{var=target.var.distance1;val=6to10} castInstead range10
+  - varinrange{var=target.var.distance1;val=11to15} castInstead range15
+  - varinrange{var=target.var.distance1;val=>16}
+  Skills:
+  - msg{m="The target is pretty far away. Like 16+!"}
+
+range5:
+  Skills:
+  - msg{m="The target is within 5m!"}
+
+range10:
+  Skills:
+  - msg{m="The target is within 5m!"}
+
+range15:
+  Skills:
+  - msg{m="The target is within 5m!"}
+
+iaAlejarse:
+  Conditions:
+  - varEquals{var=caster.puedehuir;value="yes"} true
+  Skills:
+  #- msg{m="Ajenadome"} @Server ?variableInRange{var=skill.distance1;value=0to4}
+  - setvariable{var=skill.distance1;type=INTEGER;val=sqrt((<caster.l.x.double> - <target.l.x.double>)^2 + (<caster.l.y.double> - <target.l.y.double>)^2 + (<caster.l.z.double> - <target.l.z.double>)^2)} @PIR{r=40}
+  - runaigoalselector{goal=clear} ?variableInRange{var=skill.distance1;value=0to4}
+  - runaigoalselector{goal=fleeplayers} ?variableInRange{var=skill.distance1;value=0to4}
+  - potion{t=SPEED;d=65;l=1;hasParticles=false} @self ?variableInRange{var=skill.distance1;value=0to4}
+
+  #- state{s=walk} @self ?variableInRange{var=skill.distance1;value=0to4}
+
+  - runaigoalselector{goal=clear} ?variableInRange{var=skill.distance1;value=>5}
+  - runaitargetselector{target=players} ?variableInRange{var=skill.distance1;value=>5}
+  - settarget @PlayersInRadius{r=40;limit=1;sort=NEAREST}
+  - runaigoalselector{goal=lookatplayers} ?variableInRange{var=skill.distance1;value=>5}
+  - runaigoalselector{goal=moveTowardsTarget} ?variableInRange{var=skill.distance1;value=>5}
+
+rangedCase2:
+  Skills:
+  - delay 5 0.5
+  - delay 5 0.5
+  - delay 5 0.5
+  - setvariable{var=skill.distance1;type=INTEGER;val=sqrt((<caster.l.x.double> - <target.l.x.double>)^2 + (<caster.l.y.double> - <target.l.y.double>)^2 + (<caster.l.z.double> - <target.l.z.double>)^2)} @PIR{r=40}
+#  - message{m=<skill.var.distance1>} @PIR{r=40}
+
+  #- msg{m="RUN! lower than 4"} @PIR{r=40} ?variableInRange{var=skill.distance1;value=0to4}
+  - state{s=snareling_shoot} @self ?variableInRange{var=skill.distance1;value=6to20}
+  - delay 10
+
+  - projectile{
+      onTick=EquisDe-Tick;
+      onHit=EquisDe-Hit;
+      v=20;
+      i=1;
+      hR=1.1;
+      vR=1.1;
+      vO=5.823;
+      hp=true;
+      hnp=false;
+      sB=1;
+      sE=false;
+      mr=200;
+      d=345;
+      g=1.79
+    } @PIR{r=30} ?variableInRange{var=skill.distance1;value=6to10}
+
+  - projectile{
+      onTick=EquisDe-Tick;
+      onHit=EquisDe-Hit;
+      v=25;
+      i=1;
+      hR=1.1;
+      vR=1.1;
+      vO=2.823;
+      hp=true;
+      hnp=false;
+      sB=1;
+      sE=false;
+      mr=200;
+      d=345;
+      g=2.10
+    } @PIR{r=30} ?variableInRange{var=skill.distance1;value=11to15} 
+    
+  - projectile{
+      onTick=EquisDe-Tick;
+      onHit=EquisDe-Hit;
+      v=25;
+      i=1;
+      hR=1.1;
+      vR=1.1;
+      vO=0.323;
+      hp=true;
+      hnp=false;
+      sB=1;
+      sE=false;
+      mr=200;
+      d=345;
+      g=0.79
+    } @PIR{r=30} ?variableInRange{var=skill.distance1;value=>16}
+
+  - delay 30
+  - state{s=walk} @self
+
+modoAtaque:
+  Skills:
+  #- msg{m="ALLI ME TEPEO MI REY"} @Server
+  - runaigoalselector{goal=clear}
+  - runaigoalselector{goal=meleeattack}
+  - setvariable{var=caster.puedehuir;type=STRING;val="no"} @self
+  - runaitargetselector{target=clear}
+  - runaitargetselector{target=players}
+  - settarget @PlayerByName{name=<global.var.targeteado>}
+  #- message{m=<global.var.targeteado>} @PIR{r=40}
+  - runaigoalselector{goal=clear}
+  - runaigoalselector{goal=meleeattack}
+  #- message{m=<global.var.targeteado>} @PIR{r=40}
+  #- settarget @PlayerByName{name=<global.var.targeteado>}
+  - delay 5
+  #- message{m=<global.var.targeteado>} @PIR{r=40}
+  - teleport{spreadh=1;spreadv=0} @PlayerByName{name=<global.var.targeteado>}
+  - goto{speedModifier=1;sh=5;sv=5} @PIR{r=4}
+  - look{headOnly=true;immediately=true} @PIR{r=4}
+  - delay 130
+  #- msg{m="VUELVO A ESCAPAR"} @Server
+  - setvariable{var=caster.puedehuir;type=STRING;val="yes"} @self
+
+tpScape:
+  Conditions:
+  - varEquals{var=caster.puedehuir;value="yes"} true
+  Skills:
+  - effect:sound{s=entity.enderman.teleport;volume=6;p=1.5} @PIR{r=12}
+  - teleport{spreadh=17;spreadv=0} @self
+
+TrajAxe:
+  Skills:
+  - setvar{var=skill.dhorizontal;v=sqrt((<target.l.x.double>-<caster.l.x.double>)^2+(<target.l.z.double>-<caster.l.z.double>)^2);t=FLOAT;faulty=false} #this calculates the horizontal distance.
+  - setvar{var=skill.dy;v=<target.l.y.double>-<caster.l.y.double>;t=FLOAT;faulty=false} #the vertical distance
+  - setvar{var=skill.vprojmc;v=max((abs(<skill.var.dy>)+<skill.var.dhorizontal>)/2,20);type=FLOAT;faulty=false} #this is the speed you put in the projectile, (I made the projectile automatically take this value)
+  - setvar{var=skill.vproj;v=<skill.var.vprojmc>;type=FLOAT;faulty=false} #the m/s equivalent of the speed, well, luckily that is the same (still there for testing purposes)
+  - setvar{var=skill.gproj;v=0.5;type=FLOAT;faulty=false} #the gravity you put in the projectile, this is NOT automatically taken in the projectile, values of 0.5 are earthlike but this script/config works on any planet. 
+  - setvar{var=skill.gactual;v=<skill.var.gproj>*20;type=FLOAT;faulty=false} #from minecrafts value to real worlds m/s^2
+  - setvar{var=skill.thetatotal;v=atan((<skill.var.vproj>^2-sqrt(<skill.var.vproj>^4-<skill.var.gactual>*(<skill.var.gactual>*<skill.var.dhorizontal>^2+2*<skill.var.dy>*<skill.var.vproj>^2)))/(<skill.var.gactual>*<skill.var.dhorizontal>));type=FLOAT;faulty=false} #this is the trajectory formula I posted a while back
+  - skill{s=TrajAxeInrange;faulty=false} #subskill to check if the target is in range
+  - message{m=&CNaN} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&C"vProj=<skill.var.vproj>"} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&C"dy=<skill.var.dy>"} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&C"dHorizontal=<skill.var.dhorizontal>"} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&C"gActual=<skill.var.gactual>"} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&C"taTotal=<skill.var.thetatotal>"} @world ?variableEquals{var=skill.thetatotal;value="NaN"}
+
+  - message{m=&AFire} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&A"vProj=<skill.var.vproj>"} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&A"dy=<skill.var.dy>"} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&A"dHorizontal=<skill.var.dhorizontal>"} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&A"gActual=<skill.var.gactual>"} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+  - message{m=&A"taTotal=<skill.var.thetatotal>"} @world ?!variableEquals{var=skill.thetatotal;value="NaN"}
+
+TrajAxeInrange:
+  Conditions: 
+  - variableEquals{var=skill.thetatotal;value="NaN"} false #since we take the square root in the trajectory, if something is out of range that will return an imaginary number, which gives a NaN as value so if NaN Stop.
+  Skills:
+  - setvar{var=skill.slope;v="tan(<skill.var.thetatotal>)-<skill.var.dy>/<skill.var.dhorizontal>";t=FLOAT;faulty=false} #since the vO is in relative slope, not angle, we convert our angles to a slope
+  - projectile{onTickSkill=[ - particles{p=flame;a=1}];sfo=0;oH=trajAxeHit;b=DISPLAY;scale=1,1,1;sB=false;material=IRON_AXE;hR=0.5;vR=0.5;mr=100;v=<skill.var.vprojmc>;hnp=true;g=0.5;vO=<skill.var.slope>;faulty=false}  #this all together gives a projectile that never misses a stationary target.
+
+
+##bingus cuando recibe daño tiene una probabilidad de ponerse modo correr
+
+bingusCore:
+  Cooldown: 15
+  Skills:
+  - delay 30 0.5
+  - delay 30 0.5
+  - delay 20 0.5
+  - delay 20 0.5
+  - equip{item=pocionAzul HAND}
+  - delay 8
+  - effect:sound{s=entity.generic.drink} 
+  - delay 8
+  - effect:sound{s=entity.generic.drink}
+  - delay 8
+  - effect:sound{s=entity.generic.drink}
+  - delay 8
+  - effect:sound{s=entity.generic.drink}
+  - setvariable{var=caster.puedehuir;type=STRING;val="yes"} @self
+  - delay 30
+  - equip{item=ballestaBingus HAND}
+  - delay 20 0.7
+  - delay 20 0.7
+  - delay 10 0.7
+  - delay 10 0.5
+  - delay 10 0.5
+  - setvariable{var=caster.puedehuir;type=STRING;val="no"} @self
+  - skill{s=TimeToAttack2}
+
+  ##bingus se pone modo torreta
+
+BingusFuego:
+  Skills:
+  - equip{item=ballestaBingus HAND}
+  - particlelinehelix{Fo=true;db=0.1;hl=2;syo=1.25;p=flame;hr=0.5;md=40;a=1;fromorigin=true;origin=@Forward{f=0;y=0;sideoffset=0.5}} 
+  - potion{type=SLOW;duration=180;level=30} @self
+  - runaigoalselector{goal=clear} @self
+  - runaigoalselector{goal=lookatplayers}
+  - equip{item=ballestaBingus HAND}
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 20
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 18
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 17
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 16
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 14
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 13
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 12
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 11
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 10
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 9
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 8
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 6
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 5
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.7;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.7;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.5;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.7;damage=18} @PIR{r=30}
+  - delay 4
+  - shoot{type=ARROW;velocity=0.7;damage=18} @PIR{r=30}
+  - skill{s=finalBingusComboFuego} @PIR{r=50}
+  - delay 30 <50%
+  - skill{s=finalBingusComboFuego} @PIR{r=50} <50%
+  - delay 10 <50%
+  - skill{s=finalBingusComboFuego} @PIR{r=50} <50%
+
+finalBingusComboFuego:
+  Skills:
+  - delay 20
+  - equip{item=FIREWORK_ROCKET HAND}
+  - delay 10
+  - effect:sound{s=entity.firework_rocket.launch} 
+  - projectile{bulletType=ITEM;material=FIREWORK_ROCKET;onTick=bingus-Tick;onHit=bingus-Hit;v=20;i=1;hR=1;vR=1;hnp=false}
+  - delay 20
+  - equip{item=ballestaBingus HAND}
+
+bingus-Tick:
+  Skills:
+  - effect:particles{p=firework;amount=3;speed=0;hS=0.1;vS=0.1} @origin
+
+bingus-Hit:
+  Skills:
+  - damage{a=29}
+  - effect:sound{s=entity.firework_rocket.blast} 
+  - potion{type=WEAKNESS;duration=400;lvl=2}
+  - particlesphere{particle=firework;amount=100;radius=3} @origin

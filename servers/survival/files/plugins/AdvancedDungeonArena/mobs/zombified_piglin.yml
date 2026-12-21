@@ -1,0 +1,39 @@
+EntityType: zombified_piglin
+DisplayName:
+  Value: Piglin zombificado
+  AlwaysVisible: true
+Equipment:
+  HAND:
+    content: '{count:1,id:"minecraft:golden_sword"}'
+    data_version: 4903
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.23000000417232513
+    PerLevel: 0.0023000000417232516
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 5.0
+    PerLevel: 0.25
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 2.0
+    PerLevel: 0.2
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 20.0
+    PerLevel: 1.0
+    Min: 0.0
+    Max: 1000.0

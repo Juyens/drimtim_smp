@@ -1,0 +1,35 @@
+EntityType: endermite
+DisplayName:
+  Value: Endermite
+  AlwaysVisible: true
+Attributes:
+  flying_speed:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  scale:
+    Initial: 1.0
+    PerLevel: 0.02
+    Min: 0.0
+    Max: 1000.0
+  movement_speed:
+    Initial: 0.25
+    PerLevel: 0.0025
+    Min: 0.0
+    Max: 1000.0
+  attack_damage:
+    Initial: 2.0
+    PerLevel: 0.1
+    Min: 0.0
+    Max: 1000.0
+  armor:
+    Initial: 0.0
+    PerLevel: 0.0
+    Min: 0.0
+    Max: 1000.0
+  max_health:
+    Initial: 8.0
+    PerLevel: 0.4
+    Min: 0.0
+    Max: 1000.0

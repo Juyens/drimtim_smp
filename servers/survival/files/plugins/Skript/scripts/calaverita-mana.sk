@@ -1,0 +1,135 @@
+# Calaverita - player mana and amulet casting
+options:
+    max-mana: 100
+    mana-regen: 2
+    regen-delay: 3 seconds
+    show-full-mana: true
+
+function manaValue(p: player) :: number:
+    set {_id} to uuid of {_p}
+    if {calaverita::mana::%{_id}%} is not set:
+        set {calaverita::mana::%{_id}%} to {@max-mana}
+    if {calaverita::mana::%{_id}%} > {@max-mana}:
+        set {calaverita::mana::%{_id}%} to {@max-mana}
+    if {calaverita::mana::%{_id}%} < 0:
+        set {calaverita::mana::%{_id}%} to 0
+    return {calaverita::mana::%{_id}%}
+
+function manaDisplay(p: player):
+    set {_current} to manaValue({_p})
+    send action bar "&f⎀ &bMana &f%{_current}%&7/&f{@max-mana}" to {_p}
+
+on join:
+    manaValue(player)
+
+every second:
+    set {_showFull} to {@show-full-mana}
+    loop all players:
+        set {_id} to uuid of loop-player
+        set {_current} to manaValue(loop-player)
+        if {_current} < {@max-mana}:
+            if {calaverita::mana-delay::%{_id}%} is not set:
+                add {@mana-regen} to {calaverita::mana::%{_id}%}
+            else if difference between now and {calaverita::mana-delay::%{_id}%} >= {@regen-delay}:
+                add {@mana-regen} to {calaverita::mana::%{_id}%}
+            manaDisplay(loop-player)
+        else if {_showFull} is true:
+            manaDisplay(loop-player)
+
+command /mana:
+    executable by: players
+    trigger:
+        manaDisplay(player)
+        send "&bMana: &f%manaValue(player)%&7/&f{@max-mana}" to player
+
+command /manaadmin <player> <text> <integer>:
+    permission: calaverita.mana.admin
+    trigger:
+        set {_id} to uuid of arg-1
+        set {_current} to manaValue(arg-1)
+        if arg-2 is "set":
+            set {calaverita::mana::%{_id}%} to arg-3
+        else if arg-2 is "add":
+            add arg-3 to {calaverita::mana::%{_id}%}
+        else if arg-2 is "remove":
+            remove arg-3 from {calaverita::mana::%{_id}%}
+        else:
+            send "&cUso: /manaadmin <jugador> <set|add|remove> <cantidad>" to sender
+            stop
+        manaDisplay(arg-1)
+
+# Only the console (including ExecutableItems) may cast amulet abilities.
+# The balance check, payment and cooldown occur together on the server thread.
+command /calaveritacast <player> <text> <integer>:
+    executable by: console
+    trigger:
+        set {_p} to arg-1
+        set {_id} to uuid of {_p}
+        set {_family} to arg-2
+        set {_tier} to arg-3
+        if {_family} is not "vida":
+            if {_family} is not "fuerza":
+                if {_family} is not "defensa":
+                    stop
+        if {_tier} < 1:
+            stop
+        if {_tier} > 3:
+            stop
+        set {_cost} to 20
+        set {_cooldown} to 20 seconds
+        if {_tier} is 2:
+            set {_cost} to 30
+            set {_cooldown} to 22 seconds
+            if {_family} is "vida":
+                set {_cooldown} to 25 seconds
+        else if {_tier} is 3:
+            set {_cost} to 38
+            set {_cooldown} to 22 seconds
+            if {_family} is "vida":
+                set {_cooldown} to 30 seconds
+            else if {_family} is "fuerza":
+                set {_cooldown} to 25 seconds
+        if {calaverita::amulet-cooldown::%{_id}%::%{_family}%} is set:
+            set {_remaining} to difference between now and {calaverita::amulet-cooldown::%{_id}%::%{_family}%}
+            if {_remaining} < {calaverita::amulet-duration::%{_id}%::%{_family}%}:
+                send "&cEl amuleto se esta recargando." to {_p}
+                stop
+        if manaValue({_p}) < {_cost}:
+            send "&cTe falta mana." to {_p}
+            stop
+        remove {_cost} from {calaverita::mana::%{_id}%}
+        set {calaverita::mana-delay::%{_id}%} to now
+        set {calaverita::amulet-cooldown::%{_id}%::%{_family}%} to now
+        set {calaverita::amulet-duration::%{_id}%::%{_family}%} to {_cooldown}
+        set {_name} to name of {_p}
+        manaDisplay({_p})
+        if {_family} is "vida":
+            execute console command "execute at %{_name}% run playsound minecraft:entity.evoker.cast_spell voice %{_name}% ~ ~ ~ 0.6 1.5"
+            if {_tier} is 1:
+                execute console command "minecraft:effect give %{_name}% minecraft:regeneration 8 0"
+            else if {_tier} is 2:
+                execute console command "minecraft:effect give %{_name}% minecraft:regeneration 8 1"
+                execute console command "score run-player-command player:%{_name}% ABSORPTION 3 200"
+            else:
+                execute console command "minecraft:effect give %{_name}% minecraft:regeneration 4 3"
+                execute console command "score run-player-command player:%{_name}% ABSORPTION 6 200"
+                execute console command "score particles target:%{_id}% shape:heart particle:HEART cut:4 cutAngle:2 depth:2 compressHeight:1.1 rate:20"
+        else if {_family} is "fuerza":
+            execute console command "execute at %{_name}% run playsound minecraft:entity.ender_dragon.shoot voice %{_name}% ~ ~ ~ 0.4 0.5"
+            if {_tier} is 1:
+                execute console command "minecraft:effect give %{_name}% minecraft:strength 6 0"
+            else if {_tier} is 2:
+                execute console command "minecraft:effect give %{_name}% minecraft:strength 8 1"
+            else:
+                execute console command "minecraft:effect give %{_name}% minecraft:strength 5 3"
+                execute console command "score run-player-command player:%{_name}% STRIKELIGHTNING"
+        else:
+            execute console command "execute at %{_name}% run playsound minecraft:block.anvil.land voice %{_name}% ~ ~ ~ 0.4 0.5"
+            if {_tier} is 1:
+                execute console command "minecraft:effect give %{_name}% minecraft:resistance 6 0"
+            else if {_tier} is 2:
+                execute console command "minecraft:effect give %{_name}% minecraft:resistance 8 1"
+            else:
+                execute console command "minecraft:effect give %{_name}% minecraft:resistance 6 3"
+                execute console command "score run-player-command player:%{_name}% INVULNERABILITY 20"
+                execute console command "score particles target:%{_id}% shape:sphere radius:2 rate:10"

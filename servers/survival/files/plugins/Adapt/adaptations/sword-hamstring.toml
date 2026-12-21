@@ -1,0 +1,41 @@
+# Adapt configuration - adaptation:sword-hamstring
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Hitting a sprinting or fleeing target slows it and briefly stops it sprinting.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.6
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 4
+# Controls Slow tier base for the sword-hamstring adaptation.
+slowTierBase = 0.0
+# Scaling applied to the sword-hamstring adaptation.
+slowTierFactor = 2.0
+# Duration or timing used by the sword-hamstring adaptation.
+durationTicksBase = 40.0
+# Scaling applied to the sword-hamstring adaptation.
+durationTicksFactor = 80.0
+# Horizontal speed at which a target counts as fleeing.
+# Effect: Lower values slow targets more readily; higher values require faster movement.
+fleeSpeedThreshold = 0.14
+# XP gain tuning for the sword-hamstring adaptation.
+xpPerHamstring = 5.0
+

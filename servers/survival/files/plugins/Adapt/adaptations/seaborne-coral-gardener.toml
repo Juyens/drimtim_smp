@@ -1,0 +1,46 @@
+# Adapt configuration - adaptation:seaborne-coral-gardener
+# This file is canonicalized on load; comments and new keys may update automatically.
+#
+# Coral you place survives out of water far longer, bonemeal grows coral, and reef blocks grant bonus XP.
+
+# Enables or disables this feature.
+# Effect: Set to false to disable behavior without uninstalling files.
+enabled = true
+# Prevents normal player unlearning after this adaptation is purchased.
+# Effect: The first purchase still uses the configured cost and confirmation; administrative bypass may lower it without a refund.
+permanent = false
+# Shows the particle effects for this adaptation.
+showParticles = true
+# Plays the sound effects for this adaptation.
+showSounds = true
+# Base knowledge cost used when learning this adaptation.
+# Effect: Higher values make each level cost more knowledge.
+baseCost = 4
+# Scaling factor applied to higher adaptation levels.
+# Effect: Higher values increase level-to-level cost growth.
+costFactor = 0.55
+# Maximum level a player can reach for this adaptation.
+# Effect: Higher values allow more levels; lower values cap progression sooner.
+maxLevel = 5
+# Knowledge cost required to purchase level 1.
+# Effect: Higher values make unlocking the first level more expensive.
+initialCost = 3
+# Base seconds placed coral survives out of water before it may fade.
+# Effect: Higher values keep coral alive longer at low levels.
+survivalSecondsBase = 60.0
+# Additional survival seconds gained across levels.
+# Effect: Higher values make higher levels protect coral for much longer.
+survivalSecondsFactor = 240.0
+# Base chance bonemeal grows a new coral block from live coral.
+# Effect: Higher values make bonemeal growth succeed more often at low levels.
+growthChanceBase = 0.35
+# Additional bonemeal growth chance gained across levels.
+# Effect: Higher values make higher levels grow coral far more reliably.
+growthChanceFactor = 0.5
+# Bonus XP granted when placing a reef block.
+# Effect: Higher values reward reef building with more skill XP.
+reefPlaceXp = 8.0
+# Bonus XP granted when bonemeal grows new coral.
+# Effect: Higher values reward coral gardening with more skill XP.
+growthXp = 14.0
+
