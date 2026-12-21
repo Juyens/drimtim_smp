@@ -1,0 +1,6 @@
+isEnabled: true
+# The textures belong to ExecutableItems and the casino. The path starts at plugins/.
+pluginName: ExecutableItems
+localPath: ../resourcepack-assets
+zips: false
+cluster: false

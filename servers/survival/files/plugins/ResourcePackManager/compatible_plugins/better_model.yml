@@ -1,0 +1,5 @@
+isEnabled: true
+pluginName: BetterModel
+localPath: BetterModel/build.zip
+zips: true
+cluster: false

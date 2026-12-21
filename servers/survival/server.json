@@ -251,6 +251,13 @@
       "path": "plugins/Vegas_3.1.0.jar",
       "version": "3.1.0",
       "sha256": "2a3ca4ae2a959cf2565f8bba5e0caea1b94b081ac5742ec31ec7173595e02715"
+    },
+    {
+      "name": "resourcepackmanager",
+      "path": "plugins/ResourcePackManager.jar",
+      "version": "2.4.18",
+      "sha256": "5f6ce0c287ddac1daf07341e8c79dea5c7c1fe3d1c46721674f51e7a602a8b0c",
+      "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/A5asIlmk/ResourcePackManager.jar"
     }
   ]
 }

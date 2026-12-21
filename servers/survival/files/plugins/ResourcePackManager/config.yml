@@ -1,0 +1,163 @@
+# Automatically host the resource pack on MagmaGuy's servers
+# These servers cost money to keep running. There is no guarantee this will be an option forever.
+autoHost: false
+# Skip ALL other delivery paths and force self-hosting.
+# Mainly for testing the self-host path. Bypasses both the reachability probe AND the remote upload.
+# When true, this overrides preferSelfHost and selfHostEnabled (self-hosting always happens).
+selfHostForce: true
+# Public hostname or IP that clients use to reach your self-host server.
+# Leave empty to auto-detect, in priority order:
+#   1. api.ipify.org / checkip.amazonaws.com (returns the public IPv4 of THIS host)
+#   2. Bukkit.getIp() (the server's bind address — usually 0.0.0.0 or a LAN IP)
+#   3. InetAddress.getLocalHost() (best-effort)
+#   4. localhost (last-resort fallback; clients outside the box won't reach this)
+# Unless selfHostForce=true, if auto-detection lands on a non-routable
+# address (10.*, 172.16-31.*, 192.168.*, 127.*) the reachability probe will fail
+# and the plugin will switch to remote hosting. Set this explicitly to your public
+# hostname (e.g. play.example.com) for the most reliable self-host setup.
+selfHostExternalHost: 127.0.0.1
+nightbreak:
+  # When true, this plugin automatically downloads available plugin updates
+  # and content update files shortly after startup and every 24 hours after
+  # that. Downloaded plugin and content updates are used after the server
+  # restarts.
+  # Automatic plugin downloads require a valid account token and an active subscription,
+  # on Nightbreak or on Patreon. Leave this false if you prefer to use the in-game update button.
+  autoDownloadPluginUpdates: false
+# Sets the list, from highest priority (top) to lowest priority (bottom), in which the resource packs will automatically resolve merge conflicts.
+# The defaults use plugin names. If you manually added your own resource pack in the mixer folder to be merged in, add its exact filename, including .zip in the name
+priorityOrder:
+- ResourcePackManager
+- EliteMobs
+- FreeMinecraftModels
+- ModelEngine
+- Nova
+- ItemsAdder
+- Oraxen
+- CraftEngine
+- BetterHUD
+- ValhallaMMO
+- MMOInventory
+- vane-core
+- RealisticSurvival
+# Sets whether the resource pack use will be forced to clients
+forceResourcePack: false
+# Sets the message shown to players when they are prompted to accept the resource pack
+resourcePackPrompt: Use recommended resource pack?
+# OPTIONAL: Copy the merged directory to a custom directory location. Useful for unusual setups, like people trying to host with a different plugin.
+# If you are hosting with a different plugin make sure to disable Auto-hosting here!
+# This will use the plugin directory as the base directory.
+# As an example, if you wanted to target ResourcePackManager's output folder, you'd do:
+# ResourcePackManage/output
+# If you don't know what any of what is written here means, just don't touch this setting!
+resourcePackRerouting: ''
+# Makes the Java and Bedrock resource packs smaller to download without changing how anything
+# looks or sounds. Textures are recompressed with every pixel kept and the zip carries less
+# bookkeeping per file. In the Bedrock pack, item models and animations that are the same are
+# stored once and the files carry no layout whitespace. FreeMinecraftModels model parts, which
+# only armor stands wear, share one plain inventory icon there instead of one picture each.
+# Changing this setting changes the packs once, so players download them one more time.
+optimizeResourcePack: true
+# Re-encodes long soundtracks in the Java resource pack at a lower quality, which makes the
+# download smaller. In a blind listening test the result could not be told from the original.
+# Only stereo tracks of ten seconds or longer are touched, and only when that saves a tenth or
+# more of the file. Sound effects and the Bedrock pack are left as they are.
+# Needs optimizeResourcePack. Changing this setting changes the pack once, so players download
+# it one more time.
+compressSounds: true
+# Enables automatic conversion of the merged Java resource pack to a Bedrock resource pack for GeyserMC.
+bedrockConversionEnabled: true
+# Automatically installs and updates the universal ResourcePackManager.jar as a Geyser extension for custom Bedrock entity models.
+# Set false to prevent future extension installation and update staging. Existing extension JARs must be removed while Geyser is stopped.
+geyserExtensionAutoInstall: true
+# Automatically deploy the converted Bedrock resource pack to the Geyser packs folder.
+bedrockAutoDeployToGeyser: true
+# Path to the Geyser packs folder. Leave empty to auto-detect.
+bedrockGeyserFolder: ''
+# Resource packs to leave out of the Bedrock conversion. Java players still get them.
+# Name them like in priorityOrder: a plugin name (for example ItemsAdder), or the filename of a
+# pack in the mixer folder, with or without .zip. Useful when another plugin already converts
+# a pack for Bedrock, or to keep the Bedrock pack smaller. Where a left-out pack replaced
+# another pack's model or texture, Bedrock shows the other pack's version.
+bedrockExcludedPacks: []
+# Adds the custom sounds of the merged Java pack (every sounds.json outside the minecraft
+# namespace, and the .ogg files it names) to the Bedrock pack, so Bedrock players hear custom
+# sounds and songs too. Off by default: Bedrock players download the whole Bedrock pack
+# before they join, so a large songs pack makes every one of them wait. Replacements of
+# vanilla sounds are not converted.
+bedrockConvertSounds: false
+# Resource packs whose sounds stay out of the Bedrock pack when bedrockConvertSounds is on.
+# Their items, models and textures still convert, and Java players still get everything.
+# Name them like in bedrockExcludedPacks: a plugin name, or the filename of a pack in the
+# mixer folder, with or without .zip. Use it to keep a large songs pack out of the download.
+bedrockSoundExcludedPacks: []
+# Enables verbose per-item / per-bone progress logging from the Bedrock conversion pipeline.
+# Default false — when Geyser is installed the converter walks every items definition in the
+# merged Java pack and previously emitted dozens to hundreds of progress and 'unsupported
+# Java condition X' lines per /reload, which looked alarming despite indicating normal
+# operation. Leave this off for clean console output; flip on if you are debugging a Bedrock
+# conversion issue and want to see every per-item / per-attachable / per-mapping step.
+bedrockConverterDebug: false
+# Prints every step of resource pack preparation: each pack staged, each cluster merged,
+# each stability check, the hosting handshake, and so on.
+# Default false. Normally the only thing worth reporting is whether the pack ended up
+# reaching players and, if it did not, why. Turn this on when a pack is not behaving and
+# you want to see exactly which step produced the result.
+verboseLogging: false
+# Lets this server serve the resource pack itself: on the Minecraft port (see samePortHosting)
+# or on `selfHostPort`. With preferSelfHost on this is tried first; otherwise it is the fallback
+# when uploading the pack to magmaguy.com fails (server down, file too large, etc.).
+# A self-hosted address is used only after this server downloaded the pack from itself and a
+# request sent from outside your network was seen arriving here. /rspm status shows each check.
+# If no address passes, RPM uses remote hosting.
+# Interaction with selfHostForce: forced=true always self-hosts regardless of this flag.
+selfHostEnabled: true
+# Port for the separate self-host HTTP server. Not needed when samePortHosting works:
+# the pack is then served on the Minecraft port and this port can stay closed.
+# -1 (default) = auto-derive: HTTP port = Minecraft server port + networkHttpOffset-v2.
+#   This makes single-host networks (multiple backends on localhost) auto-stagger:
+#   each backend already has a unique MC port, so each gets a unique HTTP port,
+#   with zero admin configuration.
+# Set to any positive value to force an explicit port (legacy behaviour, default was 25567).
+selfHostPort: -1
+# Fallback offset added to the Minecraft server port to derive the HTTP port when selfHostPort = -1.
+# Default 1 => MC 25565 -> HTTP 25566, MC 25584 -> HTTP 25585, etc.
+# Why 1: most shared / managed Minecraft hosting (Pterodactyl-based panels, etc.)
+#   allocates a narrow port range per container (often only 4–10 ports). Larger
+#   offsets land outside the range and the host firewall silently blocks the HTTP
+#   port. Offset 1 fits even tight allocations. Self-hosted admins with full port
+#   control can bump this to any value; proxies receive the exact bound HTTP port
+#   through RSPM's automatic backend endpoint announcement.
+# Note: if your host enables rcon by default on MC port + 1, choose 2 or 3 instead
+#   to avoid a collision. Check server.properties `rcon.port=`.
+networkHttpOffset-v2: 1
+# Optional complete URL players use to download the self-hosted Java resource pack.
+# Example: https://packs.example.com/rspm.zip (HTTPS defaults to external port 443).
+# Leave empty to keep the existing host detection and selfHostExternalHost/selfHostPort behavior.
+# When set, this exact URL is used for player delivery and the external reachability probe.
+# Include the public pack path; no /rspm.zip suffix is added automatically.
+# selfHostPort still controls the internal HTTP listener. Backend/proxy polling is unchanged.
+# Your reverse proxy must route this URL to the internal /rspm.zip endpoint and handle TLS.
+# Only HTTP/HTTPS URLs without embedded credentials or fragments are accepted.
+# An invalid value prevents self-hosting; normal remote-hosting fallback remains available.
+selfHostExternalUrl: ''
+# Default (true): try self-hosting first, then use magmaguy.com if no address passes.
+# Each self-hosted address (the Minecraft port, then selfHostPort or selfHostExternalUrl) is checked:
+#   1. This server downloads a sample of the pack from its own listener.
+#   2. magmaguy.com requests the address from outside, and this server must see that request
+#      arrive. That proves outside players can reach it and that it is this server answering.
+#   3. This server tries the public address itself. Many routers do not allow that; it is
+#      reported in /rspm status but does not rule the address out.
+# A player whose download still fails is moved to another working route automatically.
+# Set to false to try remote hosting first, with verified self-hosting as fallback.
+# selfHostForce=true bypasses verification. selfHostEnabled=false disables automatic self-hosting.
+preferSelfHost: true
+# Default (true): serve the resource pack on the Minecraft port itself, so no second port
+# has to be opened or allocated. Web requests for the pack are answered there; everything
+# else on the port is Minecraft as usual. Only the pack can be downloaded this way.
+# Used on standalone servers. Behind Velocity or BungeeCord the proxy does this instead
+# (java-pack-delivery in the proxy's ResourcePackManager config).
+# If something in front of the port only passes Minecraft traffic (some DDoS filters and
+# tunnels), the check fails and RPM uses selfHostPort or remote hosting.
+# Set to false to never answer web requests on the Minecraft port. Needs a restart.
+samePortHosting: true

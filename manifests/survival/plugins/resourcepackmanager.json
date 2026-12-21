@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/ResourcePackManager/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ResourcePackManager/compatible_plugins/better_model.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ResourcePackManager/compatible_plugins/executable_items.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/ResourcePackManager/**",
+      "to": "ignore",
+      "note": "Generated packs, caches and default integrations"
+    }
+  ]
+}

@@ -93,14 +93,6 @@
       "note": "downloaded by Paper"
     },
     {
-      "path": "ActualizarResourcePack.py",
-      "to": "git"
-    },
-    {
-      "path": "ActualizarResourcePack.cmd",
-      "to": "git"
-    },
-    {
       "path": "resourcepack-assets/**",
       "to": "bucket",
       "note": "Purchased and private resource pack assets"

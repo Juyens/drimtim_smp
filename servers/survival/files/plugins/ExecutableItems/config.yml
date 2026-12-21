@@ -27,7 +27,7 @@ disableBackup: false # <- Backup your items config at each start / reload of the
 deleteBackupsAfterDays: 7 # <- It will deletes backups older than this number of days
 enableGarbageCollectorAfterReload: false # <- It will enable the garbage collector after a reload of the server
 giveLimit: 100
-enableTexturesPack: true
+enableTexturesPack: false
 texturesPackUrl: '' # Only for 1.20.5+ servers
 selfHostPack: true
 texturesPackRequired: false
