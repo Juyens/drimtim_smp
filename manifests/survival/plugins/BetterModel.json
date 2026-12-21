@@ -7,6 +7,21 @@
       "to": "git"
     },
     {
+      "path": "plugins/BetterModel/models/**",
+      "to": "bucket",
+      "note": "Licensed assets, shared with mcnet upload and mcnet fetch"
+    },
+    {
+      "path": "plugins/BetterModel/players/**",
+      "to": "bucket",
+      "note": "Licensed assets, shared with mcnet upload and mcnet fetch"
+    },
+    {
+      "path": "plugins/BetterModel/armors/**",
+      "to": "bucket",
+      "note": "Licensed assets, shared with mcnet upload and mcnet fetch"
+    },
+    {
       "path": "plugins/BetterModel/**",
       "to": "ignore",
       "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."

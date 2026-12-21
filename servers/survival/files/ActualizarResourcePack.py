@@ -1,43 +1,20 @@
 from pathlib import Path
 import argparse
 import json
-import tempfile
+import shutil
 import zipfile
 
 SERVER = Path(__file__).resolve().parent
 SOURCE = SERVER / "resourcepack-assets"
-OUTPUT = SERVER / "Calaverita-ResourcePack-26.2.zip"
+TEXTURES = SERVER / "plugins" / "ExecutableItems" / "__textures__"
+OUTPUT = TEXTURES / "Calaverita-ResourcePack-26.2.zip"
 
 
-def publish_to_executableitems(pack: Path) -> None:
-    textures = SERVER / "plugins" / "ExecutableItems" / "__textures__"
-    textures.mkdir(parents=True, exist_ok=True)
-    destination = textures / "ExecutableItems_Pack"
-    if destination.resolve().parent != textures.resolve() or destination.is_symlink():
-        raise ValueError("Unexpected ExecutableItems pack directory")
-
-    with tempfile.TemporaryDirectory(prefix="calaverita-pack-", dir=textures) as work:
-        staging = Path(work) / "new"
-        staging.mkdir()
-        with zipfile.ZipFile(pack) as archive:
-            for entry in archive.infolist():
-                if not entry.is_dir():
-                    target = staging / entry.filename
-                    if not target.resolve().is_relative_to(staging.resolve()):
-                        raise ValueError(f"Unsafe ZIP entry: {entry.filename}")
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(archive.read(entry))
-        previous = Path(work) / "previous"
-        if destination.exists():
-            destination.rename(previous)
-        try:
-            staging.rename(destination)
-        except OSError:
-            if previous.exists():
-                previous.rename(destination)
-            raise
-
-    print("ExecutableItems self-host source updated.")
+def remove_unpacked() -> None:
+    """ExecutableItems prefers a folder to a ZIP, so an old one would win."""
+    folder = TEXTURES / "ExecutableItems_Pack"
+    if folder.is_dir() and not folder.is_symlink():
+        shutil.rmtree(folder)
 
 
 def merge(bettermodel: Path) -> None:
@@ -72,6 +49,7 @@ def merge(bettermodel: Path) -> None:
             except ValueError as error:
                 raise ValueError(f"Invalid JSON in {name}") from error
 
+    TEXTURES.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".zip.tmp")
     with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for name, data in sorted(assets.items()):
@@ -80,7 +58,7 @@ def merge(bettermodel: Path) -> None:
         if archive.testzip():
             raise ValueError("ZIP verification failed")
     temporary.replace(OUTPUT)
-    publish_to_executableitems(OUTPUT)
+    remove_unpacked()
     print(f"{OUTPUT.name}: {len(assets)} files, {OUTPUT.stat().st_size:,} bytes")
 
 

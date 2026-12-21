@@ -6,24 +6,24 @@ La rama `calaverita/integracion` combina los plugins de Drimtim y Calaverita sob
 
 `mcnet fetch --server survival` recupera los JAR registrados con URL publica. Las dependencias sin URL deben estar presentes localmente con su SHA-256 exacto o distribuirse mediante el bucket privado acordado por el equipo, con las licencias correspondientes. No se debe incluir los JAR ni las credenciales en Git.
 
-El bucket privado `drimtim-smp` ya fue comprobado y contiene todos los JAR registrados. `mcnet validate --bucket --server survival` paso correctamente. Los colaboradores deben configurar las variables `MCNET_BUCKET_*` en su `.env` privado y ejecutar `mcnet fetch --server survival`.
+El bucket privado `drimtim-smp` guarda solo los JAR sin URL publica (los premium), los modelos y las texturas. Los demas JAR se descargan de su URL. Los colaboradores deben configurar las variables `MCNET_BUCKET_*` en su `.env` privado y ejecutar `mcnet fetch --server survival`. Para subir JAR nuevos, usar `mcnet upload --private-only`.
 
 ## Mundos y recursos
 
 Los mundos y las regiones de dungeons se copian localmente. En la carpeta de origen existe el archivo `Calaverita-Mundos-Privado.zip` con el mundo de Calaverita y la plantilla de MythicDungeons `world2`, sin datos de jugadores. El mundo de Drimtim no se descarga mediante Git y actualmente usa TerraformGenerator; coordinar la importacion del lobby y sus NPC en un mundo independiente antes de modificar el mundo principal de produccion.
 
-Los modelos de BetterModel, las texturas y el resource pack unificado se distribuyen mediante un archivo privado en el mismo bucket. El manifiesto `manifests/survival/calaverita-assets.json` registra su clave y SHA-256.
+Los modelos de BetterModel y las texturas de `resourcepack-assets` se guardan en el mismo bucket mediante las reglas `bucket` de los manifiestos. Git solo contiene sus nombres y hashes, en `servers/survival/bucket.json`. Se necesita mcnet 0.3.0 o posterior.
 
-Con el servidor detenido, desde la raiz del repositorio y con el `.env` del bucket configurado:
+ExecutableItems envia un solo resource pack a los jugadores, asi que `ActualizarResourcePack.py` une el pack que genera BetterModel con las texturas de `resourcepack-assets`. Cada equipo arma el suyo, con el `.env` del bucket configurado:
 
-```powershell
-python -m pip install boto3
-python sync-calaverita-assets.py fetch
-```
+1. Con el servidor detenido, ejecuta `mcnet upgrade` y `mcnet fetch --server survival`.
+2. Inicia el servidor para que BetterModel genere `plugins/BetterModel/build.zip` con los modelos nuevos y luego detenlo.
+3. Ejecuta `python servers/survival/files/ActualizarResourcePack.py`. El pack queda en `plugins/ExecutableItems/__textures__/Calaverita-ResourcePack-26.2.zip`.
+4. Inicia el servidor.
 
-El comando comprueba el hash, instala los modelos y las texturas, y publica el pack en la carpeta self-host de ExecutableItems. Ejecuta `mcnet fetch --server survival` si faltan los JAR y luego inicia el servidor.
+Repite estos pasos cuando `mcnet fetch` traiga modelos o texturas nuevos.
 
-Cuando actualices modelos, regenera el build de BetterModel, detén el servidor y ejecuta `python servers/survival/files/ActualizarResourcePack.py` y `python sync-calaverita-assets.py publish`. Versiona el manifiesto actualizado para que todos los colaboradores descarguen exactamente la misma version.
+Cuando cambies un modelo o una textura, ejecuta `mcnet upload --private-only` y versiona `servers/survival/bucket.json`.
 
 ## Validacion
 

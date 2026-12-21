@@ -102,13 +102,8 @@
     },
     {
       "path": "resourcepack-assets/**",
-      "to": "ignore",
+      "to": "bucket",
       "note": "Purchased and private resource pack assets"
-    },
-    {
-      "path": "Calaverita-ResourcePack-26.2.zip",
-      "to": "ignore",
-      "note": "Generated private resource pack"
     }
   ],
   "secrets": [

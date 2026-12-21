@@ -51,6 +51,9 @@
 /plugins/Citizens/**
 !/plugins/Citizens/config.yml
 /plugins/BetterModel/**
+/plugins/BetterModel/armors/**
+/plugins/BetterModel/players/**
+/plugins/BetterModel/models/**
 !/plugins/BetterModel/config.yml
 /plugins/AdvancedPets/**
 !/plugins/AdvancedPets/config.yml
@@ -111,7 +114,6 @@
 !/plugins/AdvancedServerList/favicons/**
 !/plugins/AdvancedServerList/profiles/**
 !/plugins/AdvancedServerList/config.yml
-/Calaverita-ResourcePack-26.2.zip
 /resourcepack-assets/**
 !/ActualizarResourcePack.cmd
 !/ActualizarResourcePack.py
@@ -140,3 +142,4 @@
 *.[jJ][aA][rR]
 .env
 .mcnet-tmp-*
+.mcnet-synced.json
