@@ -1,0 +1,12 @@
+# Messages for players without the resource pack. They use MiniMessage:
+# https://docs.papermc.io/adventure/minimessage/format
+# Each one is sent once per session. Leave a list empty to send nothing.
+messages:
+  # The player said no. The game remembers it and never asks again for this server,
+  # so the only way back is the player's own server list.
+  declined:
+    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>Estás jugando sin el pack de texturas del server.</gray>"
+    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>Para activarlo: sal a <light_purple>Multijugador</light_purple>, elige el server, <light_purple>Editar</light_purple>, y cambia <light_purple>Paquetes de recursos del servidor</light_purple> a <light_purple>Activado</light_purple>.</gray>"
+  # The player said yes but the download or the reload failed.
+  failed:
+    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>No se pudo cargar el pack de texturas. Vuelve a entrar para intentarlo otra vez.</gray>"
