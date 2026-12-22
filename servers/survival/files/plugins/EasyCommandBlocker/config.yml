@@ -1,0 +1,87 @@
+# Here you can create different groups to show only certain commands
+# in tab completion. You must give the easycommandblocker.tab.<group>
+# permission to players for using this option.
+# The default group will apply to ALL users that don't have a group permission set.
+# Don't remove the default group.
+tab:
+  # Name of the group.
+  default:
+    # The priority works to define which group a player must use first if they
+    # have more than one group permission. A higher priority means the
+    # group will be selected first.
+    priority: 0
+
+    # A list of commands to show on tab completion. The command must
+    # include the "/".
+    commands:
+      - "/login"
+      - "/register"
+      - "/changepassword"
+      - "/help"
+      - "/spawn"
+      - "/warp"
+      - "/warps"
+      - "/home"
+      - "/homes"
+      - "/sethome"
+      - "/delhome"
+      - "/tpa"
+      - "/tpahere"
+      - "/tpyes"
+      - "/tpno"
+      - "/back"
+      - "/deathback"
+      - "/msg"
+      - "/team"
+      - "/party"
+      - "/skin"
+      - "/vegas"
+      - "/pets"
+
+# Actions to be executed when a user tries to use a blocked command.
+blocked_command_default_actions:
+  - "message: &8[&d✧&8] &cNo tienes permiso para usar ese comando."
+
+# Whether the plugin should send notifications on join to OP
+# players if an update is found
+update_notify: true
+
+# Option only in backend server.
+# Set it to true if you are using ECB in both the proxy and the backend.
+is_network: false
+
+# Option only in backend server.
+# Set it to true if you are using a 1.12- server or want to add compatibility
+# with 1.12- versions.
+# Requires ProtocolLib.
+# For this option to apply you must restart your server.
+legacy_support: false
+
+# If you set this option to true, the list below will serve as a whitelist instead,
+# meaning the listed commands will be allowed and all others will be blocked.
+use_commands_as_whitelist: false
+
+# List of commands to block.
+commands:
+  - "/?"
+  - "/bukkit:?"
+  - "/bukkit:ver"
+  - "/bukkit:version"
+  - "/bukkit:pl"
+  - "/bukkit:plugins"
+  - "/bukkit:help"
+  - "/bukkit:about"
+  - "/ver"
+  - "/version"
+  - "/plugins"
+  - "/pl"
+  - "/minecraft:me"
+  - "/about"
+  - "/icanhasbukkit"
+
+# Block all commands that contain ":".
+block_colon_commands: true
+
+# Custom actions per command. Keep this key even if empty: without it the
+# plugin adds back an example that kicks players who use /version.
+custom_commands_actions: {}

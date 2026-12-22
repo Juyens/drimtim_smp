@@ -5,13 +5,19 @@ heightmap:
   river-frequency: 0.005
   # Set to false to disable rivers entirely.
   rivers-enabled: true
+  # Multiplies all land above sea level by this number.
   land-height-amplifier: 1.0
+  # Controls which Y the sea level is at
   sea-level: 62
+  # The maximum height random bedrock can reach from minimum Y
   bedrock-height: 5
+  # The density of random bedrock above the minimum Y. 100 means zero air gaps, 0 means no bedrock above the base layer.
   bedrock-density: 70
+  # Forces a certain radius from 0,0 to have zero rivers and be generally flatter than usual.
   spawn-flat-radius: 120
 climate:
   humid-vegetation:
+    # For controlling climate, see https://github.com/Hex27/TerraformGenerator/wiki/Biome-Distribution
     minimum-temperature: -0.35
     maximum-temperature: 4.0
     minimum-moisture: 0.0
@@ -41,24 +47,41 @@ biome:
     # Forces the blocks around 0,0 to be this biome. ROUNDS UP to the nearest biome section size. Does not disable rivers or beaches. Set to 0 to disable this.
     radius: 0
     force-type: PLAINS
+  # High numbers make temperature vary more erratically (i.e. smaller & closer cold/hot biomes)
   temperature-frequency: 0.03
+  # High numbers make moisture vary more erratically (i.e. smaller & closer dry/vegetation biomes)
   moisture-frequency: 0.03
+  # Decrease to make mountain ranges wider
   mountainous-threshold: 10.5
-  mountainous-normal-peak-max: 1.6
-  mountainous-normal-peak-min: 1.4
-  mountainous-mount-peak-max: 2.7
-  mountainous-mount-peak-min: 2.0
-  mountainous-beside-ocean-connector-mult: 1.25
-  mountainous-mount-connector-mult: 1.7
+  # Threshold for mountain cores. Decrease this number if you want more mountains to count as cores. May make very sharp changes in land.
   highmountains-threshold: 20.5
+  # Increase this number if you want more mountains, but narrower clusters. In general, if you want to change the width/height of mountain ranges, you should tune both mountainous thresholds and this frequency.
   mountainous-frequency: 0.1
+  # Maximum multiplier for the sides of each mountain which tend to connect to flat land. Higher number makes a taller core.
+  mountainous-normal-peak-max: 1.6
+  # Minimum multiplier for the sides of each mountain.
+  mountainous-normal-peak-min: 1.4
+  # Maximum multiplier for the core of each mountain. Higher numbers make the apex of each mountain possibly taller.
+  mountainous-mount-peak-max: 2.7
+  # Minimum multiplier for the core of each mountain.
+  mountainous-mount-peak-min: 2.0
+  # Special multiplier for controlling how mountains connect to oceans. Make this higher if you want mountains to cut off more sharply into oceans.
+  mountainous-beside-ocean-connector-mult: 1.25
+  # Special multiplier for how mountains connect to each other. Make this larger if you want mountains to be taller between each other.
+  mountainous-mount-connector-mult: 1.7
+  # Increase this number if you want smaller oceans that are more closely packed together.
   oceanic-frequency: 0.11
+  # Decrease this number if you want wider oceans.
   oceanic-threshold: 22.0
   cave:
     crystalline-cluster:
+      # Average distance between each cluster
       separation: 86
+      # Maximum variance of separation. Increase this number if you want the distribution to be more random
       separation-maxpertub: 0.3700000047683716
+      # Minimum radius of the cluster
       minsize: 7
+      # Maximum radius of the cluster
       maxsize: 11
     fluid-cluster:
       minsize: 7
@@ -80,19 +103,24 @@ biome:
       frequency: 0.0015
       # Chance for a sulfur spring to spawn for each block. Bounded between 0 and 1
       spring-chance: 0.0020000000949949026
+  # Decrease this if you want fewer shallow oceans.
   deep-oceanic-threshold: 27.0
+  # Controls the random blocks between each biome which smooth transitions.
   dithering: 0.04
   # Controls the size of each biome. Changing this also changes the distance between each structure. The default 7 means that each biome is 2^7=128 blocks wide.
   biomesection-bitshifts: 8
+  # Controls the size of clay deposits inside river beds.
   clay-deposit-radius: 3.0
   clay-deposit-chance-out-of-thousand: 3
   single:
+    # Makes all land biomes this biome if it is not disabled. You can find the code name of each biome here: https://github.com/Hex27/TerraformGenerator/blob/master/common/src/main/java/org/terraform/biome/BiomeBank.java
     land: disabled
     ocean: disabled
     deepocean: disabled
     mountain: disabled
     highmountain: disabled
   defaults:
+    # It can be possible to disable a biome that may be needed in a climate (i.e. if you disable both badlands and desert). These options control the default biome that spawns instead. Find a list of all biomes here: https://github.com/Hex27/TerraformGenerator/blob/master/common/src/main/java/org/terraform/biome/BiomeBank.java
     flat: PLAINS
     oceanic: OCEAN
     deepoceanic: DEEP_OCEAN
@@ -101,6 +129,7 @@ biome:
     river: RIVER
     beach: SANDY_BEACH
   rockymountains:
+    # Each biome climate can spawn a specific pool of biomes. The weight of a biome solely controls its frequency relative to other biomes inside its own climate. For example, if Desert has a weight of 3, and Badlands a weight of 1, every 3 in 4 hot dry biomes will be deserts. Setting a biome's weight to 0 is the same as disabling it. If you want to disable all the biomes in a climate, it may be better to configure climate instead.
     weight: 1
   forestedmountains:
     weight: 1
@@ -115,7 +144,9 @@ biome:
   shatteredsavanna:
     weight: 4
   desertmountains:
+    # This was disabled because it was deemed too goofy. You can turn it back on if you so desire.
     weight: 0
+    # The disabled desert mountains biome spawned yellow concrete and yellow concrete powder. You can disable it here if you turned the biome on.
     place-yellow-concrete: true
     place-yellow-concrete-powder: true
   jaggedpeaks:
@@ -156,6 +187,7 @@ biome:
     weight: 1
   plains:
     weight: 7
+    # Average distance between each tree in a plains biome
     tree_interval: 16
   meadow:
     weight: 3
@@ -171,6 +203,7 @@ biome:
     weight: 6
   savanna:
     weight: 6
+    # The probability of spawning tall grass per block in a savanna. By default, this is 50% (5000/10000)
     tallgrass-chance-of-10000: 5000
   muddybog:
     weight: 2
@@ -194,6 +227,7 @@ biome:
       sand-radius: 7
       threshold: 0.23
       frequency: 0.01
+      # I forgot what this does. It may be related to how tall shorter badlands plateaus are.
       commonness: 0.18
   taiga:
     weight: 6
@@ -215,16 +249,20 @@ biome:
     creaking_tree_prob: 0.085
   darkforest:
     weight: 5
+    # Darkforests may spawn steve heads in them. You can turn it off here.
     spawn-heads: true
   swamp:
     weight: 5
   mangrove:
     weight: 5
   oasis:
+    # Increase this if you want wider oasis in deserts.
     commonness: 1.0
+    # Increase this if you want smaller, but less spaced out oasis in deserts.
     frequency: 0.012
 trees:
   big-jungle-trees:
+    # These tree options control whether the plugin spawns its large trees.
     enabled: true
   big-taiga-trees:
     enabled: true
@@ -246,6 +284,7 @@ trees:
     enabled: true
 misc:
   custom-small-trees-from-saplings:
+    # These options control which trees players can grow from saplings. By default, all vanilla trees are replaced with TerraformGenerator trees
     enabled: false
     big-jungle-tree: true
     big-spruce-tree: true
@@ -254,25 +293,36 @@ misc:
     only-use-logs-no-wood: true
     # The gradient refers to the steepness of the ground before tree generation is stopped. Higher gradient allows trees to generate in steeper slopes.
     ground-gradient-limit: 1.3
+  # An option used by Eroded Plains and Gorge to add slabs along their ridges.
   use-slabs-to-smooth-terrain: true
 dev-stuff:
+  # TerraformGenerator artificially ticks the watchdog thread when performing world generation because it may lag the server while doing so. This removes unhelpful watchdog console spam warning of lag, because the lag source is obvious. If this behaviour is undesirable, you can shut it off here.
   suppress-watchdog: true
+  # Generally no reason to tune this. Please refer to usage in code if you want to change it.
   chunk-cache-size: 6000
+  # Generally no reason to tune this. Please refer to usage in code if you want to change it.
   biomecache-size: 3000
+  # Enables debug console logging.
   debug-mode: false
+  # Replaces custom large mushrooms with vanilla large mushrooms.
   force-only-vanilla-mushrooms: false
+  # TerraformGenerator needs to 'go back' and correct a few blocks now and then. This may result in a noticeable lag spike every now and then while generating. This option increases the duration between each lag spike, but may make each spike worse.
   patcher-cache-max-size: 100
+  # Enables developer commands, including commands which spawn structures. NOT INTENDED FOR END USER USE. Many of the commands are not intuitive. Do not run them on a live server with no backup.
   extended-commands: false
+  # TerraformGenerator normally logs to its log file in its plugin directory. Set this to false to make it log straight to the console instead.
   suppress-terraform-console-logs: true
+  # Legacy option which controls a hacky fix.
   attempt-fixing-premature-generations: true
+  # Controls how long it takes before TerraformGenerator gives up locating a structure, in milliseconds. This is relevant for lag spikes that may happen if you open a chest with a map in it, especially if TerraformGenerator fails to find specific structures.
   vanilla-structure-locate-timeoutmillis: 5000
+  # Completely disables vanilla locating, so cartographers and treasure chests stop giving maps. This may be desirable if the lag from this feature is too heavy. It can especially happen under certain custom configurations.
   vanilla-disable-locate: false
   # DOES NOT CHANGE WORLD HEIGHT. This is a dev option for overriding height limits to work with height-changing datapacks.
   override-min-height: -64
   # DOES NOT CHANGE WORLD HEIGHT. This is a dev option for overriding height limits to work with height-changing datapacks.
   override-max-height: 320
 caves:
-  allow-flooded-caves: false
   # Bounded from 0.0 to 1.0. At 1.0, caves are completely blocked at a 200 block radius around each structure. Otherwise, caves gradually shrink towards large structures (even if they're on land). Does not apply to Strongholds.
   structure-suppression-threshold: 0.5
   noisecabves:
@@ -285,18 +335,24 @@ structures:
     megachunk:
       # This controls the distance between each large structure. By default, each biome section is 128 blocks wide
       numbiomesections: 2
-      max-structures-per-megachunk: 3
   mansion:
     enabled: true
+    # Controls how large a woodland mansion is.
     size: 80
+    # In vanilla, woodland mansions must spawn a certain distance away from spawn. This config option controls that behaviour.
     min-distance-blocks: 2500
+    # The number of times to try spawning additional vindicators. Raise this number if you want more vindicators.
     pillager-spawn-aggression: 1
     spawnratio: 0.3
+    # Refers to the area around a mansion which cannot spawn big objects like trees.
     chunk-exclusion-zone: 4
   stronghold:
     enabled: true
+    # If a stronghold was above ground, force it to this Y instead.
     failsafe-y: -16
+    # Smallest Y a stronghold may spawn at.
     min-y: 0
+    # Largest Y a stronghold may spawn at.
     max-y: 25
   monument:
     enabled: true
@@ -304,9 +360,12 @@ structures:
   pyramid:
     enabled: true
     spawn-ratio: 0.3
+    # TerraformGenerator pyramids spawn an elder guardian to prevent block breaking. You can disable that here if it is too strange.
     spawn-elder-guardian: true
+    # Controls the number of suspicious sand to spawn in each treasure room in the pyramid.
     suspicious-sand-per-antechamber: 4
   villagehouse:
+    # This spawnratio controls all village houses (mountain, farmhouse, animal farm).
     spawnratio: 0.8
   mountainhouse:
     enabled: true
@@ -325,25 +384,30 @@ structures:
     enabled: true
   village:
     spawnratio: 1.0
+    # Refers to the area around a plains village which cannot spawn big objects like trees.
     chunk-exclusion-zone: 4
   plainsvillage:
     enabled: true
+    # Controls Bearding plains village structures. Bearding refers to forcefully flattening ground beneath objects.
     height-tolerance: 10
   swamphut:
     enabled: true
     spawnratio: 0.4
+    # Small structures may spawn multiple times per megachunk unlike larger ones.
     count-per-megachunk: 1
   desertwell:
     enabled: true
     spawnratio: 0.3
     count-per-megachunk: 2
   small-dungeon:
+    # This controls the number of underground and drowned dungeons.
     spawnratio: 0.4
     count-per-megachunk: 3
   underground-dungeon:
     enabled: true
   drowned-dungeon:
     enabled: true
+    # Drowned dungeons at the bottom of oceans want a minimum depth. This setting controls that behaviour.
     min-chunk-y: 52
     chance-out-of-1000: 200
   shipwreck:
@@ -369,12 +433,16 @@ structures:
   mineshaft:
     enabled: true
     spawnratio: 0.8
+    # Minimum Y at which a mineshaft may spawn.
     min-y: -10
+    # Maximum Y at which a mineshaft may spawn.
     max-y: 30
   catacombs:
     enabled: true
     spawnratio: 0.6
+    # Catacombs can keep extending downwards while there's space. Each level will roll this chance to see if it can keep expanding down.
     sizerollchance: 0.4
+    # Maximum number of levels a catacomb may have.
     max-levels: 5
     min-y: 0
     max-y: 30
@@ -388,17 +456,19 @@ structures:
     spawnratio: 0.8
   badlands-mine:
     enabled: true
-    distance-between-mines: 8
+    # Badlands mineshafts have openings that lead to a shaft. This option controls how deep that shaft is.
     depth: 25
   outpost:
     enabled: true
     spawnratio: 0.8
 animals:
   bee:
+    # Controls how common beehives are. Increase for more beehives.
     hive-frequency: 0.02
   pig:
     min-herd-size: 3
     max-herd-size: 4
+    # Setting chance to 0 is equivalent to disabling TerraformGenerator's handling of this animal.
     chance: 2
   cow:
     min-herd-size: 4
@@ -503,11 +573,17 @@ ore:
     min-depth: 70
     min-depth-below-surface: 15
   coal:
+    # Chance for each potential vein from max-vein-count to generate.
     chance-per-chunk: 50
+    # Maximum size of each vein.
     max-vein-size: 25
+    # Number of times to try to spawn veins in a chunk.
     max-vein-count: 115
+    # Intensify spawning probabilities at this Y.
     common-spawn-height: 96
+    # No veins above this height.
     max-spawn-height: 256
+    # No veins below this height.
     min-spawn-height: 5
   iron:
     chance-per-chunk: 50

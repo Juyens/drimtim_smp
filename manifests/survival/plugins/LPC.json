@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/LPC/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/LPC/**",
+      "to": "ignore",
+      "note": "Runtime data"
+    }
+  ]
+}

@@ -8,5 +8,6 @@ groups:
     - world
     - world_nether
     - world_the_end
+    - limbo
     shares:
     - all

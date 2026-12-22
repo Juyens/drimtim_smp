@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/SunLight/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/modules.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/commands/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/modules/*/settings.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/modules/*/menu/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/**",
+      "to": "ignore",
+      "note": "Player data, warps of this world, database settings and generated languages"
+    }
+  ]
+}
