@@ -301,6 +301,12 @@
       "version": "2.4.4",
       "sha256": "d11d8aee0521d1cdf2a9d364aa4cee2bf9de8b1d054bb72165b8c54176fbc168",
       "url": "https://cdn.modrinth.com/data/Pw3KRjwE/versions/uVfDtViu/Spawn-2.4.4.jar"
+    },
+    {
+      "name": "SMPPack",
+      "path": "plugins/SMPPack-1.0.0.jar",
+      "version": "1.0.0",
+      "sha256": "8a87b48580dc90d581247b30ff1ffa03eee60208a67eac2df698ef780c6eaa1e"
     }
   ]
 }

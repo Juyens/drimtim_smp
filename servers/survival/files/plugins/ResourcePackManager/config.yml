@@ -27,6 +27,7 @@ nightbreak:
 # Sets the list, from highest priority (top) to lowest priority (bottom), in which the resource packs will automatically resolve merge conflicts.
 # The defaults use plugin names. If you manually added your own resource pack in the mixer folder to be merged in, add its exact filename, including .zip in the name
 priorityOrder:
+- ExecutableItems
 - ResourcePackManager
 - EliteMobs
 - FreeMinecraftModels

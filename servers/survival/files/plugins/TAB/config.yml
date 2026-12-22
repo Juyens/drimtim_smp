@@ -1,6 +1,19 @@
 header-footer:
   enabled: true
   designs:
+    # Players with the resource pack loaded. SMPPack provides the placeholder.
+    pack:
+      display-condition: '%smppack_loaded%=yes'
+      header:
+      - ''
+      - '  <white><font:drimtim:logo>%animation:logo%</font></white>  '
+      - ''
+      - ''
+      - ''
+      footer:
+      - ''
+      - <gray>Online:</gray> <yellow>%online%</yellow>
+      - ''
     default:
       header:
       - ''
@@ -8,10 +21,10 @@ header-footer:
       - ''
       footer:
       - ''
-      - <gray>ᴏɴʟɪɴᴇ:</gray> <yellow>%online%</yellow>
+      - <gray>Online:</gray> <yellow>%online%</yellow>
       - ''
 tablist-name-formatting:
-  enabled: false
+  enabled: true
   disable-condition: ''
 scoreboard-teams:
   enabled: true
@@ -22,35 +35,15 @@ scoreboard-teams:
   - PLACEHOLDER_A_TO_Z:%player%
   case-sensitive-sorting: true
   can-see-friendly-invisibles: false
-  disable-condition: '%world%=disabledworld'
-playerlist-objective:
-  enabled: false
-  value: '%ping%'
-  fancy-value: '&7Ping: %ping%'
-  title: TAB
-  render-type: INTEGER
-  disable-condition: '%world%=disabledworld'
+  disable-condition: ''
 belowname-objective:
-  enabled: false
-  value: '%health%'
-  fancy-value: '&c%health%'
+  enabled: true
+  value: '0'
+  fancy-value: '&c❤ &f%health%'
   fancy-value-default: NPC
-  title: '&cHealth'
-  disable-condition: '%world%=disabledworld'
+  title: ''
+  disable-condition: ''
   view-distance: 10
-prevent-spectator-effect:
-  enabled: false
-bossbar:
-  enabled: false
-  toggle-command: /bossbar
-  remember-toggle-choice: false
-  hidden-by-default: false
-  bars:
-    ServerInfo:
-      style: PROGRESS
-      color: '%animation:barcolors%'
-      progress: '100'
-      text: '&fWebsite: &bwww.domain.com'
 scoreboard:
   enabled: true
   toggle-command: /sb
@@ -58,81 +51,35 @@ scoreboard:
   hidden-by-default: false
   delay-on-join-milliseconds: 0
   scoreboards:
-    scoreboard-1.20.3+:
-      title: <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21>
-      display-condition: '%player-version-id%>=765;%bedrock%=false'
+    # Players with the resource pack loaded. The first line draws the three panels, which fit
+    # exactly these lines. See branding/scoreboard-panels/make.py.
+    pack:
+      title: <white><font:drimtim:title>%animation:title%</font></white>
+      display-condition: '%smppack_loaded%=yes'
       lines:
-      - ''
-    scoreboard:
-      title: <#E0B11E>MyServer</#FF0000>
-      lines:
-      - '&7%date%'
-      - '%animation:MyAnimation1%'
-      - '&6Online:'
-      - '* &eOnline&7: &f%online%'
-      - '* &eCurrent World&7: &f%worldonline%'
-      - '* &eStaff&7: &f%staffonline%'
-      - ''
-      - '&6Personal Info:'
-      - '* &bRank&7: &f%group%'
-      - '* &bPing&7: &f%ping%&8ms'
-      - '* &bWorld&7: &f%world%'
-      - '%animation:MyAnimation1%'
-layout:
-  enabled: false
-  direction: COLUMNS
-  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
-  enable-remaining-players-text: true
-  remaining-players-text: '... and %s more'
-  empty-slot-ping-value: 1000
-  layouts:
+      - "<white><font:drimtim:board>\uE001\uE000\uE002</font></white>"
+      - "<white><font:drimtim:board>\uE011\uE020\uE011</font></white><shadow:#000000:0.6><gray>Rank</gray> %group%"
+      - "<white><font:drimtim:board>\uE011\uE021\uE011</font></white><shadow:#000000:0.6><gray>Kills</gray> <white>%statistic_player_kills%"
+      - "<white><font:drimtim:board>\uE011\uE022\uE011</font></white><shadow:#000000:0.6><gray>Deaths</gray> <white>%deaths%"
+      - "<white><font:drimtim:board>\uE011\uE023\uE011</font></white><shadow:#000000:0.6><gray>Money</gray> <#FFD75E>%condition:money%"
+      - ""
+      - "<white><font:drimtim:board>\uE011\uE024\uE011</font></white><shadow:#000000:0.6><gray>Online</gray> <white>%online%"
+      - "<white><font:drimtim:board>\uE011\uE025\uE011</font></white><shadow:#000000:0.6><gray>Ping</gray> <white>%ping%"
+      - ""
+      - "<white><font:drimtim:board>\uE013\uE012\uE011\uE010</font></white><shadow:#000000:0.6><gradient:#FF6A5E:#B3121F>ꜱᴍᴘ.ᴅʀɪᴍᴛɪᴍ.ʟᴏʟ</gradient>"
     default:
-      slot-count: 80
-      fixed-slots:
-      - '1|&3Website&f:'
-      - 2|&bmyserver.net
-      - '3|&8&m                       '
-      - '4|&3Name&f:'
-      - 5|&b%player%
-      - '7|&3Rank&f:'
-      - '8|Rank: %group%'
-      - '10|&3World&f:'
-      - 11|&b%world%
-      - '13|&3Time&f:'
-      - 14|&b%time%
-      - '21|&3Teamspeak&f:'
-      - 22|&bts.myserver.net
-      - '23|&8&m                       '
-      - '41|&3Store&f:'
-      - 42|&bshop.myserver.net
-      - '43|&8&m                       '
-      groups:
-        staff:
-          display-condition: permission:tab.staff
-          slots:
-          - 24-40
-        players:
-          slots:
-          - 44-80
-ping-spoof:
-  enabled: false
-  value: 0
-global-playerlist:
-  enabled: false
-  display-others-as-spectators: false
-  display-vanished-players-as-spectators: true
-  isolate-unlisted-servers: false
-  update-latency: false
-  spy-servers:
-  - spyserver1
-  - spyserver2
-  server-groups:
-    lobbies:
-    - lobby1
-    - lobby2
-    group2:
-    - server1
-    - server2
+      title: <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21>
+      lines:
+      - ""
+      - "<gray>Rank</gray> %group%"
+      - "<gray>Kills</gray> <white>%statistic_player_kills%"
+      - "<gray>Deaths</gray> <white>%deaths%"
+      - "<gray>Money</gray> <#FFD75E>%condition:money%"
+      - ""
+      - "<gray>Online</gray> <white>%online%"
+      - "<gray>Ping</gray> <white>%ping%"
+      - ""
+      - "<gradient:#FF6A5E:#B3121F>ꜱᴍᴘ.ᴅʀɪᴍᴛɪᴍ.ʟᴏʟ</gradient>"
 placeholders:
   date-format: dd.MM.yyyy
   time-format: '[HH:mm:ss / h:mm a]'
@@ -140,44 +87,112 @@ placeholders:
   register-tab-expansion: false
   locale: en-US
 placeholder-output-replacements:
-  '%essentials_vanished%':
-    'yes': '&7| Vanished'
-    'no': ''
+  # Rank names in the scoreboard, with the colors of groups.yml.
+  '%group%':
+    admin: '&cAdmin'
+    mod: '&9Mod'
+    builder: '&6Builder'
+    default: '&fPlayer'
+  # Health points to hearts: 20 points are 10 hearts.
+  '%health%':
+    '1': '0.5'
+    '2': '1'
+    '3': '1.5'
+    '4': '2'
+    '5': '2.5'
+    '6': '3'
+    '7': '3.5'
+    '8': '4'
+    '9': '4.5'
+    '10': '5'
+    '11': '5.5'
+    '12': '6'
+    '13': '6.5'
+    '14': '7'
+    '15': '7.5'
+    '16': '8'
+    '17': '8.5'
+    '18': '9'
+    '19': '9.5'
+    '20': '10'
+    '21': '10.5'
+    '22': '11'
+    '23': '11.5'
+    '24': '12'
+    '25': '12.5'
+    '26': '13'
+    '27': '13.5'
+    '28': '14'
+    '29': '14.5'
+    '30': '15'
+    '31': '15.5'
+    '32': '16'
+    '33': '16.5'
+    '34': '17'
+    '35': '17.5'
+    '36': '18'
+    '37': '18.5'
+    '38': '19'
+    '39': '19.5'
+    '40': '20'
 conditions:
-  nick:
+  # From one million on, the amount is shortened so it fits in the scoreboard panel.
+  money:
+    type: AND
     conditions:
-    - '%player%=%essentials_nickname%'
-    true: '%player%'
-    false: ~%essentials_nickname%
+    - '%excellenteconomy_balance_short_money%!<-m'
+    - '%excellenteconomy_balance_short_money%!<-b'
+    - '%excellenteconomy_balance_short_money%!<-t'
+    - '%excellenteconomy_balance_short_money%!<-q'
+    true: '%excellenteconomy_balance_money%'
+    false: '%excellenteconomy_balance_short_money%'
+  # Ping number for viewers with the resource pack, which hides the connection bars. The
+  # drimtim:space character pulls the row end back over the space of those bars.
+  pack-ping:
+    conditions:
+    - '%viewer:smppack_loaded%=yes'
+    true: " &e%ping%<font:drimtim:space>\uE000</font>"
+    false: ''
 placeholder-refresh-intervals:
   default-refresh-interval: 500
-  '%server_uptime%': 1000
-  '%server_tps_1_colored%': 1000
-  '%server_unique_joins%': 5000
-  '%player_health%': 200
-  '%player_ping%': 1000
-  '%vault_prefix%': 1000
-  '%rel_factionsuuid_relation_color%': 1000
 assign-groups-by-permissions: false
-primary-group-finding-list:
-- Owner
-- Admin
-- Mod
-- Helper
-- default
 permission-refresh-interval: 1000
 debug: false
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+config-version: 8
+compensate-for-packetevents-bug: false
+use-bukkit-permissions-manager: false
+use-online-uuid-in-tablist: true
+# Not used. TAB adds these sections back when they are missing, and turns some of them on.
+playerlist-objective:
+  enabled: false
+  title: TAB
+  value: ''
+  render-type: INTEGER
+prevent-spectator-effect:
+  enabled: false
+bossbar:
+  enabled: false
+layout:
+  enabled: false
+ping-spoof:
+  enabled: false
+global-playerlist:
+  enabled: false
+  update-latency: false
+per-world-playerlist:
+  enabled: false
 mysql:
   enabled: false
-  host: 127.0.0.1
-  port: 3306
-  database: tab
-  username: user
-  password: password
-  useSSL: true
+primary-group-finding-list:
+- admin
+- mod
+- builder
+- default
 proxy-support:
-  enabled: true
-  channel-name-suffix: custom
+  enabled: false
   type: PLUGIN
   plugin:
     name: RedisBungee
@@ -186,21 +201,3 @@ proxy-support:
   rabbitmq:
     exchange: plugin
     url: amqp://guest:guest@localhost:5672/%2F
-components:
-  minimessage-support: true
-  disable-shadow-for-heads: true
-config-version: 8
-per-world-playerlist:
-  enabled: false
-  allow-bypass-permission: false
-  shared-playerlist-world-groups:
-    lobby:
-    - lobby1
-    - lobby2
-    minigames:
-    - paintball
-    - bedwars
-  disable-condition: '%world%=ignoredworld|%world%=build'
-compensate-for-packetevents-bug: false
-use-bukkit-permissions-manager: false
-use-online-uuid-in-tablist: true
