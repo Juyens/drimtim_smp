@@ -14,10 +14,10 @@
   "plugins": [
     {
       "name": "AdvancedServerList",
-      "path": "plugins/AdvancedServerList-Paper-6.0.0-b3.jar",
-      "version": "6.0.0-b3",
-      "sha256": "785d8c42c2166175374b32cab5a93d1ed32b9d75d8e0b7a2b5ea21e142a8f679",
-      "url": "https://cdn.modrinth.com/data/xss83sOY/versions/JDQSvuCd/AdvancedServerList-Paper-6.0.0-b3.jar"
+      "path": "plugins/AdvancedServerList-Paper-6.0.0-b4.jar",
+      "version": "6.0.0-b4",
+      "sha256": "46aeb4daabb9e402a4a812e140b3ab0c212e6f4886804cdca646ed758e7f4850",
+      "url": "https://cdn.modrinth.com/data/xss83sOY/versions/V5nwDcJ4/AdvancedServerList-Paper-6.0.0-b4.jar"
     },
     {
       "name": "FastAsyncWorldEdit",
@@ -70,10 +70,10 @@
     },
     {
       "name": "tab",
-      "path": "plugins/TAB v6.2.1.jar",
-      "version": "6.2.1",
-      "sha256": "0b6a21af6fd3b113c05821daaed00ff92234a84ca94b29b3aec0ef1bd313b8a9",
-      "url": "https://cdn.modrinth.com/data/gG7VFbG0/versions/HlsRTW5F/TAB%20v6.2.1.jar"
+      "path": "plugins/TAB v6.3.0.jar",
+      "version": "6.3.0",
+      "sha256": "cc3abae189503a34d4d70aa869a9d9e85f9b6328b55588d26c0fbb52bf2a2000",
+      "url": "https://cdn.modrinth.com/data/gG7VFbG0/versions/mhcHVbI0/TAB%20v6.3.0.jar"
     },
     {
       "name": "Vault",
@@ -140,10 +140,10 @@
     },
     {
       "name": "TerraformGenerator",
-      "path": "plugins/TerraformGenerator-28.1.2.jar",
-      "version": "28.1.2",
-      "sha256": "7bc53d86cd7dd77045d4458554c8ccfa9bc43f4b35f896c6f273f71b1e5035b6",
-      "url": "https://cdn.modrinth.com/data/8JQgYY94/versions/5zWfgDR7/TerraformGenerator-28.1.2.jar"
+      "path": "plugins/TerraformGenerator-29.0.0.jar",
+      "version": "29.0.0",
+      "sha256": "8be05ea8dd94b48a08f648572fb5efb0f4a6e48273b3d1a3d98c8a6a11b2e2db",
+      "url": "https://cdn.modrinth.com/data/8JQgYY94/versions/KQ3ODbOh/TerraformGenerator-29.0.0.jar"
     },
     {
       "name": "Adapt",
@@ -172,9 +172,10 @@
     },
     {
       "name": "Citizens",
-      "path": "plugins/Citizens-2.0.45-b4282.jar",
-      "version": "2.0.45-SNAPSHOT (build 4282)",
-      "sha256": "de04e9c1848855fca19a25c4f54d617bec00170bfc1b6d2faa6374deb73746c8"
+      "path": "plugins/Citizens-2.0.45-b4287.jar",
+      "version": "2.0.45-SNAPSHOT (build 4287)",
+      "sha256": "35cbb4c4e987c149f7db4b38ef56452cf3887081d0475f275ac217e79555c3ce",
+      "url": "https://ci.citizensnpcs.co/job/Citizens2/4287/artifact/dist/target/Citizens-2.0.45-b4287.jar"
     },
     {
       "name": "DeluxeMenus",
@@ -255,16 +256,16 @@
     {
       "name": "resourcepackmanager",
       "path": "plugins/ResourcePackManager.jar",
-      "version": "2.4.18",
-      "sha256": "5f6ce0c287ddac1daf07341e8c79dea5c7c1fe3d1c46721674f51e7a602a8b0c",
-      "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/A5asIlmk/ResourcePackManager.jar"
+      "version": "2.4.19",
+      "sha256": "acba2508a9deefa6498967c2af276ea7bb8de39c989689a25377a93a80ebc650",
+      "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/Rk9pQO30/ResourcePackManager.jar"
     },
     {
       "name": "voicechat",
-      "path": "plugins/voicechat-bukkit-2.6.25.jar",
-      "version": "2.6.25",
-      "sha256": "f39f2e840873aa08e0ccec733fdc824ed4c3b9282e027fd6f18a79006eebad20",
-      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/5OqsnSs7/voicechat-bukkit-2.6.25.jar"
+      "path": "plugins/voicechat-bukkit-2.6.28.jar",
+      "version": "2.6.28",
+      "sha256": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/D1HSyonS/voicechat-bukkit-2.6.28.jar"
     }
   ]
 }
