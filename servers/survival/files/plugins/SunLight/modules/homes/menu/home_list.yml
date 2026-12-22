@@ -1,0 +1,63 @@
+Settings:
+  MenuType: minecraft:generic_9x6
+  Title: <black>Homes</black>
+  AutoRefresh:
+    Interval: 0
+  PlaceholderAPI:
+    Enabled: false
+Buttons:
+  next_page:
+    Slots: '53'
+    States:
+      default:
+        Icon:
+          Material: minecraft:arrow
+          Display_Name: <white><b><u>Next Page</u> →</b></white>
+          Lore: []
+          Hide_Components: true
+        Actions:
+          Base: next_page
+        Condition: has_next_page
+  previous_page:
+    Slots: '45'
+    States:
+      default:
+        Icon:
+          Material: minecraft:arrow
+          Display_Name: <white><b>← <u>Previous Page</u></b></white>
+          Lore: []
+          Hide_Components: true
+        Actions:
+          Base: previous_page
+        Condition: has_previous_page
+  black_stained_glass_pane_e2642:
+    Slots: 0,1,2,3,4,5,6,7,8
+    States:
+      default:
+        Icon:
+          Material: minecraft:black_stained_glass_pane
+          Lore: []
+          Hide_Components: true
+          Hide_Tooltip: true
+  black_stained_glass_pane_03b16:
+    Slots: 45,46,47,48,49,50,51,52,53
+    States:
+      default:
+        Icon:
+          Material: minecraft:black_stained_glass_pane
+          Lore: []
+          Hide_Components: true
+          Hide_Tooltip: true
+Homes:
+  Total-Slots: 14
+  Slots-Homes: 19,20,21,22,23,24,25
+  Slots-Teleport: 28,29,30,31,32,33,34
+  Icon-Teleport:
+    Material: minecraft:ender_pearl
+    Lore: []
+  Icon-Locked:
+    Material: minecraft:iron_bars
+    Lore: []
+  Icon-Empty:
+    Material: minecraft:gray_dye
+    Lore: []

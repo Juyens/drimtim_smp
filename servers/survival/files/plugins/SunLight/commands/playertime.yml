@@ -1,0 +1,47 @@
+LiteralNodes:
+  midnight:
+    Enabled: false
+    Aliases: pmidnight
+    Cooldown: 0
+  sunrise:
+    Enabled: false
+    Aliases: psunrise
+    Cooldown: 0
+  noon:
+    Enabled: false
+    Aliases: pnoon
+    Cooldown: 0
+  set:
+    Enabled: false
+    Aliases: setplayertime
+    Cooldown: 0
+  sunset:
+    Enabled: false
+    Aliases: psunset
+    Cooldown: 0
+  night:
+    Enabled: false
+    Aliases: pnight
+    Cooldown: 0
+  reset:
+    Enabled: false
+    Aliases: resetplayertime
+    Cooldown: 0
+  day:
+    Enabled: false
+    Aliases: pday
+    Cooldown: 0
+RootNodes:
+  player time:
+    Enabled: true
+    Aliases: playertime,ptime
+    Name: Player Time
+    Childrens:
+      set: set
+      reset: reset
+      day: day
+      sunset: sunset
+      midnight: midnight
+      sunrise: sunrise
+      night: night
+      noon: noon

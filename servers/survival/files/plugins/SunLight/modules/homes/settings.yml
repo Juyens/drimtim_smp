@@ -1,0 +1,120 @@
+Data:
+  # Sets how often (in seconds) loaded homes will save their changes to the database.
+  Save_Interval: 60
+Creation:
+  BedMode:
+    # Sets whether or not players can use beds to set home locations.
+    Enabled: true
+    # When enabled, overrides vanilla bed respawn point mechanic.
+    # Respawn point is set to the latest created/updated bed home.
+    OverrideRespawn: false
+    # When enabled, each bed color will set different home point.
+    Colors: false
+  # When enabled, simulates player block place event to check for build access.
+  # If building is not allowed, home can't be created.
+  Check_Build_Access: true
+  # A list of worlds, where homes can not be created.
+  World_Blacklist:
+  - another_world
+  - world_name
+  # Sets how much homes a player can create depends on their rank/permissions.
+  #
+  # If player is in multiple groups listed here, the greater value will be used.
+  # If player is not in any group listed here, the 'default' value will be used if present.
+  #
+  # [*] Requires Vault with a compatible permissions plugin OR LuckPerms to work.
+  # Use '-1' for unlimited amount.
+  Amount_Per_Rank:
+    # Available values: RANK, PERMISSION
+    # ==================== RANK MODE ====================
+    # Get value by player's permission group. All keys in 'Values' list will represent permission group names.
+    # If player has none of specified groups, the 'Default_Value' setting will be used then
+    #   Values:
+    #     vip: 1 # -> Player must be in 'vip' permission group.
+    #     gold: 2 # -> Player must be in 'gold' permission group.
+    #     emerald: 3 # -> Player must be in 'emerald' permission group.
+    #
+    # ==================== PERMISSION MODE ====================
+    # Get value by player's permissions. All keys in 'Values' list will represent postfixes for the 'Permission_Prefix' setting (see below).
+    # If player has none of specified permissions, the 'Default_Value' setting will be used then
+    #   Permission_Prefix: 'example.prefix.'
+    #   Values:
+    #     vip: 1 # -> Player must have 'example.prefix.vip' permission.
+    #     gold: 2 # -> Player must have 'example.prefix.gold' permission.
+    #     emerald: 3 # -> Player must have 'example.prefix.emerald' permission.
+    Mode: RANK
+    # Sets permission prefix for the 'PERMISSION' mode.
+    Permission_Prefix: homes.amount.
+    Default_Value: 1.0
+    Values:
+      gold: 5.0
+      vip: 3.0
+      admin: -1.0
+Home:
+  Icon:
+    Default-Id: red_bed
+    Presets:
+      orange_bed:
+        provider: vanilla_definition
+        material: minecraft:orange_bed
+        amount: 1
+      cyan_bed:
+        provider: vanilla_definition
+        material: minecraft:cyan_bed
+        amount: 1
+      blue_bed:
+        provider: vanilla_definition
+        material: minecraft:blue_bed
+        amount: 1
+      white_bed:
+        provider: vanilla_definition
+        material: minecraft:white_bed
+        amount: 1
+      yellow_bed:
+        provider: vanilla_definition
+        material: minecraft:yellow_bed
+        amount: 1
+      black_bed:
+        provider: vanilla_definition
+        material: minecraft:black_bed
+        amount: 1
+      pink_bed:
+        provider: vanilla_definition
+        material: minecraft:pink_bed
+        amount: 1
+      brown_bed:
+        provider: vanilla_definition
+        material: minecraft:brown_bed
+        amount: 1
+      light_blue_bed:
+        provider: vanilla_definition
+        material: minecraft:light_blue_bed
+        amount: 1
+      purple_bed:
+        provider: vanilla_definition
+        material: minecraft:purple_bed
+        amount: 1
+      light_gray_bed:
+        provider: vanilla_definition
+        material: minecraft:light_gray_bed
+        amount: 1
+      magenta_bed:
+        provider: vanilla_definition
+        material: minecraft:magenta_bed
+        amount: 1
+      green_bed:
+        provider: vanilla_definition
+        material: minecraft:green_bed
+        amount: 1
+      red_bed:
+        provider: vanilla_definition
+        material: minecraft:red_bed
+        amount: 1
+      gray_bed:
+        provider: vanilla_definition
+        material: minecraft:gray_bed
+        amount: 1
+      lime_bed:
+        provider: vanilla_definition
+        material: minecraft:lime_bed
+        amount: 1

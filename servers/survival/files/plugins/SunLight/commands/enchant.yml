@@ -1,0 +1,9 @@
+LiteralNodes:
+  enchant:
+    Enabled: true
+    Aliases: enchantitem
+    Cooldown: 0
+  disenchant:
+    Enabled: true
+    Aliases: disenchant
+    Cooldown: 0

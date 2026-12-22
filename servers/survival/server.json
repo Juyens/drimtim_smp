@@ -261,11 +261,46 @@
       "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/Rk9pQO30/ResourcePackManager.jar"
     },
     {
+      "name": "LPC",
+      "path": "plugins/LPC-4.5.0.jar",
+      "version": "4.5.0",
+      "sha256": "67f15e022cdf698bf8dd9a43fcb1bdbbd2c1f1a2a0e515a0c1b3e77f35993f47",
+      "url": "https://cdn.modrinth.com/data/LOlAU5yB/versions/heGYR2Ip/LPC-4.5.0.jar"
+    },
+    {
+      "name": "easycommandblocker",
+      "path": "plugins/EasyCommandBlocker-1.20.1.jar",
+      "version": "1.20.1",
+      "sha256": "8fe688ab77d0a99cfc7d168ad6b1f2a91e1a5d8239157a15d48671670ee34eb2",
+      "url": "https://cdn.modrinth.com/data/mJ3C6LZx/versions/F0nQewJl/EasyCommandBlocker-1.20.1.jar"
+    },
+    {
       "name": "voicechat",
       "path": "plugins/voicechat-bukkit-2.6.28.jar",
       "version": "2.6.28",
       "sha256": "0765ea4edcd45e244fd2aa2f96d5ccaebb29494903e7186f39ea300d575718bc",
       "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/D1HSyonS/voicechat-bukkit-2.6.28.jar"
+    },
+    {
+      "name": "librelogin",
+      "path": "plugins/LibreLoginProd-0.25.11.jar",
+      "version": "0.25.11",
+      "sha256": "626f71df8659e397ac6ab91b3ef2172edc3f75b1bc8ced19efa681d0f4ea87e2",
+      "url": "https://cdn.modrinth.com/data/hWYRE2rd/versions/Qp2MdIWT/LibreLoginProd-0.25.11.jar"
+    },
+    {
+      "name": "SunLight",
+      "path": "plugins/SunLight-3.17.3.jar",
+      "version": "3.17.3",
+      "sha256": "2043d0153fde4cee0919e62210c4c4eee1fb37dfa659d3dc28caba652d02df98",
+      "url": "https://cdn.modrinth.com/data/ZVX6Kjqj/versions/7anpifjH/SunLight-3.17.3.jar"
+    },
+    {
+      "name": "Spawn",
+      "path": "plugins/Spawn-2.4.4.jar",
+      "version": "2.4.4",
+      "sha256": "d11d8aee0521d1cdf2a9d364aa4cee2bf9de8b1d054bb72165b8c54176fbc168",
+      "url": "https://cdn.modrinth.com/data/Pw3KRjwE/versions/uVfDtViu/Spawn-2.4.4.jar"
     }
   ]
 }
