@@ -258,6 +258,13 @@
       "version": "2.4.18",
       "sha256": "5f6ce0c287ddac1daf07341e8c79dea5c7c1fe3d1c46721674f51e7a602a8b0c",
       "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/A5asIlmk/ResourcePackManager.jar"
+    },
+    {
+      "name": "voicechat",
+      "path": "plugins/voicechat-bukkit-2.6.25.jar",
+      "version": "2.6.25",
+      "sha256": "f39f2e840873aa08e0ccec733fdc824ed4c3b9282e027fd6f18a79006eebad20",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/5OqsnSs7/voicechat-bukkit-2.6.25.jar"
     }
   ]
 }
