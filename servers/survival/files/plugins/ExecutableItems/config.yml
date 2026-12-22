@@ -29,7 +29,7 @@ enableGarbageCollectorAfterReload: false # <- It will enable the garbage collect
 giveLimit: 100
 enableTexturesPack: false
 texturesPackUrl: '' # Only for 1.20.5+ servers
-selfHostPack: true
+selfHostPack: false
 texturesPackRequired: false
 logs:
   dropped: true
