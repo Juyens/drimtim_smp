@@ -324,9 +324,9 @@
     },
     {
       "name": "Mcnet",
-      "path": "plugins/Mcnet-0.1.0.jar",
-      "version": "0.1.0",
-      "sha256": "488caac4c33f5ea59030ec56deb4336731053fba501a4d1d8caeb7085f548c43"
+      "path": "plugins/Mcnet-0.2.0.jar",
+      "version": "0.2.0",
+      "sha256": "3e70a472908f800bd24380cd39ceb98ef78fb129190d71e6ecbc9ce53b6c2cf8"
     }
   ]
 }
