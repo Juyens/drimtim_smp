@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/WorldGuard/config-wgefp.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/WorldGuard/messages-wgefp.yml",
+      "to": "git"
+    }
+  ]
+}

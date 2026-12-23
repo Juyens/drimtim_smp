@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/WorldGuard/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/WorldGuard/worlds/*/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/WorldGuard/worlds/*/blacklist.txt",
+      "to": "git"
+    },
+    {
+      "path": "plugins/WorldGuard/worlds/*/regions.yml",
+      "to": "ignore",
+      "note": "regions are set up on each server"
+    },
+    {
+      "path": "plugins/WorldGuard/cache/**",
+      "to": "ignore",
+      "note": "player name cache"
+    }
+  ]
+}
