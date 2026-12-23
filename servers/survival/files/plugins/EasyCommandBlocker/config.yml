@@ -17,6 +17,9 @@ tab:
       - "/login"
       - "/register"
       - "/changepassword"
+      - "/premium"
+      - "/premiumconfirm"
+      - "/cracked"
       - "/help"
       - "/spawn"
       - "/warp"
@@ -40,7 +43,7 @@ tab:
 
 # Actions to be executed when a user tries to use a blocked command.
 blocked_command_default_actions:
-  - "message: &8[&cDrimtim&8] &cNo tienes permiso para usar ese comando."
+  - "message: &cNo tienes permiso para usar ese comando."
 
 # Whether the plugin should send notifications on join to OP
 # players if an update is found
@@ -59,25 +62,37 @@ legacy_support: false
 
 # If you set this option to true, the list below will serve as a whitelist instead,
 # meaning the listed commands will be allowed and all others will be blocked.
-use_commands_as_whitelist: false
+use_commands_as_whitelist: true
 
-# List of commands to block.
+# List of allowed commands: everything else is blocked. Aliases count as
+# different commands. Keep it in sync with the tab list above.
 commands:
-  - "/?"
-  - "/bukkit:?"
-  - "/bukkit:ver"
-  - "/bukkit:version"
-  - "/bukkit:pl"
-  - "/bukkit:plugins"
-  - "/bukkit:help"
-  - "/bukkit:about"
-  - "/ver"
-  - "/version"
-  - "/plugins"
-  - "/pl"
-  - "/minecraft:me"
-  - "/about"
-  - "/icanhasbukkit"
+  - "/login"
+  - "/register"
+  - "/changepassword"
+  - "/premium"
+  - "/premiumconfirm"
+  - "/cracked"
+  - "/help"
+  - "/spawn"
+  - "/warp"
+  - "/warps"
+  - "/home"
+  - "/homes"
+  - "/sethome"
+  - "/delhome"
+  - "/tpa"
+  - "/tpahere"
+  - "/tpyes"
+  - "/tpno"
+  - "/back"
+  - "/deathback"
+  - "/msg"
+  - "/team"
+  - "/party"
+  - "/skin"
+  - "/vegas"
+  - "/pets"
 
 # Block all commands that contain ":".
 block_colon_commands: true
