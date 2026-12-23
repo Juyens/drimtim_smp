@@ -124,6 +124,8 @@
 !/plugins/SkinsRestorer/config.yml
 !/plugins/PlaceholderAPI/config.yml
 !/plugins/Maintenance/WhitelistedPlayers.yml
+!/plugins/Maintenance/maintenance-icon.png
+!/plugins/Maintenance/language-es.yml
 !/plugins/Maintenance/language-en.yml
 !/plugins/Maintenance/config.yml
 /plugins/LuckPerms/**
