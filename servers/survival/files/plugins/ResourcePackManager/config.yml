@@ -4,7 +4,7 @@ autoHost: false
 # Skip ALL other delivery paths and force self-hosting.
 # Mainly for testing the self-host path. Bypasses both the reachability probe AND the remote upload.
 # When true, this overrides preferSelfHost and selfHostEnabled (self-hosting always happens).
-selfHostForce: false
+selfHostForce: true
 # Public hostname or IP that clients use to reach your self-host server.
 # Leave empty to auto-detect, in priority order:
 #   1. api.ipify.org / checkip.amazonaws.com (returns the public IPv4 of THIS host)
