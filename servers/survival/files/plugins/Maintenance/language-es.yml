@@ -4,7 +4,7 @@
 #Messages containing the placeholder "<prefix>" will have it replaced with the following string
 prefix: ""
 noPermission: "<red>No tienes permiso para usar ese comando."
-kickmessage: "<#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21><br><br><gray>El servidor está en mantenimiento.<br><gray>Vuelve a entrar más tarde."
+kickmessage: "<#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21><br><br><gray>El servidor está en mantenimiento,<br><gray>vuelve a entrar más tarde."
 maintenanceActivated: "<yellow>Mantenimiento activado."
 maintenanceDeactivated: "<green>Mantenimiento desactivado."
 maintenanceStatusOn: "<gray>El mantenimiento está <green>activado<gray>."
