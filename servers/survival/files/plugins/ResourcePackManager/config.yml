@@ -4,7 +4,7 @@ autoHost: false
 # Skip ALL other delivery paths and force self-hosting.
 # Mainly for testing the self-host path. Bypasses both the reachability probe AND the remote upload.
 # When true, this overrides preferSelfHost and selfHostEnabled (self-hosting always happens).
-selfHostForce: true
+selfHostForce: false
 # Public hostname or IP that clients use to reach your self-host server.
 # Leave empty to auto-detect, in priority order:
 #   1. api.ipify.org / checkip.amazonaws.com (returns the public IPv4 of THIS host)
@@ -15,7 +15,7 @@ selfHostForce: true
 # address (10.*, 172.16-31.*, 192.168.*, 127.*) the reachability probe will fail
 # and the plugin will switch to remote hosting. Set this explicitly to your public
 # hostname (e.g. play.example.com) for the most reliable self-host setup.
-selfHostExternalHost: 127.0.0.1
+selfHostExternalHost: ''
 nightbreak:
   # When true, this plugin automatically downloads available plugin updates
   # and content update files shortly after startup and every 24 hours after
