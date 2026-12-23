@@ -55,7 +55,7 @@ scoreboard:
     # exactly these lines. See branding/scoreboard-panels/make.py.
     pack:
       title: <white><font:drimtim:title>%animation:title%</font></white>
-      display-condition: '%smppack_loaded%=yes'
+      display-condition: '%smppack_loaded%=yes;%world%!=limbo'
       lines:
       - "<white><font:drimtim:board>\uE001\uE000\uE002</font></white>"
       - "<white><font:drimtim:board>\uE011\uE020\uE011</font></white><shadow:#000000:0.6><gray>Rank</gray> %group%"
@@ -69,6 +69,7 @@ scoreboard:
       - "<white><font:drimtim:board>\uE013\uE012\uE011\uE010</font></white><shadow:#000000:0.6><gradient:#FF6A5E:#B3121F>ꜱᴍᴘ.ᴅʀɪᴍᴛɪᴍ.ʟᴏʟ</gradient>"
     default:
       title: <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21>
+      display-condition: '%world%!=limbo'
       lines:
       - ""
       - "<gray>Rank</gray> %group%"
