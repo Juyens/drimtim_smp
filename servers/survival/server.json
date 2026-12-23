@@ -321,6 +321,12 @@
       "version": "4.4.7",
       "sha256": "7439ea33b0e5ba39f7e35ed007e58601b6adb7c1488bb66e863a929935901152",
       "url": "https://cdn.modrinth.com/data/DsxKmIdB/versions/cIfm2KyC/worldguard-extraflagsplus-4.4.7.jar"
+    },
+    {
+      "name": "Mcnet",
+      "path": "plugins/Mcnet-0.1.0.jar",
+      "version": "0.1.0",
+      "sha256": "488caac4c33f5ea59030ec56deb4336731053fba501a4d1d8caeb7085f548c43"
     }
   ]
 }
