@@ -5,8 +5,8 @@ messages:
   # The player said no. The game remembers it and never asks again for this server,
   # so the only way back is the player's own server list.
   declined:
-    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>Estás jugando sin el pack de texturas del server.</gray>"
-    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>Para activarlo: sal a <light_purple>Multijugador</light_purple>, elige el server, <light_purple>Editar</light_purple>, y cambia <light_purple>Paquetes de recursos del servidor</light_purple> a <light_purple>Activado</light_purple>.</gray>"
+    - "<dark_gray>[<red>Drimtim</red>]</dark_gray> <yellow>Estás jugando sin el pack de texturas del server.</yellow>"
+    - "<dark_gray>[<red>Drimtim</red>]</dark_gray> <gray>Para activarlo: sal a <white>Multijugador</white>, elige el server, <white>Editar</white>, y cambia <white>Paquetes de recursos del servidor</white> a <white>Activado</white>.</gray>"
   # The player said yes but the download or the reload failed.
   failed:
-    - "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> <gray>No se pudo cargar el pack de texturas. Vuelve a entrar para intentarlo otra vez.</gray>"
+    - "<dark_gray>[<red>Drimtim</red>]</dark_gray> <red>No se pudo cargar el pack de texturas. Vuelve a entrar para intentarlo otra vez.</red>"

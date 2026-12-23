@@ -296,7 +296,7 @@ login:
     offlineModeWarning:
         # Shows offline-mode players one warning about launchers that override SkinsRestorer skins.
         # SkinsRestorer cannot identify the player's launcher. Players can hide the warning with /skin notification ignore-cracked-client.
-        enabled: true
+        enabled: false
 api:
     # Add a MineSkin API key to reduce request times.
     # Request a key at https://mineskin.org/apikey

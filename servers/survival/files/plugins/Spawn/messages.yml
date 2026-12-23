@@ -4,35 +4,35 @@
 # to disable a message set it to: ''
 
 # remove %prefix% from a message if it should not use it
-prefix: '&8[&d✧&8]&r'
+prefix: '&8[&cDrimtim&8]&r'
 
 # successful teleport to spawn
-teleport: '%prefix% &7Te llevamos al &dspawn&7.'
+teleport: '%prefix% &aTe llevamos al spawn.'
 # successfully teleported another player to spawn - /spawn %player%
-teleport-other: '%prefix% &7Llevaste a &d%player% &7al spawn.'
+teleport-other: '%prefix% &aLlevaste a &f%player% &aal spawn.'
 # if the player to be teleported is offline - /spawn %player%
-player-not-found: '%prefix% &cNo se encontró a &d%player%&c.'
+player-not-found: '%prefix% &cNo se encontró a &f%player%&c.'
 
 # when the player wants to teleport but has an active teleport cooldown
-cooldown-left: '%prefix% &cEspera &d%cooldown% &csegundos para volver a usarlo.'
+cooldown-left: '%prefix% &cEspera &f%cooldown% &csegundos para volver a usarlo.'
 
 # time left until the player gets teleported to spawn
-delay-left: '%prefix% &7Irás al spawn en &d%delay% &7segundos. No te muevas.'
+delay-left: '%prefix% &7Irás al spawn en &f%delay% &7segundos. No te muevas.'
 # delayed teleport failed because the player moved
 teleport-canceled: '%prefix% &cTeletransporte cancelado porque te moviste.'
 
 # spawn set at current position
-spawn-set: '%prefix% &7Spawn guardado aquí.'
+spawn-set: '%prefix% &aSpawn guardado aquí.'
 
 # all files reloaded
-reload: '%prefix% &7Configuración recargada.'
+reload: '%prefix% &aConfiguración recargada.'
 
 # no spawn set in config - set one with /spawn set
 no-spawn: '%prefix% &cTodavía no hay un spawn fijado.'
 # plugin is disabled in current world
 world-disabled: '%prefix% &cNo puedes usar esto aquí.'
 # player is not in allowed game mode
-gamemode-restricted: '%prefix% &cNo puedes usar esto en modo &d%gamemode%&c.'
+gamemode-restricted: '%prefix% &cNo puedes usar esto en modo &f%gamemode%&c.'
 # player does not have permission to execute the command
 no-permission: '%prefix% &cNo tienes permiso para usar ese comando.'
 # command cannot be used in console

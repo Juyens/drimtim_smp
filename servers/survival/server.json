@@ -307,6 +307,20 @@
       "path": "plugins/SMPPack-1.0.0.jar",
       "version": "1.0.0",
       "sha256": "8a87b48580dc90d581247b30ff1ffa03eee60208a67eac2df698ef780c6eaa1e"
+    },
+    {
+      "name": "WorldGuard",
+      "path": "plugins/worldguard-bukkit-7.0.19.jar",
+      "version": "7.0.19+2400-f395a16",
+      "sha256": "396df065f1cf38bab9878a0f53a776d5a085ebbf3c41813938b73f95d4eaca03",
+      "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/TtfwTyi6/worldguard-bukkit-7.0.19.jar"
+    },
+    {
+      "name": "WorldGuardExtraFlagsPlus",
+      "path": "plugins/worldguard-extraflagsplus-4.4.7.jar",
+      "version": "4.4.7",
+      "sha256": "7439ea33b0e5ba39f7e35ed007e58601b6adb7c1488bb66e863a929935901152",
+      "url": "https://cdn.modrinth.com/data/DsxKmIdB/versions/cIfm2KyC/worldguard-extraflagsplus-4.4.7.jar"
     }
   ]
 }

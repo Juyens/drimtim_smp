@@ -40,7 +40,7 @@ tab:
 
 # Actions to be executed when a user tries to use a blocked command.
 blocked_command_default_actions:
-  - "message: &8[&d✧&8] &cNo tienes permiso para usar ese comando."
+  - "message: &8[&cDrimtim&8] &cNo tienes permiso para usar ese comando."
 
 # Whether the plugin should send notifications on join to OP
 # players if an update is found
