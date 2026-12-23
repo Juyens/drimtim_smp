@@ -136,14 +136,14 @@ group-name-gradients:
 #  empty to suppress that message entirely.
 # ─────────────────────────────────────────────────────────────────────────
 join-messages:
-  enabled: false
-  format: "<dark_gray>[<green>+</green>] {prefix}{name}"
+  enabled: true
+  format: ""
   first-join:
     enabled: false
     format: "<gradient:#B754F4:#FC00FF>Welcome {name} to the server!</gradient>"
 quit-messages:
-  enabled: false
-  format: "<dark_gray>[<red>-</red>] {prefix}{name}"
+  enabled: true
+  format: ""
 death-messages:
   enabled: false
   # <death-message> is the vanilla death cause.
