@@ -327,6 +327,12 @@
       "path": "plugins/Mcnet-0.2.0.jar",
       "version": "0.2.0",
       "sha256": "3e70a472908f800bd24380cd39ceb98ef78fb129190d71e6ecbc9ce53b6c2cf8"
+    },
+    {
+      "name": "Lands",
+      "path": "plugins/Lands-9.5.0_.jar",
+      "version": "9.5.0",
+      "sha256": "1d0aa8ddaf6738c62f720c2f43d7e4a8ff49734c512ec7b9fec7d6929a48dc65"
     }
   ]
 }
