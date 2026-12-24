@@ -17,7 +17,7 @@
     {
       "path": "plugins/WorldGuard/worlds/*/regions.yml",
       "to": "ignore",
-      "note": "regions are set up on each server"
+      "note": "regions are set up on each server; those of the hub travel with its world, see world.rules.json"
     },
     {
       "path": "plugins/WorldGuard/cache/**",
