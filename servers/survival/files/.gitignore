@@ -19,6 +19,8 @@
 !/plugins/Spawn/messages.yml
 !/plugins/Spawn/config.yml
 /plugins/SunLight/**
+!/plugins/SunLight/lang/lang_es.yml
+!/plugins/SunLight/modules/chat/channels/**
 !/plugins/SunLight/modules/*/menu/**
 !/plugins/SunLight/modules/*/settings.yml
 !/plugins/SunLight/commands/**
@@ -31,8 +33,6 @@
 !/plugins/voicechat/voicechat-server.properties
 /plugins/EasyCommandBlocker/**
 !/plugins/EasyCommandBlocker/config.yml
-/plugins/LPC/**
-!/plugins/LPC/config.yml
 /plugins/ResourcePackManager/**
 !/plugins/ResourcePackManager/compatible_plugins/executable_items.yml
 !/plugins/ResourcePackManager/compatible_plugins/better_model.yml
@@ -144,9 +144,6 @@
 /plugins/LuckPerms/**
 !/plugins/LuckPerms/contexts.json
 !/plugins/LuckPerms/config.yml
-!/plugins/InteractiveChat-PacketEvents/config.yml
-/plugins/InteractiveChat/**
-!/plugins/InteractiveChat/config.yml
 /plugins/FastAsyncWorldEdit/**
 !/plugins/FastAsyncWorldEdit/worldedit-config.yml
 !/plugins/FastAsyncWorldEdit/config.yml
