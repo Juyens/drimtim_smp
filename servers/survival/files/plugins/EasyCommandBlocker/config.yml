@@ -20,27 +20,30 @@ tab:
       - "/premium"
       - "/premiumconfirm"
       - "/cracked"
-      - "/help"
-      - "/spawn"
-      - "/warp"
-      - "/warps"
-      - "/home"
-      - "/homes"
-      - "/sethome"
-      - "/delhome"
-      - "/tpa"
-      - "/tpahere"
-      - "/tpyes"
-      - "/tpno"
-      - "/back"
-      - "/deathback"
+      - "/me"
       - "/msg"
-      - "/invite"
-      - "/team"
-      - "/party"
-      - "/skin"
-      - "/vegas"
-      - "/pets"
+      - "/reply"
+      - "/r"
+  # Needs easycommandblocker.tab.mod.
+  mod:
+    priority: 1
+    extends: default
+    commands:
+      - "/kick"
+      - "/warn"
+      - "/tempwarn"
+      - "/mute"
+      - "/tempmute"
+      - "/tempban"
+      - "/unwarn"
+      - "/unmute"
+      - "/unban"
+      - "/warnhistory"
+      - "/mutehistory"
+      - "/banhistory"
+      - "/warnlist"
+      - "/mutelist"
+      - "/banlist"
 
 # Actions to be executed when a user tries to use a blocked command.
 blocked_command_default_actions:
@@ -66,7 +69,7 @@ legacy_support: false
 use_commands_as_whitelist: true
 
 # List of allowed commands: everything else is blocked. Aliases count as
-# different commands. Keep it in sync with the tab list above.
+# different commands. Keep it in sync with the tab lists above.
 commands:
   - "/login"
   - "/register"
@@ -74,27 +77,26 @@ commands:
   - "/premium"
   - "/premiumconfirm"
   - "/cracked"
-  - "/help"
-  - "/spawn"
-  - "/warp"
-  - "/warps"
-  - "/home"
-  - "/homes"
-  - "/sethome"
-  - "/delhome"
-  - "/tpa"
-  - "/tpahere"
-  - "/tpyes"
-  - "/tpno"
-  - "/back"
-  - "/deathback"
+  - "/me"
   - "/msg"
-  - "/invite"
-  - "/team"
-  - "/party"
-  - "/skin"
-  - "/vegas"
-  - "/pets"
+  - "/reply"
+  - "/r"
+  # Moderation. Everyone passes this list, but SunLight asks for its own permission.
+  - "/kick"
+  - "/warn"
+  - "/tempwarn"
+  - "/mute"
+  - "/tempmute"
+  - "/tempban"
+  - "/unwarn"
+  - "/unmute"
+  - "/unban"
+  - "/warnhistory"
+  - "/mutehistory"
+  - "/banhistory"
+  - "/warnlist"
+  - "/mutelist"
+  - "/banlist"
 
 # Block all commands that contain ":".
 block_colon_commands: true

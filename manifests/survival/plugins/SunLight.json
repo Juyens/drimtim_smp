@@ -23,6 +23,15 @@
       "to": "git"
     },
     {
+      "path": "plugins/SunLight/modules/chat/channels/**",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SunLight/lang/lang_es.yml",
+      "to": "git",
+      "note": "Corrected by hand: the original uses tags that this version does not read"
+    },
+    {
       "path": "plugins/SunLight/**",
       "to": "ignore",
       "note": "Player data, warps of this world, database settings and generated languages"

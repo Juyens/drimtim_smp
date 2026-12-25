@@ -147,13 +147,6 @@ conditions:
     - '%excellenteconomy_balance_short_money%!<-q'
     true: '%excellenteconomy_balance_money%'
     false: '%excellenteconomy_balance_short_money%'
-  # Ping number for viewers with the resource pack, which hides the connection bars. The
-  # drimtim:space character pulls the row end back over the space of those bars.
-  pack-ping:
-    conditions:
-    - '%viewer:smppack_loaded%=yes'
-    true: " &e%ping%<font:drimtim:space>\uE000</font>"
-    false: ''
 placeholder-refresh-intervals:
   default-refresh-interval: 500
 assign-groups-by-permissions: false

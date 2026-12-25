@@ -1,18 +1,17 @@
 admin:
-  tabprefix: "&c"
+  tabprefix: "&#e63232"
   tagprefix: "&c"
 mod:
-  tabprefix: "&9"
+  tabprefix: "&#3278e6"
   tagprefix: "&9"
 builder:
-  tabprefix: "&6"
+  tabprefix: "&#e6aa32"
   tagprefix: "&6"
 
  # default settings for all groups, all groups will take properties from this section unless player's primary group overrides a specific setting
 _DEFAULT_:
-  tabprefix: ""
+  tabprefix: "&#32aae6"
   tagprefix: ""
   customtabname: "%player%"
-  # Depends on who is looking: see pack-ping in config.yml.
-  tabsuffix: "%rel_condition:pack-ping%"
+  tabsuffix: ""
   tagsuffix: ""

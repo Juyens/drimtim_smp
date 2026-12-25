@@ -10,3 +10,9 @@ messages:
   # The player said yes but the download or the reload failed.
   failed:
     - "<dark_gray>[<red>Drimtim</red>]</dark_gray> <red>No se pudo cargar el pack de texturas. Vuelve a entrar para intentarlo otra vez.</red>"
+
+# The game freezes while it loads the pack, right after joining. Until it finishes, the player
+# takes no damage, deals none and mobs ignore them.
+join-protection:
+  # How long to wait at most for a player who never answers. Use 0 to turn it off.
+  max-seconds: 30

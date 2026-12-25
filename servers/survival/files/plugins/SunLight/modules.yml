@@ -8,7 +8,7 @@ Modules:
     Name: AFK
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>AFK</b></gradient><dark_gray> » </dark_gray>
   bans:
-    Enabled: false
+    Enabled: true
     Name: Bans
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>BANS</b></gradient><dark_gray> » </dark_gray>
   back_location:
@@ -20,7 +20,7 @@ Modules:
     Name: Custom Text
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>CUSTOM TEXT</b></gradient><dark_gray> » </dark_gray>
   chat:
-    Enabled: false
+    Enabled: true
     Name: Chat
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>CHAT</b></gradient><dark_gray> » </dark_gray>
   death_messages:
@@ -44,7 +44,7 @@ Modules:
     Name: Homes
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>HOMES</b></gradient><dark_gray> » </dark_gray>
   inventories:
-    Enabled: false
+    Enabled: true
     Name: Inventories
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>INVENTORIES</b></gradient><dark_gray> » </dark_gray>
   items:
@@ -92,7 +92,7 @@ Modules:
     Name: Tab
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>TAB</b></gradient><dark_gray> » </dark_gray>
   vanish:
-    Enabled: false
+    Enabled: true
     Name: Vanish
     Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>VANISH</b></gradient><dark_gray> » </dark_gray>
   warmups:
