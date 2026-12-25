@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/SMPHotplug/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SMPHotplug/**",
+      "to": "ignore",
+      "note": "Runtime data"
+    }
+  ]
+}

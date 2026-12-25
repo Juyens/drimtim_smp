@@ -333,6 +333,18 @@
       "path": "plugins/Lands-9.5.0_.jar",
       "version": "9.5.0",
       "sha256": "1d0aa8ddaf6738c62f720c2f43d7e4a8ff49734c512ec7b9fec7d6929a48dc65"
+    },
+    {
+      "name": "SMPHotplug",
+      "path": "plugins/SMPHotplug-1.0.0.jar",
+      "version": "1.0.0",
+      "sha256": "da46602729c3213e32b86d432216ff3cd54e8f5cca343fe426a3f3c0586d0232"
+    },
+    {
+      "name": "SMPInvites",
+      "path": "plugins/SMPInvites-1.0.0.jar",
+      "version": "1.0.0",
+      "sha256": "c95884ae65b24b181290116ad04160ce38ec7716407d360ad527fee57e6a10ea"
     }
   ]
 }

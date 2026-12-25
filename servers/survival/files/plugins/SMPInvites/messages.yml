@@ -1,0 +1,69 @@
+# SMPInvites messages, in MiniMessage format: https://docs.papermc.io/adventure/minimessage/format
+# Apply changes with /invites reload. Words in <angle brackets> such as <player> are filled
+# in by the plugin, and <prefix> works in every message. A message set to "" is not sent.
+# If a message is missing here, the default one is used.
+
+prefix: "<dark_gray>[<light_purple>✧</light_purple>]</dark_gray> "
+
+error:
+  storage: "<prefix><red>Something went wrong. Try again, and tell staff if it keeps happening."
+  invalid-name: "<prefix><red>That is not a valid player name."
+  not-a-member: "<prefix><red>You are not registered as a member. Rejoin and try again."
+  cooldown: "<prefix><gray>Wait <light_purple><seconds>s</light_purple> before doing that again."
+
+# Shown on the disconnect screen.
+kick:
+  not-invited: "<light_purple>✧</light_purple> <gray>This server is invite-only.<newline><newline>Ask a friend who plays here to run <light_purple>/invite <player></light_purple>"
+  wrong-case: "<red>This name is registered as <light_purple><expected></light_purple>.<newline><gray>Join with that exact capitalization."
+  removed: "<red>You no longer have access to this server."
+  storage: "<red>Your invite could not be checked. Try again in a moment."
+
+invite:
+  help: "<prefix><gray>Invite your friends:<newline><light_purple>/invite <dark_gray>\\<player></dark_gray></light_purple> <gray>let a friend in<newline><light_purple>/invite cancel <dark_gray>\\<player></dark_gray></light_purple> <gray>take back an invite they have not used<newline><light_purple>/invite list</light_purple> <gray>see your invites"
+  sent: "<prefix><gray>You invited <light_purple><player></light_purple>, they can join now. Invites left: <light_purple><remaining></light_purple>"
+  already-member: "<prefix><gray><light_purple><player></light_purple> is already invited."
+  none-left: "<prefix><red>You have no invites left."
+  cancelled: "<prefix><gray>You cancelled the invite for <light_purple><player></light_purple>. Invites left: <light_purple><remaining></light_purple>"
+  not-yours: "<prefix><red>You have no pending invite for <player>."
+  already-joined: "<prefix><red><player> already joined, so that invite can't be cancelled."
+  friend-joined: "<prefix><light_purple><player></light_purple> <gray>joined with your invite!"
+
+list:
+  summary: "<prefix><gray>Invites left: <light_purple><remaining></light_purple> of <light_purple><limit></light_purple>"
+  pending: "<gray>Pending: <names>"
+  joined: "<gray>Joined: <names>"
+  name: "<light_purple><player></light_purple>"
+  separator: "<dark_gray>, "
+  none: "<dark_gray>none"
+  cancel-hover: "<gray>Click to cancel this invite"
+
+admin:
+  help: "<prefix><gray>Manage invites:<newline><light_purple>/invites add <dark_gray>\\<player></dark_gray></light_purple> <gray>let someone in for free<newline><light_purple>/invites remove <dark_gray>\\<player></dark_gray></light_purple> <gray>revoke their access<newline><light_purple>/invites give <dark_gray>\\<player> \\<amount></dark_gray></light_purple> <gray>give extra invites<newline><light_purple>/invites tree <dark_gray>[player] [page]</dark_gray></light_purple> <gray>see who invited whom<newline><light_purple>/invites roots <dark_gray>[page]</dark_gray></light_purple> <gray>see who was added without an invite<newline><light_purple>/invites reload</light_purple> <gray>reload the configuration"
+  added: "<prefix><light_purple><player></light_purple> <gray>can join now."
+  removed: "<prefix><light_purple><player></light_purple> <gray>no longer has access."
+  gave: "<prefix><gray>You gave <light_purple><amount></light_purple> invites to <light_purple><player></light_purple>. They have <light_purple><remaining></light_purple> left."
+  received: "<prefix><gray>You received <light_purple><amount></light_purple> extra invites! You have <light_purple><remaining></light_purple> left."
+  not-found: "<prefix><red><player> is not a member."
+  reloaded: "<prefix><gray>Configuration reloaded."
+  reload-failed: "<prefix><red>Nothing was changed, one of the files has an error. Check the console."
+
+tree:
+  title: "<prefix><gray>Tree of <light_purple><player></light_purple>: <light_purple><total></light_purple> invited"
+  roots-title: "<prefix><gray>Added without an invite. Members in total: <light_purple><total></light_purple>"
+  # Goes back up to whoever invited this person.
+  up: " <dark_gray>[<light_purple>↑ <player></light_purple>]"
+  empty: "<dark_gray>Nobody yet."
+  guides: "<dark_gray><guides></dark_gray>"
+  joined: "<gray><player></gray>"
+  pending: "<dark_gray><player> (pending)</dark_gray>"
+  hidden: " <dark_gray>[<light_purple>+<count></light_purple>]</dark_gray>"
+  hover:
+    inviter: "<gray>Invited by: <light_purple><inviter>"
+    no-inviter: "<gray>Added without an invite"
+    invited: "<gray>Invited: <light_purple><date>"
+    joined: "<gray>First joined: <light_purple><date>"
+    allowance: "<gray>Invites used: <light_purple><used></light_purple> of <light_purple><limit></light_purple>"
+    open: "<dark_gray>Click to open their tree"
+  previous: "<light_purple>[« Previous]</light_purple> "
+  page: "<gray>Page <page> of <pages></gray>"
+  next: " <light_purple>[Next »]</light_purple>"

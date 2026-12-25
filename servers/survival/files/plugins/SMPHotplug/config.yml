@@ -1,0 +1,16 @@
+# How long a plugin that is being removed gets to finish its own work, such as saving
+# data, before its threads are told to stop.
+grace-seconds: 10
+
+# When a thread ignores that order, end it by force. It is the last resort, because the
+# work it had halfway is lost; a thread that is writing gets extra time first. With false
+# the thread stays alive and /hotplug asks for a restart.
+force-stop: true
+
+# Plugins that /hotplug never touches.
+protected: []
+
+# Experimental. Follows the threads, delayed work and database connections that each plugin
+# starts, to know for sure whose they are when it is removed. It changes the code of the
+# plugins while they load, only in memory. Restart the server after changing this.
+track-work: false
