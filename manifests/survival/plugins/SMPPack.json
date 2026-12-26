@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/SMPPack/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SMPPack/**",
+      "to": "ignore",
+      "note": "Runtime data"
+    }
+  ]
+}

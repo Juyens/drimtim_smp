@@ -11,6 +11,14 @@
       "to": "git"
     },
     {
+      "path": "plugins/Maintenance/language-es.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Maintenance/maintenance-icon.png",
+      "to": "git"
+    },
+    {
       "path": "plugins/Maintenance/WhitelistedPlayers.yml",
       "to": "git"
     }

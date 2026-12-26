@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/SMPInvites/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SMPInvites/messages.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/SMPInvites/**",
+      "to": "ignore",
+      "note": "Runtime data, members in invites.db included"
+    }
+  ]
+}

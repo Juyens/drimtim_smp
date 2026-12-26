@@ -1,0 +1,19 @@
+name: mod
+permissions:
+- weight.200
+- sunlight.bans.command.*
+- easycommandblocker.tab.mod
+- smpchatcolors.use
+- sunlight.bans.command.alts:
+    value: false
+- sunlight.bans.command.banip:
+    value: false
+- sunlight.bans.command.unbanip:
+    value: false
+- sunlight.chat.channel.hear.staff
+- sunlight.chat.channel.speak.staff
+parents:
+- default
+prefixes:
+- '&9[Mod]':
+    priority: 200

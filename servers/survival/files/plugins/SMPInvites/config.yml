@@ -1,0 +1,52 @@
+# SMPInvites settings. Apply changes with /invites reload.
+# Every text players see, prefix included, is in messages.yml.
+
+access:
+  # Only let in people who were invited or added by staff. While this is false anyone
+  # can join, and whoever does is registered as a member.
+  enforce: false
+
+  # Let server operators in without an invite, so staff can never lock themselves out.
+  # Operators who join are registered as members.
+  allow-operators: true
+
+  # Once a member has joined, require the exact capitalization of their name. In offline
+  # mode "Steve" and "STEVE" are different players, so without this someone could get in
+  # as a copy of a member and spend their invites.
+  exact-name-case: true
+
+invites:
+  # Invites every member owns. Changing it applies to existing members too, on top of
+  # whatever was granted with /invites give.
+  default-amount: 3
+
+  # Whether the inviter gets the invite back when staff remove someone who had already
+  # joined. Invites that were still pending always come back.
+  refund-on-remove: false
+
+  # Seconds a player must wait between /invite <player> and /invite cancel. 0 disables it.
+  cooldown-seconds: 2
+
+  # Tell the inviter, if online, when their friend joins for the first time.
+  notify-inviter: true
+
+  # Names that can be invited, as a regular expression. The default is what Minecraft
+  # allows. For Bedrock players with a "." prefix use: '^\.?[A-Za-z0-9_]{3,16}$'
+  name-pattern: '^[A-Za-z0-9_]{3,16}$'
+
+tree:
+  # Levels shown at once, from 1 to 5. Deeper branches are summed up as [+N].
+  depth: 2
+
+  # Entries per page, from 5 to 50. An open chat fits about 20 lines.
+  page-size: 15
+
+  # Pieces the branches are drawn with.
+  symbols:
+    branch: "├ "
+    last: "└ "
+    vertical: "│ "
+    empty: "   "
+
+# How dates look in the tree. See https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html
+date-format: "dd/MM/yyyy HH:mm"

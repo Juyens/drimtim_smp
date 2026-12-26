@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Spawn/config.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Spawn/messages.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Spawn/**",
+      "to": "ignore",
+      "note": "Spawn location of this world"
+    }
+  ]
+}

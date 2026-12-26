@@ -15,7 +15,7 @@
 # If you find missing translations or want to contribute, see https://crowdin.com/project/maintenance
 # Currently available are: en (English), de (German), fr (French), pt (Portuguese), es (Spanish), ru (Russian), zh (Chinese), it (Italian),
 #  pl (Polish), tr (Turkish), sv (Swedish), uk (Ukrainian), ja (Japanese), da (Danish), ko (Korean), hu (Hungarian), vi (Vietnamese)
-language: en
+language: es
 
 # Enables maintenance mode.
 maintenance-enabled: false
@@ -44,14 +44,14 @@ ping-message:
   #    - "<gold>We're currently preparing the release, come back soon!"
   messages:
     default:
-    - <red>Currently under maintenance<br><gradient:#fbffc2:#0fffff>We will be back soon!
+    - '                     <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21><br>                    <gray>ᴇɴ ᴍᴀɴᴛᴇɴɪᴍɪᴇɴᴛᴏ'
   # If set to true and an endtimer is currently running, a message from this pool will be chosen
   # instead of the ones above, so you can have different messages for when an endtimer is running/not running.
   enable-timer-specific-messages: true
   # If running an endtimer, the time left can be displayed by including '%TIMER%' in a ping message.
   timer-messages:
     default:
-    - <red>Currently under maintenance<br><gradient:#fbffc2:#fffff>Come back in:</gradient> <color:#aa55ee>%TIMER%
+    - '                     <#a51b21>✠ <white>ᴅʀɪᴍᴛɪᴍ</white> ꜱᴍᴘ ✠</#a51b21><br>                 <gray>ᴠᴏʟᴠᴇᴍᴏꜱ ᴇɴ <white>%TIMER%'
 
 # If enabled, the message below will be shown in the top right corner of the server in the server list, where the player count would normally be displayed.
 # Same as the ping-message, you can define messages for different modes.
@@ -60,11 +60,11 @@ ping-message:
 player-count-message:
   enabled: true
   messages:
-    default: <dark_red>Maintenance
+    default: <red>Mantenimiento
   # If set to true and an endtimer is currently running, the timer message will be used instead of the normal one.
   enable-timer-specific-message: false
   timer-messages:
-    default: '<dark_red>Come back in: <yellow>%TIMER%'
+    default: <red>Volvemos en <white>%TIMER%
 
 # Is shown when you move your mouse above the text in the top right corner of the server in the server list, where the player count would normally be displayed.
 # Same as the ping-message, you can define messages for different modes.
@@ -72,11 +72,11 @@ player-count-message:
 player-list-hover-message:
   enabled: true
   messages:
-    default: <red>Currently under<br><red>maintenance
+    default: <gray>El servidor está en mantenimiento,<br><gray>vuelve más tarde.
   # If set to true and an endtimer is currently running, the timer message will be used instead of the normal one.
   enable-timer-specific-message: false
   timer-messages:
-    default: <red>Come back in:<br><red><yellow>%TIMER%
+    default: <gray>Volvemos en <white>%TIMER%
 
 # Any extra commands inside the arrays will be executed when maintenance is enabled/disabled.
 # Example: commands-on-maintenance-enable: ["say hello!", "stop"]
@@ -84,7 +84,7 @@ commands-on-maintenance-enable: []
 commands-on-maintenance-disable: []
 
 # If set to true, the server icon will be changed to the 'maintenance-icon.png' file in the plugin's folder during maintenance.
-custom-maintenance-icon: false
+custom-maintenance-icon: true
 
 # If set to true, players with the 'maintenance.joinnotification' permission will receive a message,
 # that a player tried to join the server while maintenance is enabled.

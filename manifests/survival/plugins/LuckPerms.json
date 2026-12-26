@@ -11,9 +11,18 @@
       "to": "git"
     },
     {
+      "path": "plugins/LuckPerms/yaml-storage/groups/**",
+      "to": "git",
+      "note": "the ranks; which player has each one stays in the database"
+    },
+    {
+      "path": "plugins/LuckPerms/yaml-storage/tracks/**",
+      "to": "git"
+    },
+    {
       "path": "plugins/LuckPerms/**",
       "to": "ignore",
-      "note": "H2 database and downloaded translations"
+      "note": "H2 database with the players, and downloaded translations"
     }
   ]
 }

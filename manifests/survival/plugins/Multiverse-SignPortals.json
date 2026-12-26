@@ -1,5 +1,10 @@
 {
   "$schema": "../../../schema/manifest.schema.json",
   "manifestVersion": 1,
-  "rules": []
+  "rules": [
+    {
+      "path": "plugins/Multiverse-SignPortals/**",
+      "to": "ignore"
+    }
+  ]
 }

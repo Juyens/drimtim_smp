@@ -181,12 +181,12 @@ data:
 # - The connection options above still have to be correct for each type here.
 split-storage:
   # Don't touch this if you don't want to use split storage!
-  enabled: false
+  enabled: true
   methods:
     # These options don't need to be modified if split storage isn't enabled.
     user: h2
-    group: h2
-    track: h2
+    group: yaml
+    track: yaml
     uuid: h2
     log: h2
 

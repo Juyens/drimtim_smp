@@ -1,0 +1,9 @@
+name: admin
+permissions:
+- weight.300
+- '*'
+parents:
+- default
+prefixes:
+- '&c[Admin]':
+    priority: 300

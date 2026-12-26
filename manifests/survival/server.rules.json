@@ -31,6 +31,10 @@
       "to": "git"
     },
     {
+      "path": "run.sh",
+      "to": "git"
+    },
+    {
       "path": "config/**",
       "to": "git"
     },

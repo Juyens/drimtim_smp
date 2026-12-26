@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/worlds.schema.json",
+  "worldsVersion": 1,
+  "worlds": [
+    {
+      "name": "hub",
+      "world": ["dimensions/minecraft/hub"],
+      "files": ["plugins/WorldGuard/worlds/hub/regions.yml"],
+      "note": "built on the local server; its regions are edited there too"
+    },
+    {
+      "name": "limbo",
+      "world": ["dimensions/minecraft/limbo"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/voicechat/voicechat-server.properties",
+      "to": "git"
+    },
+    {
+      "path": "plugins/voicechat/**",
+      "to": "ignore"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/LibreLogin/config.conf",
+      "to": "git"
+    },
+    {
+      "path": "plugins/LibreLogin/messages.conf",
+      "to": "git"
+    },
+    {
+      "path": "plugins/LibreLogin/**",
+      "to": "ignore",
+      "note": "User database with password hashes, and downloaded libraries"
+    }
+  ]
+}
