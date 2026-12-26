@@ -242,7 +242,7 @@ minecraft:overworld:
     environment: normal
     generator-settings: ''
     legacy-world-name: world
-    seed: -8199257667196335872
+    seed: 3629494724691981663
   version: 1.3
 minecraft:the_end:
   adjust-spawn: true
@@ -324,7 +324,7 @@ minecraft:the_end:
     environment: the_end
     generator-settings: ''
     legacy-world-name: world_the_end
-    seed: -8199257667196335872
+    seed: 3629494724691981663
   version: 1.3
 minecraft:the_nether:
   adjust-spawn: true
@@ -406,5 +406,5 @@ minecraft:the_nether:
     environment: nether
     generator-settings: ''
     legacy-world-name: world_nether
-    seed: -8199257667196335872
+    seed: 3629494724691981663
   version: 1.3
