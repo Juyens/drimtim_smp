@@ -165,6 +165,7 @@
 !/whitelist.json
 !/ops.json
 !/config/**
+!/run.sh
 !/run.bat
 !/eula.txt
 !/wepif.yml
