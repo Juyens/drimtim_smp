@@ -142,6 +142,8 @@
 !/plugins/Maintenance/language-en.yml
 !/plugins/Maintenance/config.yml
 /plugins/LuckPerms/**
+!/plugins/LuckPerms/yaml-storage/tracks/**
+!/plugins/LuckPerms/yaml-storage/groups/**
 !/plugins/LuckPerms/contexts.json
 !/plugins/LuckPerms/config.yml
 /plugins/FastAsyncWorldEdit/**

@@ -1,0 +1,10 @@
+name: builder
+permissions:
+- weight.100
+- sunlight.chat.channel.hear.staff
+- sunlight.chat.channel.speak.staff
+parents:
+- default
+prefixes:
+- '&6[Builder]':
+    priority: 100

@@ -1,0 +1,25 @@
+name: default
+permissions:
+- r=sunlight\.chat\.mention\.(?!(all|\*)$).+
+- sunlight.backlocation.command.back
+- sunlight.backlocation.command.deathback
+- sunlight.chat.command.conversations.reply
+- sunlight.chat.command.conversations.send
+- sunlight.chat.command.me
+- sunlight.homes.command.homes.delete
+- sunlight.homes.command.homes.list
+- sunlight.homes.command.homes.root
+- sunlight.homes.command.homes.set
+- sunlight.homes.command.homes.teleport
+- sunlight.ptp.command.accept
+- sunlight.ptp.command.decline
+- sunlight.ptp.command.invite
+- sunlight.ptp.command.request
+- sunlight.ptp.command.root
+- sunlight.ptp.command.toggle
+- sunlight.warps.command.warps.list
+- sunlight.warps.command.warps.root
+- sunlight.warps.command.warps.teleport
+prefixes:
+- <soft_blue>[User]</soft_blue>:
+    priority: 10
