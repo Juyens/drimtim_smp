@@ -334,6 +334,18 @@
       "path": "plugins/SMPChatColors-1.0.0.jar",
       "version": "1.0.0",
       "sha256": "64133384e5d73e5279272d12915173af222fb744293519966f40294db41bfde2"
+    },
+    {
+      "name": "Oraxen",
+      "path": "plugins/oraxen-1.222.1.jar",
+      "version": "1.222.1",
+      "sha256": "e8ca597eacfe4b93742c3389dcffe4a9b9ef912b65f2149b414e2e83fc58be25"
+    },
+    {
+      "name": "CustomNameplates",
+      "path": "plugins/CustomNameplates-Bukkit-3.0.46.jar",
+      "version": "3.0.46",
+      "sha256": "91214d9cfd5237b081df52e02b347d934520dfe5351f0ce4062d4c0c855e0745"
     }
   ]
 }
