@@ -58,7 +58,7 @@ resourcePackRerouting: ''
 # stored once and the files carry no layout whitespace. FreeMinecraftModels model parts, which
 # only armor stands wear, share one plain inventory icon there instead of one picture each.
 # Changing this setting changes the packs once, so players download them one more time.
-optimizeResourcePack: true
+optimizeResourcePack: false
 # Re-encodes long soundtracks in the Java resource pack at a lower quality, which makes the
 # download smaller. In a blind listening test the result could not be told from the original.
 # Only stereo tracks of ten seconds or longer are touched, and only when that saves a tenth or

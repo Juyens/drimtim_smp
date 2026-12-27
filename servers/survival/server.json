@@ -155,10 +155,10 @@
     },
     {
       "name": "BetterModel",
-      "path": "plugins/bettermodel-3.9.0-SNAPSHOT-564-paper.jar",
-      "version": "3.9.0-SNAPSHOT-564",
-      "sha256": "1db5ba4eef4128dff4a9a33ca52d261e59b59eceb4b646199445a5189b9f7c93",
-      "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/ywpBxita/bettermodel-3.9.0-SNAPSHOT-564-paper.jar"
+      "path": "plugins/bettermodel-3.9.0-paper.jar",
+      "version": "3.9.0",
+      "sha256": "d562d9636364a42447060acfe44de8fab47b158f072fcce6b0a4c8da47b7bc92",
+      "url": "https://cdn.modrinth.com/data/4h8rX3rt/versions/FdCNwdpK/bettermodel-3.9.0-paper.jar"
     },
     {
       "name": "Citizens",
@@ -334,6 +334,24 @@
       "path": "plugins/SMPChatColors-1.0.0.jar",
       "version": "1.0.0",
       "sha256": "64133384e5d73e5279272d12915173af222fb744293519966f40294db41bfde2"
+    },
+    {
+      "name": "Oraxen",
+      "path": "plugins/oraxen-1.222.1.jar",
+      "version": "1.222.1",
+      "sha256": "e8ca597eacfe4b93742c3389dcffe4a9b9ef912b65f2149b414e2e83fc58be25"
+    },
+    {
+      "name": "CustomNameplates",
+      "path": "plugins/CustomNameplates-Bukkit-3.0.46.jar",
+      "version": "3.0.46",
+      "sha256": "91214d9cfd5237b081df52e02b347d934520dfe5351f0ce4062d4c0c855e0745"
+    },
+    {
+      "name": "CustomCrops",
+      "path": "plugins/CustomCrops-3.6.59.jar",
+      "version": "3.6.59",
+      "sha256": "b4c30ba732d64d81b5b9286c0a41ce8305d7a017d2ca319b6b29afaeae306d07"
     }
   ]
 }

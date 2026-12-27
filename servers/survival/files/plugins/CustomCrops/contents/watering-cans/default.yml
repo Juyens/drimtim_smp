@@ -1,0 +1,58 @@
+watering_can:
+  item: watering_can
+  capacity: 3
+  water: 1
+  effective-range:
+    width: 1
+    length: 1
+  fill-method:
+    method_1:
+      target: WATER
+      amount: 1
+  pot-whitelist:
+  - default
+  sprinkler-whitelist: []
+  dynamic-lore:
+    enable: true
+    lore:
+    - '<aqua>Agua: {water_bar}'
+    - <gray>Clic derecho en agua para rellenar.
+  water-bar:
+    left: '['
+    full: '|'
+    empty: .
+    right: ']'
+  events:
+    no_water:
+      sound_action:
+        type: sound
+        value:
+          key: minecraft:item.bundle.insert
+          source: player
+          volume: 1
+          pitch: 1
+      actionbar_action:
+        type: actionbar
+        value: <red>La regadera esta vacia.
+    consume_water:
+      sound_action:
+        type: sound
+        value:
+          key: minecraft:block.water.ambient
+          source: player
+          volume: 1
+          pitch: 1
+      actionbar_action:
+        type: actionbar
+        value: '<aqua>Agua: {water_bar}'
+    add_water:
+      sound_action:
+        type: sound
+        value:
+          key: minecraft:item.bucket.empty
+          source: player
+          volume: 1
+          pitch: 1
+      actionbar_action:
+        type: actionbar
+        value: '<aqua>Agua: {water_bar}'
