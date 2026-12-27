@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/Oraxen/settings.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/items/calaverita_fire_mage.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/fire_mage_leggings.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid_leggings/fire_mage_leggings.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/fire_mage_leggings_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/**",
+      "to": "ignore"
+    }
+  ]
+}

@@ -15,6 +15,10 @@
       "to": "git"
     },
     {
+      "path": "plugins/ExecutableItems/items/test-armor-model.yml",
+      "to": "git"
+    },
+    {
       "path": "plugins/ExecutableItems/**",
       "to": "ignore",
       "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
