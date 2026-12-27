@@ -1,0 +1,5 @@
+isEnabled: true
+pluginName: CustomNameplates
+localPath: CustomNameplates/resourcepack.zip
+zips: true
+cluster: false

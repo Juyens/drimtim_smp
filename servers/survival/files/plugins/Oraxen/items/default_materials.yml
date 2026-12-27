@@ -1,0 +1,102 @@
+# Restored Oraxen examples. Items with unavailable art reference vanilla textures.
+amethyst:
+  name: <gradient:#4B36B1:#6699FF>Amethyst
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - minecraft:item/amethyst_shard
+ruby:
+  name: <gradient:#FA7CBB:#F14658>Ruby
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - minecraft:item/redstone
+onyx:
+  name: <#6f737d>Onyx
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - minecraft:item/echo_shard
+orax:
+  name: <gradient:#3685EC:#72C1E4>Orax
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - minecraft:item/quartz
+miner_sandwitch:
+  name: <gradient:#F69D84:#FAD98D>Miner's sandwitch
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - minecraft:item/cooked_chicken
+  components:
+    food:
+      nutrition: 8
+      saturation: 12.8
+      can_always_eat: true
+    consumable:
+      consume_seconds: 5
+      animation: eat
+      sound: entity.generic.eat
+      has_consume_particles: true
+      on_consume_effects:
+      - type: apply_effects
+        effects:
+          minecraft:haste:
+            duration: 3600
+            amplifier: 0
+            ambient: true
+            show_particles: true
+            show_icon: true
+        probability: 1.0
+example_sword:
+  name: <gradient:#FA7CBB:#F14658><bold>My Custom Sword
+  material: WOODEN_SWORD
+  injectId: false
+  ItemFlags:
+  - HIDE_ENCHANTS
+  - HIDE_ATTRIBUTES
+  - HIDE_UNBREAKABLE
+  - HIDE_DESTROYS
+  - HIDE_PLACED_ON
+  - HIDE_POTION_EFFECTS
+  PersistentData:
+  - key: test:hello
+    type: STRING
+    value: Here is a value
+  AttributeModifiers:
+  - attribute: MOVEMENT_SPEED
+    amount: 0.1
+    operation: 0
+    slot: HAND
+  Enchantments:
+    protection: 4
+    flame: 34
+    sharpness: 18
+  mechanics:
+    misc:
+      prevent_renaming: true
+  components:
+    durability: 10
+example_potion:
+  name: <#6f737d>Wither Potion
+  material: SPLASH_POTION
+  injectId: false
+  color: 34, 0, 10
+  PotionEffects:
+  - type: wither
+    duration: 200
+    amplifier: 2
+    ambient: false
+    particles: true
+    icon: true

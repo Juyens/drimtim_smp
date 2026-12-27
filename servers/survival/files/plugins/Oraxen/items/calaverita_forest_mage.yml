@@ -1,0 +1,48 @@
+forest_mage_helmet:
+  name: <gradient:#397e43:#d4f196>Forest Mage Helmet</gradient>
+  material: COPPER_HELMET
+  components:
+    equippable:
+      slot: HEAD
+      model: calaverita:forest_mage_helmet
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/forest_mage_helmet_icon
+forest_mage_chestplate:
+  name: <gradient:#397e43:#d4f196>Forest Mage Chestplate</gradient>
+  material: COPPER_CHESTPLATE
+  components:
+    equippable:
+      slot: CHEST
+      model: calaverita:forest_mage_chestplate
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/forest_mage_chestplate_icon
+forest_mage_leggings:
+  name: <gradient:#397e43:#d4f196>Forest Mage Leggings</gradient>
+  material: COPPER_LEGGINGS
+  components:
+    equippable:
+      slot: LEGS
+      model: calaverita:forest_mage_leggings
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/forest_mage_leggings_icon
+forest_mage_boots:
+  name: <gradient:#397e43:#d4f196>Forest Mage Boots</gradient>
+  material: COPPER_BOOTS
+  components:
+    equippable:
+      slot: FEET
+      model: calaverita:forest_mage_boots
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/forest_mage_boots_icon

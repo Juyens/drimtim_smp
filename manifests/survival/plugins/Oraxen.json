@@ -23,6 +23,250 @@
       "to": "bucket"
     },
     {
+      "path": "plugins/Oraxen/pack/textures/calaverita/ui/drimtim.png",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/default/armors/magic_elytra.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/default/armors/magic_elytra_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/lang/en_us.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/lang/global.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/glyphs/interface.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/recipes/furnace.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/items/default_gear.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/items/default_flowers.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/items/default_ores.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/items/default_materials.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/playbox_custom_crops/**",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/items/playbox_crops.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/fire_mage_helmet.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/fire_mage_helmet.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/fire_mage_helmet_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/fire_mage_chestplate.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/fire_mage_chestplate.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/fire_mage_chestplate_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/fire_mage_boots.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/fire_mage_boots.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/fire_mage_boots_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/items/calaverita_forest_mage.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/forest_mage_helmet.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/forest_mage_helmet.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/forest_mage_helmet_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/forest_mage_chestplate.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/forest_mage_chestplate.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/forest_mage_chestplate_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/forest_mage_leggings.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid_leggings/forest_mage_leggings.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/forest_mage_leggings_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/forest_mage_boots.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/forest_mage_boots.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/forest_mage_boots_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/items/calaverita_soul_mage.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/soul_mage_helmet.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/soul_mage_helmet.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/soul_mage_helmet_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/soul_mage_chestplate.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/soul_mage_chestplate.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/soul_mage_chestplate_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/soul_mage_leggings.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid_leggings/soul_mage_leggings.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/soul_mage_leggings_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/soul_mage_boots.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/soul_mage_boots.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/soul_mage_boots_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/items/calaverita_cosmic_mage.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/cosmic_mage_helmet.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/cosmic_mage_helmet.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/cosmic_mage_helmet_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/cosmic_mage_chestplate.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/cosmic_mage_chestplate.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/cosmic_mage_chestplate_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/cosmic_mage_leggings.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid_leggings/cosmic_mage_leggings.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/cosmic_mage_leggings_icon.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/equipment/cosmic_mage_boots.json",
+      "to": "git"
+    },
+    {
+      "path": "plugins/Oraxen/pack/assets/calaverita/textures/entity/equipment/humanoid/cosmic_mage_boots.png",
+      "to": "bucket"
+    },
+    {
+      "path": "plugins/Oraxen/pack/textures/calaverita/armor/cosmic_mage_boots_icon.png",
+      "to": "bucket"
+    },
+    {
       "path": "plugins/Oraxen/**",
       "to": "ignore"
     }

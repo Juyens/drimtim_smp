@@ -1,0 +1,48 @@
+cosmic_mage_helmet:
+  name: <gradient:#543487:#dfadfd>Cosmic Mage Helmet</gradient>
+  material: COPPER_HELMET
+  components:
+    equippable:
+      slot: HEAD
+      model: calaverita:cosmic_mage_helmet
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/cosmic_mage_helmet_icon
+cosmic_mage_chestplate:
+  name: <gradient:#543487:#dfadfd>Cosmic Mage Chestplate</gradient>
+  material: COPPER_CHESTPLATE
+  components:
+    equippable:
+      slot: CHEST
+      model: calaverita:cosmic_mage_chestplate
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/cosmic_mage_chestplate_icon
+cosmic_mage_leggings:
+  name: <gradient:#543487:#dfadfd>Cosmic Mage Leggings</gradient>
+  material: COPPER_LEGGINGS
+  components:
+    equippable:
+      slot: LEGS
+      model: calaverita:cosmic_mage_leggings
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/cosmic_mage_leggings_icon
+cosmic_mage_boots:
+  name: <gradient:#543487:#dfadfd>Cosmic Mage Boots</gradient>
+  material: COPPER_BOOTS
+  components:
+    equippable:
+      slot: FEET
+      model: calaverita:cosmic_mage_boots
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/cosmic_mage_boots_icon

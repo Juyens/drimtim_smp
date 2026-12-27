@@ -1,0 +1,111 @@
+# Restored Oraxen examples. Items with unavailable art reference vanilla textures.
+obsidian_pickaxe:
+  name: <gradient:#4B36B1:#6699FF>Obsidian Pickaxe
+  material: IRON_PICKAXE
+  lore:
+  - <#6f737d>» <#D5D6D8>Ludicrous durability
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/netherite_pickaxe
+  components:
+    durability: 15000
+emerald_hammer:
+  name: <gradient:#89E59D:#37C6BA>Emerald Hammer
+  material: DIAMOND_PICKAXE
+  lore:
+  - <#6f737d>» <#D5D6D8>Break 3x3 blocks
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/iron_axe
+  mechanics:
+    mining:
+      radius: 1
+      depth: 1
+amethyst_hammer:
+  name: <gradient:#4B36B1:#6699FF>Amethyst Hammer
+  material: DIAMOND_PICKAXE
+  lore:
+  - <#6f737d>» <#D5D6D8>Break 3x3x2 blocks
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/amethyst_shard
+  mechanics:
+    mining:
+      radius: 1
+      depth: 2
+iron_serpe:
+  name: <#D5D6D8>Iron Serpe
+  material: WOODEN_HOE
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/iron_hoe
+  mechanics:
+    harvesting:
+      cooldown: 10000
+      radius: 5
+      height: 3
+obsidian_sword:
+  name: <gradient:#4B36B1:#6699FF>Obsidian Sword
+  material: DIAMOND_SWORD
+  lore:
+  - <#6f737d>» <#D5D6D8>Ludicrous durability
+  AttributeModifiers:
+  - attribute: ATTACK_DAMAGE
+    amount: 6
+    operation: 0
+    slot: HAND
+  - attribute: ATTACK_SPEED
+    amount: 1.6
+    operation: 0
+    slot: HAND
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/netherite_sword
+  components:
+    durability: 10000
+glass_sword:
+  name: <#D5D6D8>Glass Sword
+  material: DIAMOND_SWORD
+  lore:
+  - <#6f737d>» <#D5D6D8>Fragile
+  AttributeModifiers:
+  - attribute: ATTACK_DAMAGE
+    amount: 10
+    operation: 0
+    slot: HAND
+  - attribute: ATTACK_SPEED
+    amount: 1.6
+    operation: 0
+    slot: HAND
+  pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - minecraft:item/diamond_sword
+  components:
+    durability: 8
+magic_elytra:
+  name: <gradient:#9B59B6:#5B6BBF:#1A237E>Magic Elytra</gradient>
+  material: ELYTRA
+  components:
+    max_stack_size: 1
+    equippable:
+      slot: CHEST
+      model: oraxen:magic_elytra
+    durability:
+      value: 320
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - default/armors/magic_elytra_icon

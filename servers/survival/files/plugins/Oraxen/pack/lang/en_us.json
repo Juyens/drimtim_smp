@@ -1,0 +1,9 @@
+{
+  "connect.joining": "",
+  "menu.disconnect": "Salir del SMP<shift:-48><white><glyph:menu_banner><shift:15>",
+  "menu.returnToGame": "Volver al SMP",
+  "menu.game": "<glyph:logo>",
+  "item.dyed": "",
+  "container.inventory": " Inventory",
+  "resourcePack.server.name": "Vanilla Mod"
+}

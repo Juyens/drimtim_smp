@@ -1,0 +1,318 @@
+pot:
+  material: PAPER
+  name: <white>Pot
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:pot
+  mechanics:
+    block:
+      type: FULL
+      custom-variation: 35
+      appearance:
+        model: playbox_custom_crops:pot
+      block-sounds:
+        place-sound: block.wood.place
+        break-sound: block.wood.break
+      breaking:
+      - else: null
+        hardness: 4
+        drops:
+        - item: pot
+          probability: 1.0
+watered_pot:
+  material: PAPER
+  name: <white>Watered Pot
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:watered_pot
+  mechanics:
+    block:
+      type: FULL
+      custom-variation: 36
+      appearance:
+        model: playbox_custom_crops:watered_pot
+      block-sounds:
+        place-sound: block.wood.place
+        break-sound: block.wood.break
+      breaking:
+      - else: null
+        hardness: 4
+        drops:
+        - item: pot
+          probability: 1.0
+watering_can:
+  material: GOLDEN_HORSE_ARMOR
+  name: <white>Watering Can
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:watering_can
+corn_seeds:
+  material: PAPER
+  name: <white>Corn Seed
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn_seeds
+corn_1star:
+  material: BEETROOT
+  name: <white>Corn
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn
+corn_2star:
+  material: BEETROOT
+  name: <white>Corn
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn
+corn_3star:
+  material: BEETROOT
+  name: <white>Corn
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn
+corn_stage_1:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn_stage_1
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 40
+      appearance:
+        model: playbox_custom_crops:corn/corn_stage_1
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+corn_stage_2:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn_stage_2
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 41
+      appearance:
+        model: playbox_custom_crops:corn/corn_stage_2
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+corn_stage_3:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn_stage_3
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 42
+      appearance:
+        model: playbox_custom_crops:corn/corn_stage_3
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+corn_stage_4:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:corn/corn_stage_4
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 43
+      appearance:
+        model: playbox_custom_crops:corn/corn_stage_4
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+strawberry_seeds:
+  material: PAPER
+  name: <white>Strawberry Seed
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry_seeds
+strawberry_1star:
+  material: BAKED_POTATO
+  name: <white>Strawberry
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry
+strawberry_2star:
+  material: BAKED_POTATO
+  name: <white>Strawberry
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry
+strawberry_3star:
+  material: BAKED_POTATO
+  name: <white>Strawberry
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry
+strawberry_stage_1:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry_stage_1
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 73
+      appearance:
+        model: playbox_custom_crops:strawberry/strawberry_stage_1
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+strawberry_stage_2:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry_stage_2
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 74
+      appearance:
+        model: playbox_custom_crops:strawberry/strawberry_stage_2
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+strawberry_stage_3:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:strawberry/strawberry_stage_3
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 75
+      appearance:
+        model: playbox_custom_crops:strawberry/strawberry_stage_3
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+tomato_seeds:
+  material: PAPER
+  name: <white>Tomato Seed
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato_seeds
+tomato_1star:
+  material: BAKED_POTATO
+  name: <white>Tomato
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato
+tomato_2star:
+  material: BAKED_POTATO
+  name: <white>Tomato
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato
+tomato_3star:
+  material: BAKED_POTATO
+  name: <white>Tomato
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato
+tomato_stage_1:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato_stage_1
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 76
+      appearance:
+        model: playbox_custom_crops:tomato/tomato_stage_1
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+tomato_stage_2:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato_stage_2
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 77
+      appearance:
+        model: playbox_custom_crops:tomato/tomato_stage_2
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+tomato_stage_3:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato_stage_3
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 78
+      appearance:
+        model: playbox_custom_crops:tomato/tomato_stage_3
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
+tomato_stage_4:
+  material: PAPER
+  pack:
+    generate_model: false
+    model: playbox_custom_crops:tomato/tomato_stage_4
+  mechanics:
+    block:
+      type: STRING
+      custom-variation: 79
+      appearance:
+        model: playbox_custom_crops:tomato/tomato_stage_4
+      block-sounds:
+        place-sound: block.crop.plant
+        break-sound: block.crop.break
+      breaking:
+      - else: null
+        hardness: 2
+        drops: []
