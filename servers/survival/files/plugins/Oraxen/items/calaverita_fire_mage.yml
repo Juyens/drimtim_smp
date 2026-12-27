@@ -1,0 +1,12 @@
+fire_mage_leggings:
+  name: '<gradient:#8a231c:#e9a653>Fire Mage Leggings</gradient>'
+  material: COPPER_LEGGINGS
+  components:
+    equippable:
+      slot: LEGS
+      model: calaverita:fire_mage_leggings
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+      - calaverita/armor/fire_mage_leggings_icon

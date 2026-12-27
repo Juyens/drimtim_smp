@@ -15,6 +15,10 @@
       "to": "git"
     },
     {
+      "path": "plugins/ResourcePackManager/compatible_plugins/oraxen.yml",
+      "to": "git"
+    },
+    {
       "path": "plugins/ResourcePackManager/**",
       "to": "ignore",
       "note": "Generated packs, caches and default integrations"
