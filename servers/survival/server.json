@@ -346,6 +346,12 @@
       "path": "plugins/CustomNameplates-Bukkit-3.0.46.jar",
       "version": "3.0.46",
       "sha256": "91214d9cfd5237b081df52e02b347d934520dfe5351f0ce4062d4c0c855e0745"
+    },
+    {
+      "name": "CustomCrops",
+      "path": "plugins/CustomCrops-3.6.59.jar",
+      "version": "3.6.59",
+      "sha256": "b4c30ba732d64d81b5b9286c0a41ce8305d7a017d2ca319b6b29afaeae306d07"
     }
   ]
 }

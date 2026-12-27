@@ -1,5 +1,5 @@
 fire_mage_leggings:
-  name: '<gradient:#8a231c:#e9a653>Fire Mage Leggings</gradient>'
+  name: <gradient:#8a231c:#e9a653>Fire Mage Leggings</gradient>
   material: COPPER_LEGGINGS
   components:
     equippable:
@@ -9,4 +9,40 @@ fire_mage_leggings:
     generate_model: true
     parent_model: item/generated
     textures:
-      - calaverita/armor/fire_mage_leggings_icon
+    - calaverita/armor/fire_mage_leggings_icon
+fire_mage_helmet:
+  name: <gradient:#8a231c:#e9a653>Fire Mage Helmet</gradient>
+  material: COPPER_HELMET
+  components:
+    equippable:
+      slot: HEAD
+      model: calaverita:fire_mage_helmet
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/fire_mage_helmet_icon
+fire_mage_chestplate:
+  name: <gradient:#8a231c:#e9a653>Fire Mage Chestplate</gradient>
+  material: COPPER_CHESTPLATE
+  components:
+    equippable:
+      slot: CHEST
+      model: calaverita:fire_mage_chestplate
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/fire_mage_chestplate_icon
+fire_mage_boots:
+  name: <gradient:#8a231c:#e9a653>Fire Mage Boots</gradient>
+  material: COPPER_BOOTS
+  components:
+    equippable:
+      slot: FEET
+      model: calaverita:fire_mage_boots
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/fire_mage_boots_icon

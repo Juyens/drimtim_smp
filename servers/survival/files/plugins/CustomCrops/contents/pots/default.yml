@@ -1,0 +1,47 @@
+default:
+  max-water-storage: 5
+  base:
+    dry: pot
+    wet: watered_pot
+  absorb-rainwater: true
+  absorb-nearby-water: false
+  max-fertilizers: 1
+  fertilized-pots:
+    enable: false
+  fill-method:
+    method_1:
+      item: WATER_BUCKET
+      return: BUCKET
+      amount: 3
+      actions:
+        sound_action:
+          type: sound
+          value:
+            source: player
+            key: minecraft:item.bucket.fill
+            volume: 1
+            pitch: 1
+        swing_hand_action:
+          type: swing-hand
+          value: true
+    method_2:
+      item: POTION
+      return: GLASS_BOTTLE
+      amount: 1
+      actions:
+        sound_action:
+          type: sound
+          value:
+            source: player
+            key: minecraft:item.bottle.fill
+            volume: 1
+            pitch: 1
+        swing_hand_action:
+          type: swing-hand
+          value: true
+  water-bar:
+    left: '['
+    full: '|'
+    empty: .
+    right: ']'
+  events: {}

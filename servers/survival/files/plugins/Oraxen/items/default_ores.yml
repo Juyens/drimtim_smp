@@ -1,0 +1,145 @@
+# Restored Oraxen examples. Items with unavailable art reference vanilla textures.
+amethyst_ore:
+  name: <gradient:#4B36B1:#6699FF>Amethyst Ore
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: block/cube_all
+    textures:
+    - minecraft:block/amethyst_block
+  mechanics:
+    block:
+      type: FULL
+      block-sounds:
+        break-sound: block.stone.break
+        place-sound: block.stone.place
+      custom-variation: 1
+      appearance:
+        model: amethyst_ore
+      breaking:
+      - when:
+        - minecraft:iron_pickaxe
+        - minecraft:golden_pickaxe
+        - minecraft:diamond_pickaxe
+        - minecraft:netherite_pickaxe
+        hardness: 4
+        drops:
+        - item: amethyst
+          probability: 1.0
+          fortune: 1.0
+        durability:
+          add: 0
+          remove: 1
+      - else: null
+        hardness: 6
+        durability:
+          add: 0
+          remove: 2
+ruby_ore:
+  name: <gradient:#FA7CBB:#F14658>Ruby Ore
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: block/cube_all
+    textures:
+    - minecraft:block/redstone_ore
+  mechanics:
+    block:
+      type: FULL
+      block-sounds:
+        break-sound: block.stone.break
+        place-sound: block.stone.place
+      custom-variation: 2
+      appearance:
+        model: ruby_ore
+      breaking:
+      - when:
+        - minecraft:iron_pickaxe
+        - minecraft:golden_pickaxe
+        - minecraft:diamond_pickaxe
+        - minecraft:netherite_pickaxe
+        hardness: 6
+        drops:
+        - item: ruby
+          probability: 1.0
+          fortune: 1.0
+        durability:
+          add: 0
+          remove: 1
+      - else: null
+        hardness: 8
+        durability:
+          add: 0
+          remove: 2
+onyx_ore:
+  name: <#6f737d>Onyx Ore
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: block/cube_all
+    textures:
+    - minecraft:block/deepslate_emerald_ore
+  mechanics:
+    block:
+      type: FULL
+      block-sounds:
+        break-sound: block.stone.break
+        place-sound: block.stone.place
+      custom-variation: 3
+      appearance:
+        model: onyx_ore
+      breaking:
+      - when:
+        - minecraft:iron_pickaxe
+        - minecraft:golden_pickaxe
+        - minecraft:diamond_pickaxe
+        - minecraft:netherite_pickaxe
+        hardness: 6
+        drops:
+        - item: onyx
+          probability: 1.0
+          fortune: 1.0
+        durability:
+          add: 0
+          remove: 1
+      - else: null
+        hardness: 8
+        durability:
+          add: 0
+          remove: 2
+orax_ore:
+  name: <gradient:#3685EC:#72C1E4>Orax Ore
+  material: PAPER
+  pack:
+    generate_model: true
+    parent_model: block/cube_all
+    textures:
+    - minecraft:block/nether_quartz_ore
+  mechanics:
+    block:
+      type: FULL
+      block-sounds:
+        break-sound: block.stone.break
+        place-sound: block.stone.place
+      custom-variation: 4
+      appearance:
+        model: orax_ore
+      breaking:
+      - when:
+        - minecraft:iron_pickaxe
+        - minecraft:golden_pickaxe
+        - minecraft:diamond_pickaxe
+        - minecraft:netherite_pickaxe
+        hardness: 6
+        drops:
+        - item: orax
+          probability: 1.0
+          fortune: 1.0
+        durability:
+          add: 0
+          remove: 1
+      - else: null
+        hardness: 8
+        durability:
+          add: 0
+          remove: 2
