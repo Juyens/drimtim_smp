@@ -1,0 +1,48 @@
+soul_mage_helmet:
+  name: <gradient:#175f7b:#9af6eb>Soul Mage Helmet</gradient>
+  material: COPPER_HELMET
+  components:
+    equippable:
+      slot: HEAD
+      model: calaverita:soul_mage_helmet
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/soul_mage_helmet_icon
+soul_mage_chestplate:
+  name: <gradient:#175f7b:#9af6eb>Soul Mage Chestplate</gradient>
+  material: COPPER_CHESTPLATE
+  components:
+    equippable:
+      slot: CHEST
+      model: calaverita:soul_mage_chestplate
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/soul_mage_chestplate_icon
+soul_mage_leggings:
+  name: <gradient:#175f7b:#9af6eb>Soul Mage Leggings</gradient>
+  material: COPPER_LEGGINGS
+  components:
+    equippable:
+      slot: LEGS
+      model: calaverita:soul_mage_leggings
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/soul_mage_leggings_icon
+soul_mage_boots:
+  name: <gradient:#175f7b:#9af6eb>Soul Mage Boots</gradient>
+  material: COPPER_BOOTS
+  components:
+    equippable:
+      slot: FEET
+      model: calaverita:soul_mage_boots
+  pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - calaverita/armor/soul_mage_boots_icon

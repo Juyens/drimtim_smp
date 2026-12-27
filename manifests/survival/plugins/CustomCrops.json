@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../schema/manifest.schema.json",
+  "manifestVersion": 1,
+  "rules": [
+    {
+      "path": "plugins/CustomCrops/contents/crops/default.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/CustomCrops/contents/pots/default.yml",
+      "to": "git"
+    },
+    {
+      "path": "plugins/CustomCrops/contents/watering-cans/default.yml",
+      "to": "git"
+    }
+  ]
+}

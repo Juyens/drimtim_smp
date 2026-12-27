@@ -19,6 +19,10 @@
       "to": "git"
     },
     {
+      "path": "plugins/ResourcePackManager/compatible_plugins/custom_nameplates.yml",
+      "to": "git"
+    },
+    {
       "path": "plugins/ResourcePackManager/**",
       "to": "ignore",
       "note": "Generated packs, caches and default integrations"
