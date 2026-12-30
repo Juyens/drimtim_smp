@@ -115,7 +115,7 @@ Mentions:
   #     - Ranks: List of ranks (permission group names) to which this mention is applicable. Add '*' to allow any rank.
   Special:
     all:
-      Format: <soft_aqua>@All</soft_aqua>
+      Format: <soft_aqua>@Todos</soft_aqua>
       Included-Ranks:
       - '*'
     admin:
@@ -145,7 +145,7 @@ AutoModeration:
     - tell
   Anti-Flood:
     # This feature prevents players from sending the same (or very similar) messages and commands within a (very) short period of time.
-    Enabled: true
+    Enabled: false
     Similarity:
       # The similarity trigger threshold (in %) for the Anti-Flood feature regarding messages and commands.
       # If the similarity percentage between a player's last message/command and the one they are trying to send meets or exceeds this value, the message will be blocked.
@@ -158,15 +158,7 @@ AutoModeration:
       # [Default is 500ms (0.5s)]
       Cooldown: 500
     # List of commands excluded from the Anti-Flood feature, so players can use them without all the Anti-Flood checks and restrictions.
-    Command-Whitelist:
-    - tell
-    - home
-    - delhome
-    - spawn
-    - reply
-    - warp
-    - kit
-    - sethome
+    Command-Whitelist: []
   Profanity-Filter:
     # This feature enables a filter for profanity (or any specified words) in messages and commands.
     Enabled: false
@@ -208,5 +200,5 @@ Spy:
   # - %player_world% - Player's world name.
   Info-Format:
     CHAT: <soft_red>[ChatSpy]</soft_red> <gray>[%channel_name%] %player_name%:</gray> <gray>%message%</gray>
-    COMMAND: <soft_red>[CommandSpy]</soft_red> <gray>%player_name% executed a command:</gray> <gray>%message%</gray>
+    COMMAND: <soft_red>[CommandSpy]</soft_red> <gray>%player_name% usó un comando:</gray> <gray>%message%</gray>
     SOCIAL: <soft_red>[SocialSpy]</soft_red> <gray>%player_name% ➡ %target%:</gray> <gray>%message%</gray>

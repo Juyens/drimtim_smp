@@ -12,7 +12,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:arrow
-          Display_Name: <white><b><u>Next Page</u> →</b></white>
+          Display_Name: <white><b><u>Página siguiente</u> →</b></white>
           Lore: []
           Hide_Components: true
         Actions:
@@ -24,7 +24,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:arrow
-          Display_Name: <white><b>← <u>Previous Page</u></b></white>
+          Display_Name: <white><b>← <u>Página anterior</u></b></white>
           Lore: []
           Hide_Components: true
         Actions:
@@ -49,9 +49,9 @@ Buttons:
           Hide_Components: true
           Hide_Tooltip: true
 Homes:
-  Total-Slots: 14
-  Slots-Homes: 19,20,21,22,23,24,25
-  Slots-Teleport: 28,29,30,31,32,33,34
+  Total-Slots: 3
+  Slots-Homes: 21,22,23
+  Slots-Teleport: 30,31,32
   Icon-Teleport:
     Material: minecraft:ender_pearl
     Lore: []

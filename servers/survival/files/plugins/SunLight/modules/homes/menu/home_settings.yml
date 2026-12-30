@@ -1,6 +1,6 @@
 Settings:
   MenuType: minecraft:generic_9x5
-  Title: Home Settings
+  Title: Ajustes del home
   AutoRefresh:
     Interval: 0
   PlaceholderAPI:
@@ -30,7 +30,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:spectral_arrow
-          Display_Name: <white>Back to Homes</white>
+          Display_Name: <white>Volver a los homes</white>
           Lore: []
   name:
     Slots: '19'
@@ -38,72 +38,72 @@ Buttons:
       default:
         Icon:
           Material: minecraft:name_tag
-          Display_Name: <yellow><b>Display Name</b></yellow>
+          Display_Name: <yellow><b>Nombre</b></yellow>
           Lore:
-          - '<white>» </white><gray>Current: </gray><yellow>%home_name%</yellow>'
+          - '<white>» </white><gray>Actual: </gray><yellow>%home_name%</yellow>'
           - ''
-          - <yellow>→ <u>Click to change</u></yellow>
+          - <yellow>→ <u>Clic para cambiar</u></yellow>
   type:
     Slots: '21'
     States:
       default:
         Icon:
           Material: minecraft:ender_eye
-          Display_Name: <green><b>Type</b></green>
+          Display_Name: <green><b>Tipo</b></green>
           Lore:
-          - '<white>» </white><gray>Current: </gray><green>%home_type%</green>'
+          - '<white>» </white><gray>Actual: </gray><green>%home_type%</green>'
           - ''
-          - <gray>Public homes are open for everyone.</gray>
-          - <gray>Private homes requires an invite.</gray>
+          - <gray>Los homes públicos están abiertos a todos.</gray>
+          - <gray>Los homes privados requieren invitación.</gray>
           - ''
-          - <green>→ <u>Click to toggle</u></green>
+          - <green>→ <u>Clic para cambiar</u></green>
   favorite:
     Slots: '4'
     States:
       default:
         Icon:
           Material: minecraft:nether_star
-          Display_Name: <gold><b>Favorite</b></gold>
+          Display_Name: <gold><b>Favorito</b></gold>
           Lore:
-          - '<white>» </white><gray>Favorite: </gray><gold>%home_favorite%</gold>'
+          - '<white>» </white><gray>Favorito: </gray><gold>%home_favorite%</gold>'
           - ''
-          - <gray>Favorite home is used by default</gray>
-          - <gray>in all home commands and as</gray>
-          - <gray>respawn point.</gray>
+          - <gray>El home favorito se usa por defecto</gray>
+          - <gray>en todos los comandos de home y</gray>
+          - <gray>como punto de reaparición.</gray>
           - ''
-          - <gold>→ <u>Click to toggle</u></gold>
+          - <gold>→ <u>Clic para cambiar</u></gold>
   icon:
     Slots: '23'
     States:
       default:
         Icon:
           Material: minecraft:item_frame
-          Display_Name: <yellow><b>Icon</b></yellow>
+          Display_Name: <yellow><b>Ícono</b></yellow>
           Lore:
-          - <gray>Select an icon for your home!</gray>
+          - <gray>¡Elige un ícono para tu home!</gray>
           - ''
-          - <yellow>→ <u>Click to change</u></yellow>
+          - <yellow>→ <u>Clic para cambiar</u></yellow>
   invited_players:
     Slots: '25'
     States:
       default:
         Icon:
           Material: minecraft:writable_book
-          Display_Name: <orange><b>Invited Players</b></orange>
+          Display_Name: <orange><b>Jugadores invitados</b></orange>
           Lore:
-          - '<white>» </white><gray>Players Invited: </gray><orange>%home_invited_players%</orange>'
+          - '<white>» </white><gray>Jugadores invitados: </gray><orange>%home_invited_players%</orange>'
           - ''
-          - <gray>Share your home with friends!</gray>
+          - <gray>¡Comparte tu home con amigos!</gray>
           - ''
-          - <orange>→ <u>Click to edit</u></orange>
+          - <orange>→ <u>Clic para editar</u></orange>
   delete:
     Slots: '44'
     States:
       default:
         Icon:
           Material: minecraft:barrier
-          Display_Name: <red><b>Delete Home</b></red>
+          Display_Name: <red><b>Borrar home</b></red>
           Lore:
-          - <gray>Permanently delete this home.</gray>
+          - <gray>Borra este home para siempre.</gray>
           - ''
-          - <red>→ <u>Click to delete</u></red>
+          - <red>→ <u>Clic para borrar</u></red>

@@ -1,6 +1,6 @@
 Settings:
   MenuType: minecraft:generic_9x6
-  Title: Server Warps
+  Title: Warps del servidor
   AutoRefresh:
     Interval: 0
   PlaceholderAPI:
@@ -39,7 +39,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:arrow
-          Display_Name: <white><b><u>Next Page</u> →</b></white>
+          Display_Name: <white><b><u>Página siguiente</u> →</b></white>
           Lore: []
           Hide_Components: true
         Actions:
@@ -51,7 +51,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:arrow
-          Display_Name: <white><b>← <u>Previous Page</u></b></white>
+          Display_Name: <white><b>← <u>Página anterior</u></b></white>
           Lore: []
           Hide_Components: true
         Actions:

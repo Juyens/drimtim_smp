@@ -1,6 +1,6 @@
 Settings:
   MenuType: minecraft:generic_9x4
-  Title: Icon Selection
+  Title: Elegir ícono
   AutoRefresh:
     Interval: 0
   PlaceholderAPI:
@@ -21,7 +21,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:iron_door
-          Display_Name: <white>Return</white>
+          Display_Name: <white>Volver</white>
           Lore: []
 Icons:
   Slots: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26
