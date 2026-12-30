@@ -73,7 +73,7 @@ BarIndicator:
   Enabled: true
   Teleport:
     # Sets warmup indicator title for teleport warmups.
-    Title: <white>Teleporting in <green>%time%s</green></white>
+    Title: <white>Teletransporte en <green>%time%s</green></white>
     # Sets warmup indicator color for teleport warmups.
     Color: GREEN
     # Sets warmup indicator style for teleport warmups.

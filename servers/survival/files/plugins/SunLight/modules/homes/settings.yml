@@ -4,7 +4,7 @@ Data:
 Creation:
   BedMode:
     # Sets whether or not players can use beds to set home locations.
-    Enabled: true
+    Enabled: false
     # When enabled, overrides vanilla bed respawn point mechanic.
     # Respawn point is set to the latest created/updated bed home.
     OverrideRespawn: false
@@ -15,8 +15,8 @@ Creation:
   Check_Build_Access: true
   # A list of worlds, where homes can not be created.
   World_Blacklist:
-  - another_world
-  - world_name
+  - limbo
+  - hub
   # Sets how much homes a player can create depends on their rank/permissions.
   #
   # If player is in multiple groups listed here, the greater value will be used.
@@ -45,10 +45,8 @@ Creation:
     Mode: RANK
     # Sets permission prefix for the 'PERMISSION' mode.
     Permission_Prefix: homes.amount.
-    Default_Value: 1.0
+    Default_Value: 3.0
     Values:
-      gold: 5.0
-      vip: 3.0
       admin: -1.0
 Home:
   Icon:

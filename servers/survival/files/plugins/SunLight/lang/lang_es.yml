@@ -17,8 +17,8 @@ Command:
       Z: z
       Reason: Razón
       IPorName: Nombre | Dirección
-      State: state
-      Command: command
+      State: estado
+      Command: comando
   # Por Jose :3
   Air:
     Add:
@@ -42,7 +42,7 @@ Command:
       - '[type="action_bar"]'
       - '<lgray>Perdiste <lyellow>%amount%</lyellow> ticks de aire: <lyellow>%current%</lyellow>/<lyellow>%max%</lyellow>.</lgray>'
     Root:
-      Desc: Add commands.
+      Desc: Comandos de aire.
   Anvil:
     Desc: Abrir yunque portátil.
     Target: <lgray>Se abrió el yunque portátil para <lyellow>%player_display_name%</lyellow>.</lgray>
@@ -89,7 +89,7 @@ Command:
       Notify:
       - '[sound="minecraft:block.grindstone.use;0.8;1.0"]'
       - <lgray>¡Tu <lyellow>%item%</lyellow> se ha desencantado de <lyellow>%name%</lyellow>!</lgray>
-    EmptySlot: <gray>There is no item in the <white>%player_display_name%</white>'s <soft_red>%slot%</soft_red> slot.</gray>
+    EmptySlot: <gray>No hay ningún objeto en la ranura <soft_red>%slot%</soft_red> de <white>%player_display_name%</white>.</gray>
   Enchanting:
     Desc: Abrir mesa de encantamiento portátil.
     Notify:
@@ -157,31 +157,31 @@ Command:
         - '<lgray>Para el siguiente nivel: <lyellow>%max%</lyellow></lgray>'
         - ' '
     Root:
-      Desc: Experience commands.
+      Desc: Comandos de experiencia.
     AddLevel:
-      Desc: Add XP levels.
-      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>You have added <soft_green>%value%</soft_green> XP levels to <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>You have been given <soft_green>%value%</soft_green> XP levels.</gray>'
+      Desc: Añadir niveles de XP.
+      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Agregaste <soft_green>%value%</soft_green> niveles de XP a <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Recibiste <soft_green>%value%</soft_green> niveles de XP.</gray>'
     SetLevel:
-      Desc: Set XP levels.
-      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>You have set <white>%player_display_name%</white>''s XP level to <soft_yellow>%value%</soft_yellow> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Your XP level has been set to <soft_yellow>%value%</soft_yellow>.</gray>'
+      Desc: Establecer niveles de XP.
+      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Pusiste el nivel de XP de <white>%player_display_name%</white> en <soft_yellow>%value%</soft_yellow> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Tu nivel de XP ahora es <soft_yellow>%value%</soft_yellow>.</gray>'
     RemoveLevel:
-      Desc: Remove XP levels.
-      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>You have took <soft_red>%value%</soft_red> XP levels from <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>You have been taken <soft_red>%value%</soft_red> XP levels.</gray>'
+      Desc: Quitar niveles de XP.
+      Feedback: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Quitaste <soft_red>%value%</soft_red> niveles de XP a <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.player.levelup;0.8;1.0"]<gray>Te quitaron <soft_red>%value%</soft_red> niveles de XP.</gray>'
     AddXP:
-      Desc: Add experience points.
-      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>You have added <soft_green>%value%</soft_green> XP to <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>You have been given <soft_green>%value%</soft_green> XP.</gray>'
+      Desc: Añadir puntos de experiencia.
+      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Agregaste <soft_green>%value%</soft_green> de XP a <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Recibiste <soft_green>%value%</soft_green> de XP.</gray>'
     SetXP:
-      Desc: Set experience points.
-      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>You have set <white>%player_display_name%</white>''s total XP to <soft_yellow>%value%</soft_yellow> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Your total XP has been set to <soft_yellow>%value%</soft_yellow>.</gray>'
+      Desc: Establecer puntos de experiencia.
+      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Pusiste la XP total de <white>%player_display_name%</white> en <soft_yellow>%value%</soft_yellow> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Tu XP total ahora es <soft_yellow>%value%</soft_yellow>.</gray>'
     RemoveXP:
-      Desc: Remove experience points.
-      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>You have took <soft_red>%value%</soft_red> XP from <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
-      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>You have been taken <soft_red>%value%</soft_red> XP.</gray>'
+      Desc: Quitar puntos de experiencia.
+      Feedback: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Quitaste <soft_red>%value%</soft_red> de XP a <white>%player_display_name%</white> (<yellow>%oldvalue%</yellow><dark_gray> → </dark_gray><green>%newvalue%</green>)</gray>'
+      Notify: '[sound="minecraft:entity.experience_orb.pickup;0.8;1.0"]<gray>Te quitaron <soft_red>%value%</soft_red> de XP.</gray>'
   Enderchest:
     Clear:
       Desc: Limpiar cofre ender.
@@ -213,8 +213,8 @@ Command:
         Executor:
         - '[sound="minecraft:block.ender_chest.open;0.8;1.0"]'
         - <lgray>Se abrió el cofre ender de <lyellow>%player_display_name%</lyellow>.</lgray>
-      Notify: '[sound="minecraft:block.ender_chest.open;0.8;1.0"]<gray>You have opened your <soft_purple>Ender Chest.</soft_purple></gray>'
-      Targetted: '[sound="minecraft:block.ender_chest.open;0.8;1.0"]<gray>You have opened <white>%player_display_name%</white>''s <soft_purple>Ender Chest.</soft_purple></gray>'
+      Notify: '[sound="minecraft:block.ender_chest.open;0.8;1.0"]<gray>Abriste tu <soft_purple>cofre de ender.</soft_purple></gray>'
+      Targetted: '[sound="minecraft:block.ender_chest.open;0.8;1.0"]<gray>Abriste el <soft_purple>cofre de ender</soft_purple> de <white>%player_display_name%.</white></gray>'
     Repair:
       Desc: Reparar todos los objetos del cofre ender.
       Notify:
@@ -224,25 +224,25 @@ Command:
       - '[sound="minecraft:block.anvil.use;0.8;1.0"]'
       - <lgray>¡Se repararon todos los objetos del cofre ender de <lyellow>%player_display_name%</lyellow>!</lgray>
     Hub:
-      Desc: Ender Chest commands.
+      Desc: Comandos del cofre de ender.
   Hat:
     Desc: Poner un objeto en la cabeza.
     Done:
     - '[sound="minecraft:item.armor.equip_leather;0.8;1.0"]'
     - <lgray>¡Disfruta de tu nuevo sombrero!</lgray>
-    EmptyHand: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You must hold an item in your hand to equip it!</gray>'
+    EmptyHand: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>¡Debes tener un objeto en la mano para ponértelo!</gray>'
   Fly:
     Desc: Activar/desactivar vuelo.
     Target: <lgray>Se configuró el vuelo para <lyellow>%player_display_name%</lyellow> en <lyellow>%state%</lyellow>.</lgray>
     Notify: <lgray>Vuelo <lyellow>%state%</lyellow>.</lgray>
     Root:
-      Desc: Fly commands.
+      Desc: Comandos de vuelo.
     Toggle:
-      Desc: Toggle fly.
+      Desc: Activar o desactivar el vuelo.
     'On':
-      Desc: Enable fly.
+      Desc: Activar el vuelo.
     'Off':
-      Desc: Disable fly.
+      Desc: Desactivar el vuelo.
   FlySpeed:
     Desc: Cambiar la velocidad de vuelo.
     Done:
@@ -285,7 +285,7 @@ Command:
       Target: '<lgray>Se quitaron <lyellow>%amount%</lyellow> puntos de comida a <lyellow>%player_display_name%</lyellow>. Nuevo nivel de comida: <lyellow>%current%</lyellow>.</lgray>'
       Notify: <lgray>Tu nivel de comida ha disminuido en <lyellow>%amount%</lyellow>.</lgray>
     Root:
-      Desc: Food level commands.
+      Desc: Comandos de nivel de comida.
   Grindstone:
     Desc: Abrir piedra de afilar portátil.
     Notify:
@@ -298,7 +298,7 @@ Command:
     Notify: <lgray>Tu modo de juego se ha establecido en <lyellow>%type%</lyellow>.</lgray>
     Target: <lgray>Se estableció el modo de juego <lyellow>%type%</lyellow> para <lyellow>%player_display_name%</lyellow>.</lgray>
     Root:
-      Desc: Game Mode commands.
+      Desc: Comandos de modo de juego.
   Health:
     Add:
       Desc: Añadir puntos de salud.
@@ -323,13 +323,13 @@ Command:
       Notfiy: <lgray>¡Has sido curado!</lgray>
       Info: <lgray>El jugador <lyellow>%player_display_name%</lyellow> ha sido curado.</lgray>
     Root:
-      Desc: Health commands.
+      Desc: Comandos de salud.
     Revive:
-      Feedback: '[sound="minecraft:item.totem.use;0.8;1.0"]<gray>You have been revived.</gray>'
-      Notify: '[sound="minecraft:item.totem.use;0.8;1.0"]<gray>You have revived <white>%player_display_name%</white>.</gray>'
+      Feedback: '[sound="minecraft:item.totem.use;0.8;1.0"]<gray>Has sido revivido.</gray>'
+      Notify: '[sound="minecraft:item.totem.use;0.8;1.0"]<gray>Reviviste a <white>%player_display_name%</white>.</gray>'
     TargetDead:
-      Feedback: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray><white>%player_display_name%</white>''s health can not modified, because they are dead.</gray>'
-      Notify: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can''t change your health while you are dead.</gray>'
+      Feedback: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No se puede cambiar la salud de <white>%player_display_name%</white> porque está muerto.</gray>'
+      Notify: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes cambiar tu salud mientras estás muerto.</gray>'
   Ignore:
     Add:
       Desc: Añadir jugador a la lista negra.
@@ -385,7 +385,7 @@ Command:
       - '[sound="minecraft:block.anvil.use;0.8;1.0"]'
       - <lgray>¡Se repararon todos los objetos del inventario de <lyellow>%player_display_name%</lyellow>!</lgray>
     Root:
-      Desc: Inventory management commands.
+      Desc: Comandos de inventario.
   Item:
     Amount:
       Desc: Cambiar la cantidad de objetos.
@@ -502,8 +502,8 @@ Command:
     Error:
       Nothing: <lgray>No hay jugadores en un radio de <lyellow>%radius%</lyellow> bloques.</lgray>
     Nothing:
-      Notify: <gray>There are no players in a <orange>%radius%</orange> block radius.</gray>
-      Feedback: <gray>There are no players around <white>%player_display_name%</white> in a <orange>%radius%</orange> block radius.</gray>
+      Notify: <gray>No hay jugadores en un radio de <orange>%radius%</orange> bloques.</gray>
+      Feedback: <gray>No hay jugadores cerca de <white>%player_display_name%</white> en un radio de <orange>%radius%</orange> bloques.</gray>
   Nick:
     Clear:
       Desc: Eliminar nombre personalizado.
@@ -522,12 +522,12 @@ Command:
       TooLong: <lgray>El nombre no puede tener más de <lred>%amount%</lred> caracteres.</lgray>
       TooShort: <lred>El nombre no puede tener menos de <lred>%amount%</lred> caracteres.</lred>
     Root:
-      Desc: Nick commands.
+      Desc: Comandos de nombre personalizado.
   PlayerInfo:
     Desc: Mostrar información del jugador.
     Status:
-      onTrue: <green>Online</green>
-      onFalse: <red>Offline</red>
+      onTrue: <green>En línea</green>
+      onFalse: <red>Desconectado</red>
   Skull:
     Custom:
       Desc: Crear cabeza personalizada.
@@ -535,10 +535,10 @@ Command:
     Player:
       Desc: Obtener cabeza del jugador.
       Done: <lgray>Obtuviste la cabeza de <lyellow>%player_name%</lyellow>.</lgray>
-    GetOwn: <gray>You have got a copy of your head.</gray>
-    GetOther: <gray>You have got <soft_yellow>%player_name%</soft_yellow>'s head.</gray>
-    GetCustom: <gray>You have got custom <soft_yellow>%player_name%</soft_yellow> head.</gray>
-    InvalidData: '<soft_red>Invalid skull data provided! You must provide either: <soft_yellow>Player name</soft_yellow>, a <soft_yellow>URL</soft_yellow> or <soft_yellow>Base 64</soft_yellow> value.</soft_red>'
+    GetOwn: <gray>Obtuviste una copia de tu cabeza.</gray>
+    GetOther: <gray>Obtuviste la cabeza de <soft_yellow>%player_name%</soft_yellow>.</gray>
+    GetCustom: <gray>Obtuviste la cabeza personalizada <soft_yellow>%player_name%</soft_yellow>.</gray>
+    InvalidData: <soft_red>¡Datos de cabeza no válidos! Debes indicar un <soft_yellow>nombre de jugador</soft_yellow>, una <soft_yellow>URL</soft_yellow> o un valor <soft_yellow>Base 64</soft_yellow>.</soft_red>
   Staff:
     Desc: Mostrar personal en línea.
     Empty: <lgray>No hay personal en línea.</lgray>
@@ -566,7 +566,7 @@ Command:
     Done:
     - '[prefix="false"]'
     - <lgray><lyellow>%player_display_name%</lyellow> se suicidó.</lgray>
-    Notify: <gray>You have commited suicide.</gray>
+    Notify: <gray>Te has suicidado.</gray>
   Teleport:
     Location:
       Desc: Teletransportarse a coordenadas.
@@ -585,13 +585,13 @@ Command:
       Notify:
       - '[sound="minecraft:entity.enderman.teleport;0.8;1.0"]'
       - <lgray>Fuiste invocado por <lyellow>%player_display_name%</lyellow>.</lgray>
-      Yourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can not summon <red>yourself</red>.</gray>'
+      Yourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes invocarte a <red>ti mismo</red>.</gray>'
     To:
       Desc: Teletransportarse a un jugador.
       Done:
       - '[sound="minecraft:entity.enderman.teleport;0.8;1.0"]'
       - <lgray>Teletransportarse a <lyellow>%player_display_name%</lyellow>...</lgray>
-      Yourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can not teleport to <red>yourself</red>.</gray>'
+      Yourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes teletransportarte a <red>ti mismo</red>.</gray>'
     Send:
       Desc: Teletransportar un jugador a otro.
       Target:
@@ -631,11 +631,11 @@ Command:
         Target: <lgray>Se restableció la hora de <lyellow>%player_display_name%</lyellow>.</lgray>
         Notify: <lgray>Tu hora personal se ha restablecido.</lgray>
     Root:
-      Desc: World time commands.
+      Desc: Comandos de hora del mundo.
     SetTime:
-      Desc: Set world's time to %s ticks.
+      Desc: Poner la hora del mundo en %s ticks.
     SetTicks:
-      Desc: Change time in a world.
+      Desc: Cambiar la hora de un mundo.
   Smite:
     Desc: Golpear a un jugador con un rayo.
     Target: <lgray>¡Se golpeó a <lyellow>%player_name%</lyellow> con un rayo!</lgray>
@@ -645,7 +645,7 @@ Command:
       Desc: Establecer el clima en %type%.
     Set: <lgray>Se estableció el clima en <lyellow>%type%</lyellow> en <lyellow>%world%</lyellow>.</lgray>
     Root:
-      Desc: Weather commands.
+      Desc: Comandos de clima.
   Workbench:
     Desc: Abrir banco de trabajo portátil.
     Target: <lgray>Se abrió el banco de trabajo portátil para <lyellow>%player_display_name%</lyellow>.</lgray>
@@ -659,56 +659,56 @@ Command:
     Notify: <lgray>La invisibilidad se ha establecido en <lyellow>%state%</lyellow>.</lgray>
     Target: <lgray>Se estableció la invisibilidad en <lyellow>%state%</lyellow> para <lyellow>%player_display_name%</lyellow>.</lgray>
   ArgumentName:
-    EntityType: mob type
-    Owner: owner
+    EntityType: tipo de mob
+    Owner: dueño
   Syntax:
-    InvalidEquipmentSlot: <gray><soft_red>%input%</soft_red> is not a valid equipment slot!</gray>
-    InvalidInetAddress: <gray><soft_red>%input%</soft_red> is not a valid inet address!</gray>
-    InvalidEntityType: <gray><soft_red>%input%</soft_red> is not a valid entity type!</gray>
-    InvalidMobEffect: <gray><soft_red>%input%</soft_red> is not a valid potion effect!</gray>
+    InvalidEquipmentSlot: <gray>¡<soft_red>%input%</soft_red> no es una ranura de equipo válida!</gray>
+    InvalidInetAddress: <gray>¡<soft_red>%input%</soft_red> no es una dirección IP válida!</gray>
+    InvalidEntityType: <gray>¡<soft_red>%input%</soft_red> no es un tipo de entidad válido!</gray>
+    InvalidMobEffect: <gray>¡<soft_red>%input%</soft_red> no es un efecto de poción válido!</gray>
   Disenchant:
-    Desc: Disenchant item in a slot.
-    NotEnchanted: <gray>The <soft_red>%item%</soft_red> item in the <white>%player_display_name%</white>'s <soft_red>%slot%</soft_red> slot does not contain <soft_red>%enchantment%</soft_red> enchantment to remove.</gray>
+    Desc: Desencantar el objeto de una ranura.
+    NotEnchanted: <gray>El objeto <soft_red>%item%</soft_red> de la ranura <soft_red>%slot%</soft_red> de <white>%player_display_name%</white> no tiene el encantamiento <soft_red>%enchantment%</soft_red>.</gray>
     Specific:
-      Target: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>You have removed <orange>%enchantment%</orange> from <white>%item%</white> in <white>%player_display_name%</white>''s <white>%type%</white> slot.</gray>'
-      Notify: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Your <white>%item%</white> has been disenchanted from <orange>%enchantment%</orange>.</gray>'
+      Target: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Quitaste <orange>%enchantment%</orange> de <white>%item%</white>, en la ranura <white>%type%</white> de <white>%player_display_name%</white>.</gray>'
+      Notify: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Tu <white>%item%</white> perdió <orange>%enchantment%</orange>.</gray>'
     All:
-      Target: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>You have disenchanted <white>%item%</white> in <white>%player_display_name%</white>''s <white>%type%</white> slot.</gray>'
-      Notify: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Your <white>%item%</white> has been disenchanted.</gray>'
+      Target: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Desencantaste <white>%item%</white>, en la ranura <white>%type%</white> de <white>%player_display_name%</white>.</gray>'
+      Notify: '[sound="minecraft:block.grindstone.use;0.8;1.0"]<gray>Tu <white>%item%</white> fue desencantado.</gray>'
   Ignite:
-    Desc: Ignite a player.
-    Feedback: '[sound="minecraft:entity.player.hurt_on_fire;0.8;1.0"]<gray>You have ignited <white>%player_display_name%</white> for <soft_yellow>%time%</soft_yellow></gray>'
-    Notify: '[sound="minecraft:entity.player.hurt_on_fire;0.8;1.0"]<gray>You have been ignited for <soft_red>%time%</soft_red></gray>'
+    Desc: Prender fuego a un jugador.
+    Feedback: '[sound="minecraft:entity.player.hurt_on_fire;0.8;1.0"]<gray>Prendiste fuego a <white>%player_display_name%</white> durante <soft_yellow>%time%</soft_yellow></gray>'
+    Notify: '[sound="minecraft:entity.player.hurt_on_fire;0.8;1.0"]<gray>Te prendieron fuego durante <soft_red>%time%</soft_red></gray>'
   Extinguish:
-    Desc: Extinguish a player.
-    Feedback: '[sound="minecraft:block.fire.extinguish;0.8;1.0"]<gray>You have extinguished <white>%player_display_name%</white>.</gray>'
-    Notify: '[sound="minecraft:block.fire.extinguish;0.8;1.0"]<gray>You have been extinguished.</gray>'
+    Desc: Apagar el fuego de un jugador.
+    Feedback: '[sound="minecraft:block.fire.extinguish;0.8;1.0"]<gray>Apagaste el fuego de <white>%player_display_name%</white>.</gray>'
+    Notify: '[sound="minecraft:block.fire.extinguish;0.8;1.0"]<gray>Apagaron tu fuego.</gray>'
   ForceRun:
-    Description: Force player to execute a command.
+    Description: Obligar a un jugador a ejecutar un comando.
     Forced:
-      Feedback: '<gray>You have forced <white>%player_display_name%</white> to execute: <soft_yellow>%command%</soft_yellow></gray>'
-    Immunity: <gray>Player <white>%player_display_name%</white> is immune to this command.</gray>
+      Feedback: '<gray>Obligaste a <white>%player_display_name%</white> a ejecutar: <soft_yellow>%command%</soft_yellow></gray>'
+    Immunity: <gray>El jugador <white>%player_display_name%</white> es inmune a este comando.</gray>
   ForceSay:
-    Description: Force player to say something.
+    Description: Obligar a un jugador a decir algo.
     Forced:
-      Feedback: '<gray>You have forced <white>%player_display_name%</white> to say: <soft_yellow>%text%</soft_yellow></gray>'
-    Immunity: <gray>Player <white>%player_display_name%</white> is immune to this command.</gray>
+      Feedback: '<gray>Obligaste a <white>%player_display_name%</white> a decir: <soft_yellow>%text%</soft_yellow></gray>'
+    Immunity: <gray>El jugador <white>%player_display_name%</white> es inmune a este comando.</gray>
   PlayerTime:
     Root:
-      Desc: Player time commands.
+      Desc: Comandos de hora personal.
     Set:
-      Desc: Set individual player time.
+      Desc: Establecer la hora personal de un jugador.
     SetTime:
-      Desc: Set individual player time to %s ticks.
+      Desc: Poner la hora personal de un jugador en %s ticks.
     Reset:
-      Desc: Reset individual player time.
+      Desc: Restablecer la hora personal de un jugador.
   Container:
     Root:
-      Desc: Portable Container commands.
+      Desc: Comandos de bloques portátiles.
     Type:
-      Desc: Opens Portable %type%.
-    Notify: <gray>You have opened <soft_aqua>Portable %type%.</soft_aqua></gray>
-    Target: <gray>You have opened <soft_yellow>Portable %type%</soft_yellow> for <soft_yellow>%player_display_name%.</soft_yellow></gray>
+      Desc: Abrir %type% portátil.
+    Notify: <gray>Abriste <soft_aqua>%type% portátil.</soft_aqua></gray>
+    Target: <gray>Abriste <soft_yellow>%type% portátil</soft_yellow> para <soft_yellow>%player_display_name%.</soft_yellow></gray>
 Generic:
   Command:
     Cooldown:
@@ -734,7 +734,7 @@ Error:
       InvalidMode: <lgray><lred>%value%</lred> no es un modo válido.</lgray>
       InvalidIPAddress: <lgray><lred>%value%</lred> no es una dirección IP.</lgray>
       InvalidReason: <lgray><lred>%value%</lred> no es una razón válida.</lgray>
-  NoInternalsHandler: '<soft_red>Operation failed: Server internals handler is missing.</soft_red>'
+  NoInternalsHandler: '<soft_red>La operación falló: falta el gestor interno del servidor.</soft_red>'
 Editor:
   Input:
     Generic:
@@ -929,8 +929,8 @@ EquipmentSlot:
   LEGS: Piernas
   CHEST: Pecho
   HEAD: Cabeza
-  BODY: Body
-  SADDLE: Saddle
+  BODY: Cuerpo
+  SADDLE: Montura
 GameMode:
   CREATIVE: Creativo
   SURVIVAL: Supervivencia
@@ -943,7 +943,7 @@ WeatherType:
   CLEAR: Despejado
   STORM: Tormenta
   THUNDER: Truenos
-  THUNDERSTORM: Thunderstorm
+  THUNDERSTORM: Tormenta eléctrica
 Bans:
   Command:
     History:
@@ -1333,7 +1333,7 @@ Bans:
     LEAST_DURATION: Menor duración
     MOST_DURATION: Mayor duración
   PunishmentType:
-    BAN: Baneoeo
+    BAN: Baneo
     MUTE: Silencio
     WARN: Advertencia
   Error:
@@ -1363,7 +1363,7 @@ Bans:
   UI:
     History:
       TypeName:
-        BAN: Baneoeo
+        BAN: Baneo
         MUTE: Silencio
         WARN: Advertencia
       Icon:
@@ -1399,7 +1399,7 @@ Bans:
           - '<dark_green>⌛ <gray>Venció: </gray>%punishment_date_expired%</dark_green>'
     List:
       TypeName:
-        BAN: Baneoeo
+        BAN: Baneo
         MUTE: Silencio
         WARN: Advertencia
       Icon:
@@ -1620,13 +1620,13 @@ Homes:
         Desc: Visitar un hogar.
       Invite:
         Desc: Invitar a un jugador a un hogar.
-        Usage: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can''t invite yourself!</gray>'
+        Usage: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>¡No puedes invitarte a ti mismo!</gray>'
       List:
         Desc: Lista de hogares.
       Invute:
         Usage: <lgray>¡Has invitado a <lyellow>%player_name%</lyellow> a tu hogar <lyellow>%home_name%</lyellow>!</lgray>
       Root:
-        Desc: Home commands.
+        Desc: Comandos de homes.
     HomesAdmin:
       Delete:
         Desc: Eliminar el hogar de un jugador.
@@ -1639,12 +1639,12 @@ Homes:
           Fresh: <lgray>Se estableció el hogar <lyellow>%home_id%</lyellow> para <lyellow>%player_name%</lyellow>.</lgray>
           Edited: <lgray>Se actualizó el hogar <lyellow>%home_id%</lyellow> de <lyellow>%player_name%</lyellow>.</lgray>
       Root:
-        Desc: Homes admin commands.
+        Desc: Comandos de administración de homes.
     Error:
       Argument:
         InvalidHome: <lgray><lred>%value%</lred> no es un hogar válido.</lgray>
     Syntax:
-      InvalidHome: <gray><soft_red>%input%</soft_red> is not a valid home.</gray>
+      InvalidHome: <gray><soft_red>%input%</soft_red> no es un home válido.</gray>
   Home:
     Teleport:
     - '[type="title",title_times="20:60:20",sound="minecraft:entity.enderman.teleport;0.8;1.0"]'
@@ -1696,11 +1696,11 @@ Homes:
       - <lgray>Has eliminado el hogar <lyellow>%home_name%</lyellow>.</lgray>
     Teleports:
       Error:
-        Inactive: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Home <orange>%home_name%</orange> located in a world that is currently unavailable.</gray>'
+        Inactive: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>El home <orange>%home_name%</orange> está en un mundo que ahora no está disponible.</gray>'
       Success:
       - '[sound="minecraft:entity.enderman.teleport;0.8;1.0",type="title",title_times="20:60:20"]'
       - <orange><b>Home</b></orange>
-      - <gray>You have teleported to <orange>%home_name%</orange> home.</gray>
+      - <gray>Te teletransportaste al home <orange>%home_name%</orange>.</gray>
   Error:
     NoHomes: <lred>¡No tienes hogares establecidos!</lred>
   Editor:
@@ -1711,79 +1711,79 @@ Homes:
     PUBLIC: Público
     PRIVATE: Privado
   Data:
-    NotLoaded: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Please wait, the data is still loading...</gray>'
+    NotLoaded: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Espera, los datos aún se están cargando...</gray>'
   Invite:
     Success:
-      Feedback: '[sound="minecraft:block.wooden_door.open;0.8;1.0"]<gray>You have invited <orange>%player_name%</orange> to your <white>%home_name%</white> home.</gray>'
-      Notify: '[sound="minecraft:block.wooden_door.open;0.8;1.0"]<gray>You have been invited to <orange>%player_name%</orange>''s <white>%home_name%</white> home!</gray>'
+      Feedback: '[sound="minecraft:block.wooden_door.open;0.8;1.0"]<gray>Invitaste a <orange>%player_name%</orange> a tu home <white>%home_name%</white>.</gray>'
+      Notify: '[sound="minecraft:block.wooden_door.open;0.8;1.0"]<gray>¡<orange>%player_name%</orange> te invitó a su home <white>%home_name%</white>!</gray>'
   Admin:
     Delete:
       Home:
-        NoHome: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Player <orange>%player_name%</orange> does not have a <white>%home_id%</white> home.</gray>'
+        NoHome: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>El jugador <orange>%player_name%</orange> no tiene un home <white>%home_id%</white>.</gray>'
   UI:
     Homes:
       Normal:
         Name: <yellow><b>Home:</b></yellow> <white>%home_name%</white>
         Lore:
         - '<gray><dark_gray>» </dark_gray>ID: <white>%home_id%</white></gray>'
-        - '<gray><dark_gray>» </dark_gray>Type: <white>%home_type%</white></gray>'
-        - '<gray><dark_gray>» </dark_gray>Location: <white><gray><red>%home_location_x%</red>, <green>%home_location_y%</green>, <blue>%home_location_z%</blue> @ <white>%home_location_world%</white></gray></white></gray>'
+        - '<gray><dark_gray>» </dark_gray>Tipo: <white>%home_type%</white></gray>'
+        - '<gray><dark_gray>» </dark_gray>Ubicación: <white><gray><red>%home_location_x%</red>, <green>%home_location_y%</green>, <blue>%home_location_z%</blue> @ <white>%home_location_world%</white></gray></white></gray>'
         - ' '
-        - <yellow>→ <u>Click to configure</u></yellow>
+        - <yellow>→ <u>Clic para configurar</u></yellow>
       Favorite:
         Name: <green><b>Home:</b></green> <white>%home_name%</white>
         Lore:
-        - <gray><green>✔</green> This is your <green>favorite</green> home.</gray>
+        - <gray><green>✔</green> Este es tu home <green>favorito</green>.</gray>
         - ' '
         - '<gray><dark_gray>» </dark_gray>ID: <white>%home_id%</white></gray>'
-        - '<gray><dark_gray>» </dark_gray>Type: <white>%home_type%</white></gray>'
-        - '<gray><dark_gray>» </dark_gray>Location: <white><gray><red>%home_location_x%</red>, <green>%home_location_y%</green>, <blue>%home_location_z%</blue> @ <white>%home_location_world%</white></gray></white></gray>'
+        - '<gray><dark_gray>» </dark_gray>Tipo: <white>%home_type%</white></gray>'
+        - '<gray><dark_gray>» </dark_gray>Ubicación: <white><gray><red>%home_location_x%</red>, <green>%home_location_y%</green>, <blue>%home_location_z%</blue> @ <white>%home_location_world%</white></gray></white></gray>'
         - ' '
-        - <green>→ <u>Click to configure</u></green>
+        - <green>→ <u>Clic para configurar</u></green>
       Locked:
-        Name: <red><b>Locked Slot</b></red>
+        Name: <red><b>Espacio bloqueado</b></red>
         Lore:
-        - <gray>Upgrade your <red>/rank</red> to unlock more slots!</gray>
+        - <gray>Mejora tu <red>/rank</red> para desbloquear más espacios.</gray>
       Empty:
-        Name: <white><b>Empty Slot</b></white>
+        Name: <white><b>Espacio libre</b></white>
         Lore:
-        - <white>→ <u>Click to set home</u></white>
+        - <white>→ <u>Clic para crear un home</u></white>
       Teleport:
-        Name: <green><b>Teleport</b></green>
+        Name: <green><b>Teletransporte</b></green>
         Lore:
-        - <green>→ <u>Click to teleport</u></green>
+        - <green>→ <u>Clic para ir</u></green>
     IconSelection:
       Icon:
-        Name: '<yellow><b>Icon: </b></yellow><white>%name%</white>'
+        Name: '<yellow><b>Ícono: </b></yellow><white>%name%</white>'
         Lore:
-        - <yellow>→ <u>Click to select</u></yellow>
+        - <yellow>→ <u>Clic para elegir</u></yellow>
     InvitedPlayers:
       Player:
         Name: <yellow><b>%player_name%</b></yellow>
         Lore:
-        - <yellow>→ <u>Press <key:key.drop> to remove</u></yellow>
+        - <yellow>→ <u>Pulsa <key:key.drop> para quitarlo</u></yellow>
   Dialog:
     HomeName:
-      Title: Home Name
+      Title: Nombre del home
       Body:
-        Contents: Enter a new name for your home.
+        Contents: Escribe el nuevo nombre de tu home.
         Width: 400
       Input:
-        Name: Name
+        Name: Nombre
     InvitePlayer:
-      Title: <yellow><b>HOME</b></yellow><dark_gray> » </dark_gray><white>Invite Player</white>
+      Title: <yellow><b>HOME</b></yellow><dark_gray> » </dark_gray><white>Invitar jugador</white>
       Body:
-        Contents: Enter a name of the player you want to invite to your home.
+        Contents: Escribe el nombre del jugador que quieres invitar a tu home.
         Width: 400
       Input:
-        PlayerName: Player Name
+        PlayerName: Nombre del jugador
     Deletion:
-      Title: <yellow><b>HOME</b></yellow><dark_gray> » </dark_gray><white>Deletion</white>
+      Title: <yellow><b>HOME</b></yellow><dark_gray> » </dark_gray><white>Borrar</white>
       Body:
         Contents:
-        - Are you sure you want to delete the %home_name% home?
+        - ¿Seguro que quieres borrar el home %home_name%?
         - ''
-        - <soft_red>This action cannot be undone!</soft_red>
+        - <soft_red>¡Esta acción no se puede deshacer!</soft_red>
         Width: 400
 Kits:
   Command:
@@ -1856,23 +1856,23 @@ Warps:
         Desc: Abrir la interfaz gráfica de usuario de warps.
         Others: <lgray>Se abrió la interfaz gráfica de usuario de warps para <lyellow>%player_display_name%</lyellow>.</lgray>
       Root:
-        Desc: Warps commands.
+        Desc: Comandos de warps.
       Update:
-        Desc: Update warp location.
+        Desc: Actualizar la ubicación de un warp.
       Edit:
-        Desc: Edit a warp.
+        Desc: Editar un warp.
       Jump:
-        Desc: Jump to a warp.
+        Desc: Ir a un warp.
     Warp:
-      Desc: Go to the %warp_name% warp.
+      Desc: Ir al warp %warp_name%.
     Syntax:
-      InvalidWarp: <gray><red>%input%</red> is not a valid warp!</gray>
+      InvalidWarp: <gray>¡<red>%input%</red> no es un warp válido!</gray>
   Delete:
     Done:
     - '[type="title",title_times="20:60:20",sound="minecraft:block.glass.break;0.8;1.0"]'
     - <lyellow><b>¡Warp eliminado!</b></lyellow>
     - <lgray>Has eliminado el warp <lyellow>%warp_name%</lyellow>.</lgray>
-    Notify: '[sound="minecraft:block.glass.break;0.8;1.0"]<gray>You have removed <orange>%warp_name%</orange> warp.</gray>'
+    Notify: '[sound="minecraft:block.glass.break;0.8;1.0"]<gray>Eliminaste el warp <orange>%warp_name%</orange>.</gray>'
   Warp:
     Creation:
       New:
@@ -1931,13 +1931,13 @@ Warps:
       - '[sound="minecraft:entity.enderman.teleport;0.8;1.0",type="title",title_times="20:60:20"]'
       - <orange><b>%warp_name%</b></orange>
       - <gray>%warp_description%</gray>
-      Feedback: <gray>You have teleported <orange>%player_display_name%</orange> to <white>%warp_name%</white> warp.</gray>
+      Feedback: <gray>Teletransportaste a <orange>%player_display_name%</orange> al warp <white>%warp_name%</white>.</gray>
   Error:
     Command:
       Argument:
         InvalidWarp: <lgray><lred>%value%</lred> no es un warp válido.</lgray>
-    NoWarpPermission: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You don''t have access to the <red>%warp_name%</red> warp.</gray>'
-    InactiveWarp: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray><red>%warp_name%</red> is currently unavailable.</gray>'
+    NoWarpPermission: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No tienes acceso al warp <red>%warp_name%</red>.</gray>'
+    InactiveWarp: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray><red>%warp_name%</red> no está disponible ahora.</gray>'
   Editor:
     Enter:
       CostMoney: <lgray>Introduce <lgreen>[Coste]</lgreen></lgray>
@@ -1955,65 +1955,65 @@ Warps:
     WARP_TYPE: Tipo de warp
     VISIT_COST: Coste de visita
   Creation:
-    InvalidId: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Warp ID must be alphabetical!</gray>'
-    AlreadyExists: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>Warp already exists!</gray>'
-    Notfy: '[sound="minecraft:block.anvil.place;0.8;1.0"]<gray>You have created <orange>%warp_name%</orange> warp.</gray>'
+    InvalidId: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>¡El ID del warp solo puede tener letras!</gray>'
+    AlreadyExists: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>¡Ese warp ya existe!</gray>'
+    Notfy: '[sound="minecraft:block.anvil.place;0.8;1.0"]<gray>Creaste el warp <orange>%warp_name%</orange>.</gray>'
   Update:
-    Notify: '[sound="minecraft:block.anvil.place;0.8;1.0"]<gray>You have updated <orange>%warp_name%</orange> warp''s location.</gray>'
+    Notify: '[sound="minecraft:block.anvil.place;0.8;1.0"]<gray>Actualizaste la ubicación del warp <orange>%warp_name%</orange>.</gray>'
   Browser:
-    Empty: <gray>There are no warps available.</gray>
-    Feedback: <gray>You have opened Warps GUI for <orange>%player_display_name%</orange>.</gray>
+    Empty: <gray>No hay warps disponibles.</gray>
+    Feedback: <gray>Abriste el menú de warps para <orange>%player_display_name%</orange>.</gray>
   Dialog:
     WarpName:
-      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Name</white>
+      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Nombre</white>
       Body:
         Contents:
-        - Please enter a name for the warp.
+        - Escribe un nombre para el warp.
         - ''
-        - You can click <click:open_url:"https://nightexpressdev.com/nightcore/configuration/text-formation/"><yellow><b>HERE</b></yellow></click> to see all available formatting tags and color codes.
+        - Haz clic <click:open_url:"https://nightexpressdev.com/nightcore/configuration/text-formation/"><yellow><b>AQUÍ</b></yellow></click> para ver todas las etiquetas de formato y códigos de color.
         Width: 400
       Input:
-        Name: <sprite:"items":"item/name_tag"> Name
+        Name: <sprite:"items":"item/name_tag"> Nombre
     WarpDescription:
-      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Description</white>
+      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Descripción</white>
       Body:
         Contents:
-        - Please enter a description for the warp.
+        - Escribe una descripción para el warp.
         - ''
-        - You can click <click:open_url:"https://nightexpressdev.com/nightcore/configuration/text-formation/"><yellow><b>HERE</b></yellow></click> to see all available formatting tags and color codes.
+        - Haz clic <click:open_url:"https://nightexpressdev.com/nightcore/configuration/text-formation/"><yellow><b>AQUÍ</b></yellow></click> para ver todas las etiquetas de formato y códigos de color.
         Width: 400
       Input:
-        Name: <sprite:"items":"item/writable_book"> Description
+        Name: <sprite:"items":"item/writable_book"> Descripción
     WarpCommand:
-      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Command</white>
+      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Comando</white>
       Body:
         Contents:
-        - Enter a <yellow>command</yellow> for quick access to this warp.
+        - Escribe un <yellow>comando</yellow> para ir rápido a este warp.
         - ''
-        - This command allows players to quickly teleport to this warp without providing additional arguments.
+        - Con este comando los jugadores van directo a este warp, sin escribir nada más.
         - ''
-        - To apply these changes, we <red>strongly recommend</red> restarting the server.
-        - However, you may check the <orange>'Rebuild Commands'</orange> box to apply changes 'live', though some minor <orange>side effects</orange> may occur.
+        - Para aplicar los cambios, <red>recomendamos mucho</red> reiniciar el servidor.
+        - También puedes marcar <orange>'Reconstruir comandos'</orange> para aplicarlos al momento, aunque puede haber pequeños <orange>efectos secundarios</orange>.
         Width: 400
       Input:
-        Enabled: Enabled
-        Name: <sprite:"items":"item/command_block_minecart"> Command
-        Rebuild: Rebuild Commands
+        Enabled: Activado
+        Name: <sprite:"items":"item/command_block_minecart"> Comando
+        Rebuild: Reconstruir comandos
     WarpSlots:
-      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Slots</white>
+      Title: <yellow><b>WARP</b></yellow><dark_gray> » </dark_gray><white>Espacios</white>
       Body:
         Contents:
-        - Specify the <yellow>slots</yellow> and <yellow>page number</yellow> where this warp will be displayed in the GUI.
+        - Indica los <yellow>espacios</yellow> y el <yellow>número de página</yellow> donde aparecerá este warp en el menú.
         - ''
-        - Slot numbers start <orange>at 0</orange> and should be separated by commas <gray>(e.g., 1, 2, 10, 11)</gray>.
+        - Los espacios empiezan <orange>en 0</orange> y se separan con comas <gray>(por ejemplo, 1, 2, 10, 11)</gray>.
         - ''
-        - The <yellow>total number</yellow> of GUI pages is determined by the <yellow>highest</yellow> page number assigned to any warp.
+        - El <yellow>total</yellow> de páginas del menú depende del número de página <yellow>más alto</yellow> asignado a un warp.
         - ''
-        - You can set the page number to <red>0</red> to hide this warp from the GUI.
+        - Pon el número de página en <red>0</red> para ocultar este warp del menú.
         Width: 400
       Input:
-        Page: <sprite:"items":"item/paper"> Page
-        Name: <sprite:"items":"item/item_frame"> Slots
+        Page: <sprite:"items":"item/paper"> Página
+        Name: <sprite:"items":"item/item_frame"> Espacios
   UI:
     WarpsMenu:
       WarpDefault:
@@ -2021,14 +2021,14 @@ Warps:
         Lore:
         - '%warp_description%'
         - '%empty-if-above%'
-        - <gold>→ <u>Click to teleport</u></gold>
+        - <gold>→ <u>Clic para ir</u></gold>
       WarpModerate:
         Name: '%warp_name%'
         Lore:
         - '%warp_description%'
         - '%empty-if-above%'
-        - <gold>→ <u>Left-Click to teleport</u></gold>
-        - <gold>→ <u>Right-Click to edit</u></gold>
+        - <gold>→ <u>Clic izquierdo para ir</u></gold>
+        - <gold>→ <u>Clic derecho para editar</u></gold>
 Chat:
   Commant:
     Argument:
@@ -2208,14 +2208,14 @@ PTP:
       Target: <lgray>Se establecieron las solicitudes de teletransporte en <lyellow>%state%</lyellow> para <lyellow>%player_display_name%</lyellow>.</lgray>
       Notify: '<lgray>Solicitudes de teletransporte: <lyellow>%state%</lyellow>.</lgray>'
     Root:
-      Desc: PTP commands.
+      Desc: Comandos de teletransporte entre jugadores.
     Requests:
       Toggle:
-        Desc: Toggle teleport requests.
+        Desc: Activar o desactivar las solicitudes de teletransporte.
       'On':
-        Desc: Enable teleport requests.
+        Desc: Activar las solicitudes de teletransporte.
       'Off':
-        Desc: Disable teleport requests.
+        Desc: Desactivar las solicitudes de teletransporte.
   Request:
     Accept:
       Done:
@@ -2259,18 +2259,18 @@ PTP:
       - ' '
       - <lyellow>      <hover:show_text:'<gray>Haz clic para teletransportar a <green>%player_display_name%</green></gray>'><click:run_command:"/tpyes %player_name%"><lgreen><b>[Aceptar]</b></lgreen></click></hover>   <hover:show_text:'<gray>Haz clic para denegar el teletransporte de <red>%player_display_name%</red>.</gray>'><click:run_command:"/tpno %player_name%"><lred><b>[Rechazar]</b></lred></click></hover></lyellow>
       - ' '
-      TargetAfk: <gray><white>%player_display_name%</white> is AFK and may not respond.</gray>
-    Sent: '[sound="minecraft:entity.ender_pearl.throw;0.8;1.0"]<gray>Sent teleport request to <orange>%player_display_name%</orange>.</gray>'
+      TargetAfk: <gray><white>%player_display_name%</white> está AFK y quizá no responda.</gray>
+    Sent: '[sound="minecraft:entity.ender_pearl.throw;0.8;1.0"]<gray>Enviaste una solicitud de teletransporte a <orange>%player_display_name%</orange>.</gray>'
     Notify:
     - '[sound="minecraft:entity.ender_pearl.throw;0.8;1.0",prefix="false"]'
     - ' '
-    - <orange><b>Teleport Request:</b></orange>
+    - <orange><b>Solicitud de teletransporte:</b></orange>
     - ' '
-    - <orange>Player <orange>%player_display_name%</orange> wants teleport to you.</orange>
-    - <orange>Type <orange>/tpyes %player_name%</orange> to accept and summon him.</orange>
-    - <orange>or <orange>/tpno %player_name%</orange> to decline.</orange>
+    - <orange>El jugador <orange>%player_display_name%</orange> quiere teletransportarse a ti.</orange>
+    - <orange>Escribe <orange>/tpyes %player_name%</orange> para aceptar.</orange>
+    - <orange>o <orange>/tpno %player_name%</orange> para rechazar.</orange>
     - ' '
-    - <orange>            <hover:show_text:"<gray>Click to teleport <green>%player_display_name%</green></gray>"><click:run_command:"/tpyes %player_name%"><orange><b>[Accept]</b></orange></click></hover>      <hover:show_text:"<gray>Click to deny <red>%player_display_name%</red> teleport.</gray>"><click:run_command:"/tpno %player_name%"><orange><b>[Decline]</b></orange></click></hover></orange>
+    - <orange>            <hover:show_text:"<gray>Clic para aceptar a <green>%player_display_name%</green></gray>"><click:run_command:"/tpyes %player_name%"><orange><b>[Aceptar]</b></orange></click></hover>      <hover:show_text:"<gray>Clic para rechazar a <red>%player_display_name%</red>.</gray>"><click:run_command:"/tpno %player_name%"><orange><b>[Rechazar]</b></orange></click></hover></orange>
     - ' '
 Scoreboard:
   Command:
@@ -2393,63 +2393,63 @@ GodMode:
     - <lred><b>Información del Modo Dios:</b></lred>
     - <lgray>¡El Modo Dios no tiene efecto en este mundo!</lgray>
 Direction:
-  NORTH_EAST: North East
-  HERE: Here
-  NORTH_WEST: North West
-  SOUTH_EAST: South East
-  WEST: West
-  EAST: East
-  NORTH: North
-  SOUTH_WEST: South West
-  SOUTH: South
+  NORTH_EAST: Noreste
+  HERE: Aquí
+  NORTH_WEST: Noroeste
+  SOUTH_EAST: Sureste
+  WEST: Oeste
+  EAST: Este
+  NORTH: Norte
+  SOUTH_WEST: Suroeste
+  SOUTH: Sur
 Teleport:
   Unsafe:
-    Feedback: <gray>Could not teleport <white>%player_display_name%</white> due to invalid or unsafe location.</gray>
-    Notify: <gray>Teleportation was cancelled due to invalid or unsafe location.</gray>
+    Feedback: <gray>No se pudo teletransportar a <white>%player_display_name%</white> porque el lugar no es válido o seguro.</gray>
+    Notify: <gray>Se canceló el teletransporte porque el lugar no es válido o seguro.</gray>
   NoOfflineHandler:
-    Feedback: <gray>Could not teleport <white>%player_display_name%</white> due to no offline player handler available.</gray>
+    Feedback: <gray>No se pudo teletransportar a <white>%player_display_name%</white> porque no se puede gestionar a jugadores desconectados.</gray>
 Other:
-  Free: <green>Free</green>
+  Free: <green>Gratis</green>
 Essential:
   Command:
     Invulnerability:
-      Desc: Toggle Invulnerability.
+      Desc: Activar o desactivar la invulnerabilidad.
   Invulnerability:
     Toggle:
-      Notify: <gray>Your <orange>Invulnerability</orange> has been set to <white>%state%</white>.</gray>
-      Feedback: <gray>You have set <white>%player_display_name%</white>'s <orange>Invulnerability</orange> to <white>%state%</white>.</gray>
-    RestrictedMobDamage: '[type="action_bar"]<gray>You can''t damage <red>mobs</red> while invulnerable!</gray>'
-    RestrictedPlayerDamage: '[type="action_bar"]<gray>You can''t damage <red>players</red> while invulnerable!</gray>'
+      Notify: <gray>Tu <orange>invulnerabilidad</orange> ahora está en <white>%state%</white>.</gray>
+      Feedback: <gray>Pusiste la <orange>invulnerabilidad</orange> de <white>%player_display_name%</white> en <white>%state%</white>.</gray>
+    RestrictedMobDamage: '[type="action_bar"]<gray>¡No puedes dañar <red>mobs</red> mientras eres invulnerable!</gray>'
+    RestrictedPlayerDamage: '[type="action_bar"]<gray>¡No puedes dañar <red>jugadores</red> mientras eres invulnerable!</gray>'
     RestrictedWorld:
-      Usage: <gray>You can't use <orange>Invulnerability</orange> in this world.</gray>
-      Notify: <gray>Your <orange>Invulnerability</orange> has been toggled <red>OFF</red>, because it's not allowed in this world.</gray>
+      Usage: <gray>No puedes usar la <orange>invulnerabilidad</orange> en este mundo.</gray>
+      Notify: <gray>Tu <orange>invulnerabilidad</orange> se <red>DESACTIVÓ</red> porque no está permitida en este mundo.</gray>
 Warmup:
   Teleport:
     Notify:
     - '[sound="minecraft:block.lava.pop;0.8;1.0",type="title",title_times="20:60:20"]'
-    - <green><b>Teleport Warmup</b></green>
-    - <gray>Don't move, you'll be teleported soon...</gray>
+    - <green><b>Teletransportando</b></green>
+    - <gray>No te muevas, te teletransportarás pronto...</gray>
     Cancel:
     - '[sound="minecraft:entity.villager.no;0.8;1.0",type="title",title_times="20:60:20"]'
-    - <red><b>Teleport Cancelled</b></red>
-    - <gray>Teleport cancelled due to movement.</gray>
+    - <red><b>Teletransporte cancelado</b></red>
+    - <gray>Se canceló porque te moviste.</gray>
 MenuType:
-  WORKBENCH: Workbench
-  GRINDSTONE: Grindstone
-  LOOM: Loom
-  CARTOGRAPHY_TABLE: Cartography Table
-  ENCHANTING_TABLE: Enchanting Table
-  ANVIL: Anvil
-  STONECUTTER: Stonecutter
-  SMITHING_TABLE: Smithing Table
+  WORKBENCH: Mesa de trabajo
+  GRINDSTONE: Piedra de afilar
+  LOOM: Telar
+  CARTOGRAPHY_TABLE: Mesa de cartografía
+  ENCHANTING_TABLE: Mesa de encantamientos
+  ANVIL: Yunque
+  STONECUTTER: Cortapiedras
+  SMITHING_TABLE: Mesa de herrería
 Inventories:
   Command:
     Enderchest:
       Copy:
-        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can not copy your own <soft_purple>Ender Chest</soft_purple>.</gray>'
+        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes copiar tu propio <soft_purple>cofre de ender</soft_purple>.</gray>'
     Inventory:
       Copy:
-        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can not copy your own <orange>Inventory</orange>.</gray>'
+        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes copiar tu propio <orange>inventario</orange>.</gray>'
       Open:
-        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>You can not open your own <orange>Inventory</orange> using this command.</gray>'
+        NotYourself: '[sound="minecraft:entity.villager.no;0.8;1.0"]<gray>No puedes abrir tu propio <orange>inventario</orange> con este comando.</gray>'
 # Traduccion por Jose1acf :3 Gracias!!!!!!!

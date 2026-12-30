@@ -6,6 +6,8 @@ permissions:
 - sunlight.chat.command.conversations.reply
 - sunlight.chat.command.conversations.send
 - sunlight.chat.command.me
+- sunlight.essential.command.disposal
+- sunlight.essential.command.staff
 - sunlight.homes.command.homes.delete
 - sunlight.homes.command.homes.list
 - sunlight.homes.command.homes.root

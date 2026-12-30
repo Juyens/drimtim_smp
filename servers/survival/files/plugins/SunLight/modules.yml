@@ -2,7 +2,7 @@ Modules:
   worlds:
     Enabled: false
     Name: Worlds
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>WORLDS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>MUNDOS</b></gradient><dark_gray> » </dark_gray>
   afk:
     Enabled: false
     Name: AFK
@@ -10,15 +10,15 @@ Modules:
   bans:
     Enabled: true
     Name: Bans
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>BANS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>BANEOS</b></gradient><dark_gray> » </dark_gray>
   back_location:
     Enabled: true
     Name: Back
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>BACK</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>VOLVER</b></gradient><dark_gray> » </dark_gray>
   custom_text:
     Enabled: false
     Name: Custom Text
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>CUSTOM TEXT</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>TEXTO</b></gradient><dark_gray> » </dark_gray>
   chat:
     Enabled: true
     Name: Chat
@@ -26,11 +26,11 @@ Modules:
   death_messages:
     Enabled: false
     Name: Death Messages
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>DEATH MESSAGES</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>MUERTES</b></gradient><dark_gray> » </dark_gray>
   essential:
     Enabled: true
     Name: Essential
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>ESSENTIAL</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>ESENCIAL</b></gradient><dark_gray> » </dark_gray>
   extras:
     Enabled: false
     Name: Extras
@@ -38,7 +38,7 @@ Modules:
   greetings:
     Enabled: false
     Name: Greetings
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>GREETINGS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>SALUDOS</b></gradient><dark_gray> » </dark_gray>
   homes:
     Enabled: true
     Name: Homes
@@ -46,11 +46,11 @@ Modules:
   inventories:
     Enabled: true
     Name: Inventories
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>INVENTORIES</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>INVENTARIOS</b></gradient><dark_gray> » </dark_gray>
   items:
     Enabled: false
     Name: Items
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>ITEMS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>OBJETOS</b></gradient><dark_gray> » </dark_gray>
   kits:
     Enabled: false
     Name: Kits
@@ -58,19 +58,19 @@ Modules:
   nametags:
     Enabled: false
     Name: Nametags
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>NAMETAGS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>NOMBRES</b></gradient><dark_gray> » </dark_gray>
   nerf_phantoms:
     Enabled: false
     Name: Nerf Phantoms
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>NERF PHANTOMS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>FANTASMAS</b></gradient><dark_gray> » </dark_gray>
   playerwarps:
     Enabled: false
     Name: Player Warps
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>PLAYER WARPS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>WARPS DE JUGADORES</b></gradient><dark_gray> » </dark_gray>
   ptp:
     Enabled: true
     Name: PTP
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>PTP</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>TPA</b></gradient><dark_gray> » </dark_gray>
   rtp:
     Enabled: false
     Name: RTP
@@ -78,11 +78,11 @@ Modules:
   scheduler:
     Enabled: false
     Name: Scheduler
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>SCHEDULER</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>TAREAS</b></gradient><dark_gray> » </dark_gray>
   scoreboard:
     Enabled: false
     Name: Scoreboard
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>SCOREBOARD</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>MARCADOR</b></gradient><dark_gray> » </dark_gray>
   spawns:
     Enabled: false
     Name: Spawn
@@ -94,11 +94,11 @@ Modules:
   vanish:
     Enabled: true
     Name: Vanish
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>VANISH</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>INVISIBLE</b></gradient><dark_gray> » </dark_gray>
   warmups:
     Enabled: true
     Name: Warmups
-    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>WARMUPS</b></gradient><dark_gray> » </dark_gray>
+    Prefix: <gradient:#FFAA00:#FF8833:#FF5500><b>ESPERA</b></gradient><dark_gray> » </dark_gray>
   warps:
     Enabled: true
     Name: Warps

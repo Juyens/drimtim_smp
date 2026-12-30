@@ -1,0 +1,142 @@
+Command:
+  ArgumentName:
+    Generic: valor
+    Type: tipo
+    Number: número
+    Name: nombre
+    Amount: cantidad
+    Player: jugador
+    World: mundo
+    ItemType: objeto
+    BlockType: bloque
+    Enchantment: encantamiento
+  Usage:
+    RequiredArgument: <c:#FF6B6B><shadow:#9C172B:1.0><%name%></shadow></c>
+    OptionalArgument: <c:#4ADE80><shadow:#15803D:1.0>[%name%]</shadow></c>
+    OptionalFlag: <c:#60A5FA><shadow:#1D4ED8:1.0>[%name%]</shadow></c>
+  Help:
+    Desc: Ver todos los subcomandos.
+  Reload:
+    Desc: Recargar el plugin.
+  CheckPerm:
+    Desc: Ver los permisos de un jugador.
+  DumpItem:
+    Desc: Ver los datos NBT de un objeto.
+  EconomyBridge:
+    Name: Puente de economía
+    Desc: Comandos del puente de economía.
+    FromItem:
+      Desc: Crear una moneda a partir de un objeto.
+  Syntax:
+    GenericError: <gray>¡<soft_red>%input%</soft_red> no es válido para <soft_red>%name%</soft_red>!</gray>
+    NumberNotDecimal: <gray><soft_red>%name%</soft_red> debe ser un número decimal, pero escribiste <soft_red>%input%</soft_red>.</gray>
+    NumberNotInteger: <gray><soft_red>%name%</soft_red> debe ser un número entero, pero escribiste <soft_red>%input%</soft_red>.</gray>
+    NumberAboveMax: <gray><soft_red>%name%</soft_red> no puede ser mayor que <soft_red>%value%</soft_red>, pero escribiste <soft_red>%input%</soft_red>.</gray>
+    NumberBelowMin: <gray><soft_red>%name%</soft_red> no puede ser menor que <soft_red>%value%</soft_red>, pero escribiste <soft_red>%input%</soft_red>.</gray>
+    InvalidWorld: <gray>¡<soft_red>%input%</soft_red> no es un mundo válido!</gray>
+    InvalidItem: <gray>¡<soft_red>%input%</soft_red> no es un objeto válido!</gray>
+    InvalidBlock: <gray>¡<soft_red>%input%</soft_red> no es un bloque válido!</gray>
+    InvalidEnchantment: <gray>¡<soft_red>%input%</soft_red> no es un encantamiento válido!</gray>
+  Execution:
+    PlayerOnly: <soft_red>Este comando es solo para jugadores.</soft_red>
+    NotYourself: <soft_red>No puedes usar este comando en ti mismo.</soft_red>
+    MissingArguments:
+    - '[prefix="false"]'
+    - ' '
+    - '<red>Error: </red><c:#D9D9D9><shadow:#5D5D5D:1.0>¡Faltan datos en el comando!</shadow></c>'
+    - '<red>Uso: </red><c:#FCC549><shadow:#B45115:1.0>/%command%</shadow></c>'
+    - ' '
+HelpPage:
+  General:
+  - '[prefix="false"]'
+  - <c:#FCE491><shadow:#C5741A:1.0><st>                                                            </st></shadow></c>
+  - <c:#FCC549><shadow:#B45115:1.0>  <b>Comandos de %name%</b></shadow></c>
+  - ' '
+  - '  <sprite:"gui":"icon/info"><c:#D9D9D9><shadow:#5D5D5D:1.0>Pasa el mouse sobre un comando para ver qué hace.</shadow></c>'
+  - ' '
+  - '%entry%'
+  - <c:#FCE491><shadow:#C5741A:1.0><st>                                                            </st></shadow></c>
+  Entry: <hover:show_text:"<c:#D9D9D9><shadow:#5D5D5D:1.0>%description%</shadow></c>"><c:#FCC549><shadow:#B45115:1.0>  • /%command%</shadow></c></hover>
+Plugin:
+  Reloaded: <gray>¡Plugin <green>recargado</green>!</gray>
+EconomyBridge:
+  FromItem:
+    Nothing: <red>¡Debes tener un objeto en la mano!</red>
+    Exists: <red>¡Ya existe una moneda con ese nombre!</red>
+    Created: <gray>Se creó la moneda <yellow>%currency_name%</yellow> como <yellow>%currency_id%</yellow>.</gray>
+Error:
+  NoPermission: <soft_red>¡No tienes permiso para hacer eso!</soft_red>
+  InvalidPlayer: <soft_red>¡No se encontró al jugador!</soft_red>
+core:
+  ui:
+    menu:
+      not_found: <red>No se encontró el menú <white>%value%</white>.</red>
+    dialog:
+      not_found: <red>No se encontró el diálogo <white>%value%</white>.</red>
+Time:
+  Label:
+    Day: '%sd.'
+    Hour: '%sh.'
+    Minute: '%smin.'
+    Second: '%ssec.'
+  Delimiter: ' '
+States:
+  EnabledDisabled:
+    onTrue: <green>Activado</green>
+    onFalse: <red>Desactivado</red>
+  YesNo:
+    onTrue: <green>Sí</green>
+    onFalse: <red>No</red>
+  OnOff:
+    onTrue: <green>ACTIVADO</green>
+    onFalse: <red>DESACTIVADO</red>
+Entry:
+  Valid: <green>✔</green> <gray>%s</gray>
+  Invalid: <red>✘</red> <gray>%s</gray>
+Other:
+  Any: Cualquiera
+  None: Ninguno
+  Never: Nunca
+  OneTimed: Un solo uso
+  Unlimited: Ilimitado
+  Infinity: ∞
+BrokenItem:
+  Name: <red><b>Objeto dañado</b></red>
+  Lore:
+  - <gray>Los datos del objeto no son válidos.</gray>
+  - <gray></gray>
+  - <gray>Puede deberse a datos dañados</gray>
+  - <gray>o a una versión del servidor incompatible.</gray>
+MenuItem:
+  Exit:
+    Name: <red><b>Cerrar</b></red>
+    Lore: []
+  Back:
+    Name: <soft_yellow><b>Volver</b></soft_yellow>
+    Lore: []
+  NextPage:
+    Name: <white><b><u>Página siguiente</u> →</b></white>
+    Lore: []
+  PreviousPage:
+    Name: <white><b>← <u>Página anterior</u></b></white>
+    Lore: []
+Dialog:
+  Button:
+    OK:
+      Label: <green>✔</green> OK
+      Width: 150
+    Cancel:
+      Label: <red>✘</red> Cancelar
+      Width: 150
+    Apply:
+      Label: <green>✔</green> Aplicar
+      Width: 150
+    Confirm:
+      Label: <green>✔</green> Confirmar
+      Width: 150
+    Reset:
+      Label: <red>✘</red> Restablecer
+      Width: 150
+    Back:
+      Label: <soft_yellow>←</soft_yellow> Volver
+      Width: 150

@@ -24,6 +24,13 @@ tab:
       - "/msg"
       - "/reply"
       - "/r"
+      - "/home"
+      - "/homelist"
+      - "/sethome"
+      - "/delhome"
+      - "/disposal"
+      - "/trash"
+      - "/staff"
   # Needs easycommandblocker.tab.mod.
   mod:
     priority: 1
@@ -81,6 +88,13 @@ commands:
   - "/msg"
   - "/reply"
   - "/r"
+  - "/home"
+  - "/homelist"
+  - "/sethome"
+  - "/delhome"
+  - "/disposal"
+  - "/trash"
+  - "/staff"
   # Moderation. Everyone passes this list, but SunLight asks for its own permission.
   - "/kick"
   - "/warn"

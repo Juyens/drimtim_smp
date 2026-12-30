@@ -1,6 +1,6 @@
 Settings:
   MenuType: minecraft:generic_9x5
-  Title: Warp Settings
+  Title: Ajustes del warp
   AutoRefresh:
     Interval: 0
   PlaceholderAPI:
@@ -30,7 +30,7 @@ Buttons:
       default:
         Icon:
           Material: minecraft:compass
-          Display_Name: <green>Back to Warps</green>
+          Display_Name: <green>Volver a los warps</green>
           Lore: []
   name:
     Slots: '20'
@@ -38,11 +38,11 @@ Buttons:
       default:
         Icon:
           Material: minecraft:name_tag
-          Display_Name: <gold><b>Name</b></gold>
+          Display_Name: <gold><b>Nombre</b></gold>
           Lore:
-          - '<dark_gray>» <gray>Current: </gray><white>%warp_name%</white></dark_gray>'
+          - '<dark_gray>» <gray>Actual: </gray><white>%warp_name%</white></dark_gray>'
           - ''
-          - <gold>→ <u>Click to edit</u></gold>
+          - <gold>→ <u>Clic para editar</u></gold>
           Hide_Components: true
   description:
     Slots: '21'
@@ -50,11 +50,11 @@ Buttons:
       default:
         Icon:
           Material: minecraft:writable_book
-          Display_Name: <gold><b>Description</b></gold>
+          Display_Name: <gold><b>Descripción</b></gold>
           Lore:
           - '%warp_description%'
           - ''
-          - <gold>→ <u>Click to edit</u></gold>
+          - <gold>→ <u>Clic para editar</u></gold>
           Hide_Components: true
   icon:
     Slots: '22'
@@ -62,10 +62,10 @@ Buttons:
       default:
         Icon:
           Material: minecraft:painting
-          Display_Name: <gold><b>Icon</b></gold>
+          Display_Name: <gold><b>Ícono</b></gold>
           Lore:
-          - <gray>Right click an item in your</gray>
-          - <gray>inventory to replace the icon.</gray>
+          - <gray>Haz clic derecho en un ítem de tu</gray>
+          - <gray>inventario para cambiar el ícono.</gray>
           Hide_Components: true
   permission:
     Slots: '23'
@@ -73,11 +73,11 @@ Buttons:
       default:
         Icon:
           Material: minecraft:redstone
-          Display_Name: <red><b>Permission Requirement</b></red>
+          Display_Name: <red><b>Requiere permiso</b></red>
           Lore:
-          - '<dark_gray>» <gray>Enabled: </gray><white>%state%</white></dark_gray>'
+          - '<dark_gray>» <gray>Activado: </gray><white>%state%</white></dark_gray>'
           - ''
-          - <red>→ <u>Click to toggle</u></red>
+          - <red>→ <u>Clic para cambiar</u></red>
           Hide_Components: true
   slots:
     Slots: '24'
@@ -85,12 +85,12 @@ Buttons:
       default:
         Icon:
           Material: minecraft:item_frame
-          Display_Name: <gold><b>Page & Slots</b></gold>
+          Display_Name: <gold><b>Página y espacios</b></gold>
           Lore:
-          - '<dark_gray>» <gray>Page: </gray><white>%page%</white></dark_gray>'
-          - '<dark_gray>» <gray>Slots: </gray><white>%slot%</white></dark_gray>'
+          - '<dark_gray>» <gray>Página: </gray><white>%page%</white></dark_gray>'
+          - '<dark_gray>» <gray>Espacios: </gray><white>%slot%</white></dark_gray>'
           - ''
-          - <gold>→ <u>Click to edit</u></gold>
+          - <gold>→ <u>Clic para editar</u></gold>
           Hide_Components: true
   command:
     Slots: '4'
@@ -98,10 +98,10 @@ Buttons:
       default:
         Icon:
           Material: minecraft:command_block
-          Display_Name: <orange><b>Command Alias</b></orange>
+          Display_Name: <orange><b>Alias de comando</b></orange>
           Lore:
-          - '<dark_gray>» <gray>Enabled: </gray><white>%state%</white></dark_gray>'
-          - '<dark_gray>» <gray>Current: </gray><white>%value%</white></dark_gray>'
+          - '<dark_gray>» <gray>Activado: </gray><white>%state%</white></dark_gray>'
+          - '<dark_gray>» <gray>Actual: </gray><white>%value%</white></dark_gray>'
           - ''
-          - <orange>→ <u>Click to edit</u></orange>
+          - <orange>→ <u>Clic para editar</u></orange>
           Hide_Components: true

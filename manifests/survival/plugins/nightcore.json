@@ -19,6 +19,10 @@
       "to": "git"
     },
     {
+      "path": "plugins/nightcore/lang/lang_es.yml",
+      "to": "git"
+    },
+    {
       "path": "plugins/nightcore/**",
       "to": "ignore",
       "note": "Local plugin configuration, licensed assets or runtime data; transfer privately when needed."
