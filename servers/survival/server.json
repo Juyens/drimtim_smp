@@ -244,11 +244,11 @@
       "sha256": "2a3ca4ae2a959cf2565f8bba5e0caea1b94b081ac5742ec31ec7173595e02715"
     },
     {
-      "name": "resourcepackmanager",
+      "name": "ResourcePackManager",
       "path": "plugins/ResourcePackManager.jar",
-      "version": "2.4.19",
-      "sha256": "acba2508a9deefa6498967c2af276ea7bb8de39c989689a25377a93a80ebc650",
-      "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/Rk9pQO30/ResourcePackManager.jar"
+      "version": "2.5.0",
+      "sha256": "f97867a8f73dc10ac3d2a4ed770e5d65a736eff14c970705208178a18a1adef1",
+      "url": "https://cdn.modrinth.com/data/jmQaa0X3/versions/askdkMnD/ResourcePackManager.jar"
     },
     {
       "name": "easycommandblocker",

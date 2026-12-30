@@ -1,10 +1,18 @@
-# Automatically host the resource pack on MagmaGuy's servers
-# These servers cost money to keep running. There is no guarantee this will be an option forever.
-autoHost: false
+# Send Java packs automatically, including offers signed by your proxy.
+# Leave this on for proxy delivery. Use remoteHosting below to prevent uploads.
+# selfHostForce overrides this setting and sends only the configured self-host URL.
+autoHost: true
+# Allow Java registration, uploads and download fallback on magmaguy.com,
+# and Bedrock pack and mapping uploads to its relay. False keeps all pack files local
+# and also stops the port registration described at endpointRegistry.
+# What is stored there, and for how long: /rspm data_compliance_request saves the data policy.
+# For proxy-only Java delivery leave autoHost on and set selfHostEnabled and selfHostForce to false.
+# The outside checks have their own setting below.
+remoteHosting: false
 # Skip ALL other delivery paths and force self-hosting.
 # Mainly for testing the self-host path. Bypasses both the reachability probe AND the remote upload.
 # When true, this overrides preferSelfHost and selfHostEnabled (self-hosting always happens).
-selfHostForce: true
+selfHostForce: false
 # Public hostname or IP that clients use to reach your self-host server.
 # Leave empty to auto-detect, in priority order:
 #   1. api.ipify.org / checkip.amazonaws.com (returns the public IPv4 of THIS host)
@@ -13,7 +21,7 @@ selfHostForce: true
 #   4. localhost (last-resort fallback; clients outside the box won't reach this)
 # Unless selfHostForce=true, if auto-detection lands on a non-routable
 # address (10.*, 172.16-31.*, 192.168.*, 127.*) the reachability probe will fail
-# and the plugin will switch to remote hosting. Set this explicitly to your public
+# and the plugin will switch to remote hosting if allowed. Set this explicitly to your public
 # hostname (e.g. play.example.com) for the most reliable self-host setup.
 selfHostExternalHost: ''
 nightbreak:
@@ -71,9 +79,10 @@ bedrockConversionEnabled: true
 # Automatically installs and updates the universal ResourcePackManager.jar as a Geyser extension for custom Bedrock entity models.
 # Set false to prevent future extension installation and update staging. Existing extension JARs must be removed while Geyser is stopped.
 geyserExtensionAutoInstall: true
-# Automatically deploy the converted Bedrock resource pack to the Geyser packs folder.
+# Automatically copy the Geyser item mappings and the pack's translated names into Geyser's folder.
+# The Bedrock resource pack itself is not copied. Geyser gets it from ResourcePackManager.
 bedrockAutoDeployToGeyser: true
-# Path to the Geyser packs folder. Leave empty to auto-detect.
+# Path to Geyser's own folder, for example Geyser-Spigot (not its packs folder). Leave empty to auto-detect.
 bedrockGeyserFolder: ''
 # Resource packs to leave out of the Bedrock conversion. Java players still get them.
 # Name them like in priorityOrder: a plugin name (for example ItemsAdder), or the filename of a
@@ -107,10 +116,9 @@ bedrockConverterDebug: false
 verboseLogging: false
 # Lets this server serve the resource pack itself: on the Minecraft port (see samePortHosting)
 # or on `selfHostPort`. With preferSelfHost on this is tried first; otherwise it is the fallback
-# when uploading the pack to magmaguy.com fails (server down, file too large, etc.).
-# A self-hosted address is used only after this server downloaded the pack from itself and a
-# request sent from outside your network was seen arriving here. /rspm status shows each check.
-# If no address passes, RPM uses remote hosting.
+# when uploading to magmaguy.com fails or remoteHosting is false.
+# By default the server checks a local download and an outside request. /rspm status shows each check.
+# If no address passes, RPM uses remote hosting when allowed. Proxy delivery works independently.
 # Interaction with selfHostForce: forced=true always self-hosts regardless of this flag.
 selfHostEnabled: true
 # Port for the separate self-host HTTP server. Not needed when samePortHosting works:
@@ -120,6 +128,7 @@ selfHostEnabled: true
 #   each backend already has a unique MC port, so each gets a unique HTTP port,
 #   with zero admin configuration.
 # Set to any positive value to force an explicit port (legacy behaviour, default was 25567).
+# Behind a proxy that port is registered with magmaguy.com, see endpointRegistry.
 selfHostPort: -1
 # Fallback offset added to the Minecraft server port to derive the HTTP port when selfHostPort = -1.
 # Default 1 => MC 25565 -> HTTP 25566, MC 25584 -> HTTP 25585, etc.
@@ -127,8 +136,8 @@ selfHostPort: -1
 #   allocates a narrow port range per container (often only 4–10 ports). Larger
 #   offsets land outside the range and the host firewall silently blocks the HTTP
 #   port. Offset 1 fits even tight allocations. Self-hosted admins with full port
-#   control can bump this to any value; proxies receive the exact bound HTTP port
-#   through RSPM's automatic backend endpoint announcement.
+#   control can bump this to any value. Set the same offset on the proxy
+#   when endpointRegistry is off or no port announcement is available.
 # Note: if your host enables rcon by default on MC port + 1, choose 2 or 3 instead
 #   to avoid a collision. Check server.properties `rcon.port=`.
 networkHttpOffset-v2: 1
@@ -140,9 +149,10 @@ networkHttpOffset-v2: 1
 # selfHostPort still controls the internal HTTP listener. Backend/proxy polling is unchanged.
 # Your reverse proxy must route this URL to the internal /rspm.zip endpoint and handle TLS.
 # Only HTTP/HTTPS URLs without embedded credentials or fragments are accepted.
-# An invalid value prevents self-hosting; normal remote-hosting fallback remains available.
+# An invalid value prevents self-hosting. Remote fallback requires remoteHosting: true.
 selfHostExternalUrl: ''
-# Default (true): try self-hosting first, then use magmaguy.com if no address passes.
+# Default (true): try self-hosting first, then use magmaguy.com if allowed and no address passes.
+# Ignored when remoteHosting is false. Outside checks below apply when outsideChecks is true.
 # Each self-hosted address (the Minecraft port, then selfHostPort or selfHostExternalUrl) is checked:
 #   1. This server downloads a sample of the pack from its own listener.
 #   2. magmaguy.com requests the address from outside, and this server must see that request
@@ -162,3 +172,14 @@ preferSelfHost: true
 # tunnels), the check fails and RPM uses selfHostPort or remote hosting.
 # Set to false to never answer web requests on the Minecraft port. Needs a restart.
 samePortHosting: true
+# Let your proxy look up this server's pack port on magmaguy.com. Used only behind a proxy, when this
+# server makes a Bedrock pack or has its own selfHostPort. Stored there: this server's IP address,
+# its Minecraft port and pack port, selfHostExternalHost if set, a random server ID and the time.
+# Only your network key can read it. It is deleted when the server stops, or about 30 minutes later.
+# Set false to store nothing. Then use selfHostPort: -1, match networkHttpOffset-v2 to the proxy's
+# network-http-offset-v2, and set endpoint-registry: false on the proxy.
+endpointRegistry: true
+# Allow public IP detection and magmaguy.com reachability checks for pack links.
+# When off, use a configured selfHostExternalUrl or selfHostExternalHost that works from this server,
+# a locally verified listener or a signed proxy offer. Configure outside-checks separately on the proxy.
+outsideChecks: true
